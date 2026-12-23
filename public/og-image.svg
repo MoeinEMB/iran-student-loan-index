@@ -3,7 +3,7 @@
   <rect x="40" y="40" width="1120" height="550" rx="20" fill="#1e222d" stroke="#2a2e39" stroke-width="2"/>
   <text x="90" y="135" fill="#26a69a" font-family="monospace" font-size="28" font-weight="700">LOAN_IR / CPI &amp; USD  •  OPEN-SOURCE ACADEMIC INDEX</text>
   <text x="90" y="215" fill="#ffffff" font-family="sans-serif" font-size="52" font-weight="800">Iran Student Loan Real Purchasing Power</text>
-  <text x="90" y="275" fill="#9aa0a6" font-family="sans-serif" font-size="28">Inflation-Adjusted (CBI CPI) &amp; Free-Market USD Analysis — 182 Months (1390–1405 SH / 2011–2026)</text>
+  <text x="90" y="275" fill="#9aa0a6" font-family="sans-serif" font-size="28">Inflation-Adjusted (CBI CPI) &amp; Free-Market USD Analysis — 278 Months (1382–1405 SH / 2003–2026)</text>
   <path d="M90 470 L280 430 L470 390 L660 350 L850 310 L1080 260" fill="none" stroke="#ef5350" stroke-width="5" stroke-dasharray="12 8"/>
   <path d="M90 360 L280 395 L470 420 L660 445 L850 475 L1080 495" fill="none" stroke="#26a69a" stroke-width="6"/>
   <text x="90" y="545" fill="#5b8def" font-family="monospace" font-size="24">github.com/MoeinEMB/iran-student-loan-index  |  MIT &amp; CC BY 4.0</text>

@@ -71,9 +71,9 @@ export function computePurchasingPowerGapPct(loanToman: number, indexedLoanToman
 }
 
 export function getBaseYearLabel(basePeriod: BasePeriod): { shortFa: string; fullFa: string } {
-  return basePeriod === '1398-07'
-    ? { shortFa: '۹۸', fullFa: 'مهر ۱۳۹۸' }
-    : { shortFa: '۹۰', fullFa: 'مهر ۱۳۹۰' };
+  if (basePeriod === '1398-07') return { shortFa: '۹۸', fullFa: 'مهر ۱۳۹۸' };
+  if (basePeriod === '1390-07') return { shortFa: '۹۰', fullFa: 'مهر ۱۳۹۰' };
+  return { shortFa: '۸۲', fullFa: 'مهر ۱۳۸۲' };
 }
 
 export function buildComputedDataset(state: AppState): ComputedMonthlyPoint[] {

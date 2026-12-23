@@ -1,5 +1,5 @@
 const PINE_SCRIPT_V6 = `//@version=6
-indicator("Iran Student Loan in USD (LOAN_IR/USD) 1390-1405 SH", shorttitle="LOAN_IR/USD", overlay=false, precision=2)
+indicator("Iran Student Loan in USD (LOAN_IR/USD) 1382-1405 SH", shorttitle="LOAN_IR/USD", overlay=false, precision=2)
 
 // Attach to a USD/IRT (Toman) or USD/IRR (Rial) chart in TradingView.
 // If your symbol is quoted in Rials (10x Toman), set chartUnit = "Rial (10x)".
@@ -14,6 +14,14 @@ getLoanToman(deg, married, cap1405) =>
     acadYear = m >= 9 ? y : y - 1
 
     singleLoan = switch acadYear
+        2003 => 50000.0    // 1382-1383 SH
+        2004 => 50000.0    // 1383-1384 SH
+        2005 => 60000.0    // 1384-1385 SH
+        2006 => 75000.0    // 1385-1386 SH
+        2007 => 75000.0    // 1386-1387 SH
+        2008 => 100000.0   // 1387-1388 SH
+        2009 => 100000.0   // 1388-1389 SH
+        2010 => 100000.0   // 1389-1390 SH
         2011 => 250000.0   // 1390-1391 SH
         2012 => 375000.0   // 1391-1392 SH
         2013 => 375000.0   // 1392-1393 SH
@@ -32,6 +40,14 @@ getLoanToman(deg, married, cap1405) =>
         => cap1405 ? (deg == "Bachelor" ? 10000000.0 : deg == "Master" ? 15000000.0 : 20000000.0) : (deg == "Bachelor" ? 7000000.0 : deg == "Master" ? 10000000.0 : 15000000.0)
 
     marriedLoan = switch acadYear
+        2003 => 75000.0
+        2004 => 75000.0
+        2005 => 100000.0
+        2006 => 125000.0
+        2007 => 125000.0
+        2008 => 175000.0
+        2009 => 175000.0
+        2010 => 175000.0
         2011 => 350000.0
         2012 => 525000.0
         2013 => 525000.0
@@ -63,7 +79,7 @@ export function mountPineScriptTab(container: HTMLElement): void {
     <div class="bg-[#131722] border border-[#2a2e39] rounded-lg p-4">
       <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
         <div>
-          <h3 class="text-sm font-bold text-white">اسکریپت اختصاصی Pine Script v6 برای TradingView.com (پوشش ۱۳۹۰–۱۴۰۵)</h3>
+          <h3 class="text-sm font-bold text-white">اسکریپت اختصاصی Pine Script v6 برای TradingView.com (پوشش ۱۳۸۲–۱۴۰۵)</h3>
           <p class="text-xs text-[#787b86] mt-0.5">
             این کد را در Pine Editor سایت تریدینگ‌ویو قرار دهید و روی چارت دلار به تومان یا ریال اجرا کنید (پارامتر <span class="mono-num text-[#d1d4dc]">Chart Currency Unit</span> ضریب ۱۰ برابری ریال را خودکار تنظیم می‌کند).
           </p>

@@ -1,12 +1,12 @@
 # Methodology & Data Transparency / روش‌شناسی علمی و شفافیت داده‌ها
 
-This document specifies the mathematical definitions, calendar alignment, data provenance, historical corrections, and known limitations of the **Iran Student Loan Real Purchasing Power Index** (`iran-student-loan-index`, v1.1.0).
+This document specifies the mathematical definitions, calendar alignment, data provenance, historical corrections, and known limitations of the **Iran Student Loan Real Purchasing Power Index** (`iran-student-loan-index`, v1.2.0).
 
 ---
 
 ## 1. Core Economic Formulas
 
-Let $t$ denote a monthly observation aligned to the Solar Hijri (Jalali) calendar, and let $t_0$ be the selected base period (default: **Mehr 1390 SH / 2011-09-23**, optional: **Mehr 1398 SH / 2019-09-23**), where $\text{CPI}(t_0) = 100.0$.
+Let $t$ denote a monthly observation aligned to the Solar Hijri (Jalali) calendar, and let $t_0$ be the selected base period (default: **Mehr 1382 SH / 2003-09-23**, optional: **Mehr 1390 SH / 2011-09-23** or **Mehr 1398 SH / 2019-09-23**), where $\text{CPI}(t_0) = 100.0$.
 
 ### 1.1 Real Purchasing Power (Constant Base-Period Tomans)
 To eliminate nominal illusion caused by persistent inflation, the nominal semester loan $\text{Loan}(t)$ is deflated using the Central Bank of Iran (CBI) Urban Consumer Price Index:
@@ -33,23 +33,23 @@ $$\text{Open} = \frac{\text{Loan}(t)}{\text{USD}_{\text{open}}}, \quad \text{Clo
 
 ---
 
-## 2. Dataset Coverage & Provenance (182 Consecutive Months)
+## 2. Dataset Coverage & Provenance (278 Consecutive Months)
 
-All series cover **Mehr 1390 SH (`2011-09-23`) through Aban 1405 SH (`2026-10-23`)** — 16 academic years (`1390-1391` to `1405-1406`).
+All series cover **Mehr 1382 SH (`2003-09-23`) through Aban 1405 SH (`2026-10-23`)** — 24 academic years (`1382-1383` to `1405-1406`).
 
 1. **Consumer Price Index (`data/cpi-monthly.json`):**
    - Verbatim official **Central Bank of Iran (CBI) Urban CPI (`1395=100`)** preserved in field `cpi1395` and dynamically re-indexed to the selected base period (`cpi`).
-   - `1390–1394` values were cross-verified against **Official Gazette No. 20714** (`1395/01/30`, signed by CBI Governor Valiollah Seif, `1390=100`).
+   - `1382–1394` values were cross-verified against **Official Gazette No. 20714** (`1395/01/30`, signed by CBI Governor Valiollah Seif, `1390=100`).
    - `1405` values were cross-verified against CBI `1400=100` monthly press releases (exact constant conversion factor `4.315×`, e.g., Aban 1405: `3777.8 / 875.5 = 4.3150`).
-   - All 15 full-year 12-month means match the CBI printed annual averages.
+   - All 23 full-year 12-month means (`1382` through `1404`) match the CBI printed annual averages.
 2. **Free-Market USD/IRT (`data/usd-monthly.json`):**
    - `1390-09` through `1405-08` (180 months): Exact daily **OHLC** from **TGJU.org** via `kooroshkz/Dollar-Rial-Toman-Live-Price-Dataset`, aggregated to exact Solar Hijri months and divided by 10 (Rial → Toman).
-   - `1390-07`, `1390-08`, and `1390-09-01..04`: TGJU daily mid-rates via `alirezach/usd2Rials-tracker`.
+   - `1382-07` through `1390-08` (98 months, plus `1390-09-01..04`): TGJU daily mid-rates via `alirezach/usd2Rials-tracker`.
 3. **SWF Semester Education Loans (`data/loans.json`):**
-   - Tracks **`وام تحصیلی`** (living/education stipend loan for state-university daily students), **not** tuition loans (`وام شهریه`).
-   - From `1390–1395`, SWF issued uniform base loans across degrees (`250K` → `375K` → `382.5K` single/semester).
-   - Degree differentiation began in `1395–1396` (`500K / 550K / 625K` single; `625K / 750K / 875K` married).
-   - Exact degree-specific married amounts are stored in `married` whenever the ratio varied by degree (`1390–1400`). Starting `1400–1401`, the uniform **2.0×** married rule applies.
+   - Tracks **`وام تحصیلی`** (living/education stipend loan for state-university daily students under the Ministry of Science — explicitly excluding Ministry of Health separate schedules and tuition loans `وام شهریه`).
+   - Pre-1390 monthly rates (`10K/15K` → `12K/20K` → `15K/25K` → `20K/35K`) are multiplied by the standard 5-month semester basis matching SWF's `1389/1390/1395–99` convention.
+   - From `1382–1395`, SWF issued uniform base loans across degrees. Degree differentiation began in `1395–1396` (`500K / 550K / 625K` single; `625K / 750K / 875K` married).
+   - Exact degree-specific married amounts are stored in `married` whenever the ratio varied by degree (`1382–1400`). Starting `1400–1401`, the uniform **2.0×** married rule applies.
 
 ---
 

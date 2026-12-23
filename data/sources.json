@@ -1,6 +1,30 @@
 {
   "sources": [
     {
+      "id": "swf-1382-1385",
+      "title": "گزارش‌های ایسنا و مهر از مصوبات وام تحصیلی صندوق رفاه (۱۳۸۲-۱۳۸۵): ۱۰ هزار مجرد / ۱۵ هزار متأهل و افزایش شهریور ۱۳۸۴ به ۱۲ / ۲۰ هزار تومان",
+      "titleEn": "ISNA (8406-07786) & Mehr News reports on SWF loans (1382–1385 SH): 10K/15K → 12K/20K Toman per month",
+      "organization": "صندوق رفاه دانشجویان / ایسنا / مهر",
+      "url": "https://www.isna.ir/news/8406-07786/",
+      "type": "official-policy"
+    },
+    {
+      "id": "swf-1385-1387",
+      "title": "اعلام مبالغ وام تحصیلی توسط مهرداد فولادی‌نژاد رئیس صندوق رفاه (آذر ۱۳۸۵ و مهر ۱۳۸۶): ۱۵ هزار مجرد / ۲۵ هزار متأهل ماهانه",
+      "titleEn": "SWF Head Mehrdad Fooladinezhad statements (Azar 1385 / Mehr 1386): 15K single / 25K married per month",
+      "organization": "صندوق رفاه دانشجویان / عصرایران / مهر / ایسکانیوز",
+      "url": "https://www.asriran.com/fa/news/7628/",
+      "type": "official-policy"
+    },
+    {
+      "id": "swf-1387-1390",
+      "title": "گزارش ایسنا (مرداد ۱۳۸۷: رشد ۳۴٪ مجرد / ۴۰٪ متأهل) و کیوان مرادیان رئیس صندوق رفاه (۱۳۸۹: ۹۰–۱۰۰ هزار تومان ترمی / ~۲۰ هزار ماهانه)",
+      "titleEn": "ISNA (8706-02954: +34%/+40% raise) & SWF Head Keyvan Moradian (1389: ~20K/mo, 90–100K/term)",
+      "organization": "صندوق رفاه دانشجویان / ایسنا / قدس آنلاین",
+      "url": "https://www.isna.ir/news/8706-02954/",
+      "type": "official-policy"
+    },
+    {
       "id": "swf-1390-1391",
       "title": "اطلاعیه وام تحصیلی صندوق رفاه دانشجویان (۱۳۹۰-۱۳۹۱): مجرد ۲۲۵/۲۵۰ هزار، متأهل ۳۱۵/۳۵۰ هزار تومان",
       "titleEn": "SWF Student Loan Notice (1390–1391 SH): IUST Refah FAQ & SNN interview with SWF deputy",
@@ -106,16 +130,16 @@
     },
     {
       "id": "cbi-gazette-20714",
-      "title": "روزنامه رسمی جمهوری اسلامی ایران شماره ۲۰۷۱۴ (۱۳۹۵/۰۱/۳۰) — جدول رسمی شاخص ماهانه بانک مرکزی (۱۳۹۰–۱۳۹۴)",
-      "titleEn": "Official Gazette of Iran No. 20714 (2016-04-18) — Official Central Bank of Iran Monthly CPI Table (1390–1394 SH)",
+      "title": "روزنامه رسمی جمهوری اسلامی ایران شماره ۲۰۷۱۴ (۱۳۹۵/۰۱/۳۰) — جدول رسمی شاخص ماهانه بانک مرکزی (۱۳۸۲–۱۳۹۴)",
+      "titleEn": "Official Gazette of Iran No. 20714 (2016-04-18) — Official Central Bank of Iran Monthly CPI Table (1382–1394 SH)",
       "organization": "بانک مرکزی ج.ا.ایران / روزنامه رسمی کشور",
       "url": "https://davoudabadi.ir/page/48716902",
       "type": "official-statistics"
     },
     {
       "id": "cbi-cpi-urban",
-      "title": "شاخص کل بهای کالاها و خدمات مصرفی مناطق شهری ایران — بانک مرکزی ج.ا.ایران (پایه ۱۳۹۵=۱۰۰، بازپایه‌شده به مهر ۱۳۹۰ = ۱۰۰)",
-      "titleEn": "Central Bank of Iran (CBI) Urban Consumer Price Index (1395=100 official series through Aban 1405, re-indexed to Mehr 1390 = 100)",
+      "title": "شاخص کل بهای کالاها و خدمات مصرفی مناطق شهری ایران — بانک مرکزی ج.ا.ایران (پایه ۱۳۹۵=۱۰۰، بازپایه‌شده به مهر ۱۳۸۲ = ۱۰۰)",
+      "titleEn": "Central Bank of Iran (CBI) Urban Consumer Price Index (1395=100 official series through Aban 1405, re-indexed to Mehr 1382 = 100)",
       "organization": "بانک مرکزی جمهوری اسلامی ایران (آرشیو دادحساب)",
       "url": "https://app.dadhesab.com/latepaymentdamage",
       "type": "official-statistics"
@@ -130,8 +154,8 @@
     },
     {
       "id": "tgju-usd-daily-avg",
-      "title": "آرشیو تاریخی روزانه میانگین دلار آزاد (TGJU.org) — مهر و آبان ۱۳۹۰",
-      "titleEn": "TGJU.org Historical Daily USD/IRR Mid-Rate Archive (Mehr & Aban 1390 SH, divided by 10 to Toman)",
+      "title": "آرشیو تاریخی روزانه میانگین دلار آزاد (TGJU.org) — مهر ۱۳۸۲ تا آبان ۱۳۹۰",
+      "titleEn": "TGJU.org Historical Daily USD/IRR Mid-Rate Archive (Mehr 1382–Aban 1390 SH, divided by 10 to Toman)",
       "organization": "شبکه اطلاع‌رسانی طلا و ارز (TGJU) / alirezach Dataset",
       "url": "https://github.com/alirezach/usd2Rials-tracker",
       "type": "market-archive"

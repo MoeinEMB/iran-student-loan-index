@@ -2,10 +2,106 @@
   "meta": {
     "currency": "IRT (Toman)",
     "unit": "per semester (وام تحصیلی ترمی)",
-    "coverage": "1390-1391 to 1405-1406 SH (16 academic years)",
-    "notes": "Values represent SWF general living/education loans (وام تحصیلی) per semester for state-university daily students. Years 1390–1395 had uniform base amounts across degrees; degree differentiation began in 1395–1396. Exact married amounts are stored in `married` when the ratio varied by degree (1390–1400). From 1400–1401 onward, married students receive exactly 2.0× the single amount. Special PhD supplemental loans (وام ویژه دکتری) introduced separately in 1393–1394 are documented in METHODOLOGY.md."
+    "coverage": "1382-1383 to 1405-1406 SH (24 academic years)",
+    "notes": "Values represent SWF general living/education loans (وام تحصیلی) per semester for state-university daily students. Pre-1390 monthly rates are multiplied by the standard 5-month semester basis (matching SWF's 1389/1390/1395-99 semester convention). Years 1382–1395 had uniform base amounts across degrees; degree differentiation began in 1395–1396. Exact married amounts are stored in `married` when the ratio varied by degree (1382–1400). From 1400–1401 onward, married students receive exactly 2.0× the single amount."
   },
   "schedule": [
+    {
+      "acad": "1382-1383",
+      "label": "۱۳۸۲ - ۱۳۸۳",
+      "bachelor": 50000,
+      "master": 50000,
+      "phd": 50000,
+      "married": { "bachelor": 75000, "master": 75000, "phd": 75000 },
+      "marriedMult": 1.5,
+      "status": "official",
+      "sourceId": "swf-1382-1385",
+      "note": "10,000 Toman/mo single (15,000 married) × 5-month semester"
+    },
+    {
+      "acad": "1383-1384",
+      "label": "۱۳۸۳ - ۱۳۸۴",
+      "bachelor": 50000,
+      "master": 50000,
+      "phd": 50000,
+      "married": { "bachelor": 75000, "master": 75000, "phd": 75000 },
+      "marriedMult": 1.5,
+      "status": "official",
+      "sourceId": "swf-1382-1385",
+      "note": "10,000 Toman/mo single (15,000 married) prior to Shahrivar 1384 raise"
+    },
+    {
+      "acad": "1384-1385",
+      "label": "۱۳۸۴ - ۱۳۸۵",
+      "bachelor": 60000,
+      "master": 60000,
+      "phd": 60000,
+      "married": { "bachelor": 100000, "master": 100000, "phd": 100000 },
+      "marriedMult": 1.667,
+      "status": "official",
+      "sourceId": "swf-1382-1385",
+      "note": "Shahrivar 1384 raise: 12,000 Toman/mo single (20,000 married) × 5 months"
+    },
+    {
+      "acad": "1385-1386",
+      "label": "۱۳۸۵ - ۱۳۸۶",
+      "bachelor": 75000,
+      "master": 75000,
+      "phd": 75000,
+      "married": { "bachelor": 125000, "master": 125000, "phd": 125000 },
+      "marriedMult": 1.667,
+      "status": "official",
+      "sourceId": "swf-1385-1387",
+      "note": "15,000 Toman/mo single (25,000 married) × 5 months — SWF Head Fooladinezhad"
+    },
+    {
+      "acad": "1386-1387",
+      "label": "۱۳۸۶ - ۱۳۸۷",
+      "bachelor": 75000,
+      "master": 75000,
+      "phd": 75000,
+      "married": { "bachelor": 125000, "master": 125000, "phd": 125000 },
+      "marriedMult": 1.667,
+      "status": "official",
+      "sourceId": "swf-1385-1387",
+      "note": "15,000 Toman/mo single (25,000 married) × 5 months — Mehr 1386"
+    },
+    {
+      "acad": "1387-1388",
+      "label": "۱۳۸۷ - ۱۳۸۸",
+      "bachelor": 100000,
+      "master": 100000,
+      "phd": 100000,
+      "married": { "bachelor": 175000, "master": 175000, "phd": 175000 },
+      "marriedMult": 1.75,
+      "status": "official",
+      "sourceId": "swf-1387-1390",
+      "note": "Mordad 1387 raise (+34% single / +40% married): ~20,000/mo single, 35,000/mo married × 5 months"
+    },
+    {
+      "acad": "1388-1389",
+      "label": "۱۳۸۸ - ۱۳۸۹",
+      "bachelor": 100000,
+      "master": 100000,
+      "phd": 100000,
+      "married": { "bachelor": 175000, "master": 175000, "phd": 175000 },
+      "marriedMult": 1.75,
+      "status": "provisional",
+      "sourceId": "swf-1387-1390",
+      "note": "Carried forward at ~20,000/mo single, 35,000/mo married"
+    },
+    {
+      "acad": "1389-1390",
+      "label": "۱۳۸۹ - ۱۳۹۰",
+      "bachelor": 100000,
+      "master": 100000,
+      "phd": 100000,
+      "married": { "bachelor": 175000, "master": 175000, "phd": 175000 },
+      "marriedMult": 1.75,
+      "status": "official",
+      "sourceId": "swf-1387-1390",
+      "note": "Confirmed by SWF Head Moradian: 90–100K/term (~20K/mo single)"
+    },
     {
       "acad": "1390-1391",
       "label": "۱۳۹۰ - ۱۳۹۱",

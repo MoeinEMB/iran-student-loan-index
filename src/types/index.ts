@@ -1,7 +1,7 @@
 export type Degree = 'bachelor' | 'master' | 'phd';
 export type MaritalStatus = 'single' | 'married';
 export type Mode1405 = 'exec' | 'cap';
-export type BasePeriod = '1390-07' | '1398-07';
+export type BasePeriod = '1382-07' | '1390-07' | '1398-07';
 export type ChartView = 'real-cpi' | 'nominal-vs-indexed' | 'usd-candle';
 export type DataStatus = 'official' | 'provisional' | 'estimated';
 

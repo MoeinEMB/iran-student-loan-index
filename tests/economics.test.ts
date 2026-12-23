@@ -24,6 +24,12 @@ describe('Economic Calculation Engine', () => {
   });
 
   it('handles exact historical married loan overrides and 2x policy era accurately', () => {
+    // 1382-1383 & 1385-1386 & 1389-1390
+    expect(getLoanAmount('1382-1383', 'bachelor', 'single', 'exec')).toBe(50_000);
+    expect(getLoanAmount('1382-1383', 'bachelor', 'married', 'exec')).toBe(75_000);
+    expect(getLoanAmount('1385-1386', 'bachelor', 'single', 'exec')).toBe(75_000);
+    expect(getLoanAmount('1389-1390', 'bachelor', 'single', 'exec')).toBe(100_000);
+    expect(getLoanAmount('1389-1390', 'bachelor', 'married', 'exec')).toBe(175_000);
     // 1390-1391: 250K single / 350K married
     expect(getLoanAmount('1390-1391', 'bachelor', 'single', 'exec')).toBe(250_000);
     expect(getLoanAmount('1390-1391', 'bachelor', 'married', 'exec')).toBe(350_000);
@@ -54,8 +60,24 @@ describe('Economic Calculation Engine', () => {
     expect(ohlc.low).toBeLessThanOrEqual(ohlc.close);
   });
 
-  it('builds full 182-month (1390 base) and 86-month (1398 base) datasets accurately', () => {
+  it('builds 278-month (1382), 182-month (1390), and 86-month (1398) datasets accurately', () => {
     const fullData = buildComputedDataset({
+      view: 'real-cpi',
+      degree: 'bachelor',
+      marital: 'single',
+      mode1405: 'exec',
+      basePeriod: '1382-07',
+      simulation: null,
+    });
+    expect(fullData.length).toBe(278);
+    expect(fullData[0].jalali).toBe('1382-07');
+    expect(fullData[0].realValueToman).toBe(50_000);
+    expect(fullData[0].purchasingPowerGapPct).toBe(0);
+    expect(fullData[11].realValueMa12).not.toBeNull();
+    // YoY inflation in Mehr 1383 = (14.52 - 12.468) / 12.468 = 16.5%
+    expect(fullData[12].yoyInflationPct).toBeCloseTo(16.5, 1);
+
+    const data1390 = buildComputedDataset({
       view: 'real-cpi',
       degree: 'bachelor',
       marital: 'single',
@@ -63,13 +85,11 @@ describe('Economic Calculation Engine', () => {
       basePeriod: '1390-07',
       simulation: null,
     });
-    expect(fullData.length).toBe(182);
-    expect(fullData[0].jalali).toBe('1390-07');
-    expect(fullData[0].realValueToman).toBe(250_000);
-    expect(fullData[0].purchasingPowerGapPct).toBe(0);
-    expect(fullData[11].realValueMa12).not.toBeNull();
-    // YoY inflation in Mehr 1391 = (52.7 - 40.2) / 40.2 = 31.1%
-    expect(fullData[12].yoyInflationPct).toBeCloseTo(31.1, 1);
+    expect(data1390.length).toBe(182);
+    expect(data1390[0].jalali).toBe('1390-07');
+    expect(data1390[0].cpi).toBe(100);
+    expect(data1390[0].realValueToman).toBe(250_000);
+    expect(data1390[0].yoyInflationPct).not.toBeNull();
 
     const data1398 = buildComputedDataset({
       view: 'real-cpi',
@@ -83,7 +103,6 @@ describe('Economic Calculation Engine', () => {
     expect(data1398[0].jalali).toBe('1398-07');
     expect(data1398[0].cpi).toBe(100);
     expect(data1398[0].realValueToman).toBe(500_000);
-    // Even on index 0 of 1398 base, YoY inflation uses prior 1397-07 official data!
     expect(data1398[0].yoyInflationPct).not.toBeNull();
 
     const simData = buildComputedDataset({
@@ -91,14 +110,14 @@ describe('Economic Calculation Engine', () => {
       degree: 'bachelor',
       marital: 'single',
       mode1405: 'exec',
-      basePeriod: '1390-07',
+      basePeriod: '1382-07',
       simulation: {
         loanToman: 12_000_000,
         monthlyInflationPct: 4.6,
         usdToman: 290_090,
       },
     });
-    expect(simData.length).toBe(183);
+    expect(simData.length).toBe(279);
     expect(simData[simData.length - 1].isSimulated).toBe(true);
     expect(simData[simData.length - 1].loanToman).toBe(12_000_000);
   });

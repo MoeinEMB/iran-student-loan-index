@@ -17,7 +17,7 @@ const state: AppState = {
   degree: urlInitial.degree ?? 'bachelor',
   marital: urlInitial.marital ?? 'single',
   mode1405: urlInitial.mode1405 ?? 'exec',
-  basePeriod: urlInitial.basePeriod ?? '1390-07',
+  basePeriod: urlInitial.basePeriod ?? '1382-07',
   simulation: null,
 };
 

@@ -3,7 +3,7 @@ import type { SourceEntry } from '../types';
 
 const BIBTEX = `@misc{moeinemb2026iranstudentloan,
   author       = {MoeinEMB},
-  title        = {Iran Student Loan Real Purchasing Power Index (CPI \\& USD): 1390--1405 SH},
+  title        = {Iran Student Loan Real Purchasing Power Index (CPI \\& USD): 1382--1405 SH},
   year         = {2026},
   publisher    = {GitHub},
   howpublished = {\\url{https://github.com/MoeinEMB/iran-student-loan-index}},

@@ -4,7 +4,7 @@ const VALID_VIEWS: ChartView[] = ['real-cpi', 'nominal-vs-indexed', 'usd-candle'
 const VALID_DEGREES: Degree[] = ['bachelor', 'master', 'phd'];
 const VALID_MARITAL: MaritalStatus[] = ['single', 'married'];
 const VALID_MODES: Mode1405[] = ['exec', 'cap'];
-const VALID_BASES: BasePeriod[] = ['1390-07', '1398-07'];
+const VALID_BASES: BasePeriod[] = ['1382-07', '1390-07', '1398-07'];
 
 export function readStateFromUrl(): Partial<AppState> {
   if (typeof window === 'undefined') return {};

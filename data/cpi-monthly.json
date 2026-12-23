@@ -1,20 +1,980 @@
 {
   "meta": {
     "indexName": "Central Bank of Iran (CBI) Urban Consumer Price Index (CPI)",
-    "basePeriod": "1390-07 (مهر ۱۳۹۰ = 100.0)",
+    "basePeriod": "1382-07 (مهر ۱۳۸۲ = 100.0)",
     "originalBaseYear": "1395=100 (Central Bank of Iran)",
-    "coverage": "1390-07 to 1405-08 SH (2011-09 to 2026-10)",
-    "totalMonths": 182,
+    "coverage": "1382-07 to 1405-08 SH (2003-09 to 2026-10)",
+    "totalMonths": 278,
     "sourceId": "cbi-cpi-urban",
-    "notes": "All 182 monthly observations are official Central Bank of Iran (CBI) urban CPI values. Field cpi1395 preserves the verbatim official 1395=100 index value; field cpi is re-indexed to Mehr 1390 = 100.0. Note: 1390-1394 values were cross-verified against Official Gazette No. 20714 (1390=100), and 1405 values match CBI 1400=100 press releases by exact constant factor 4.315."
+    "notes": "All 278 monthly observations are official Central Bank of Iran (CBI) urban CPI values. Field cpi1395 preserves the verbatim official 1395=100 index value; field cpi is re-indexed to Mehr 1382 = 100.0. Cross-verified against Official Gazette No. 20714 (1382–1394) and CBI 1400=100 press releases (1405, factor 4.315×)."
   },
   "series": [
+    {
+      "time": "2003-09-23",
+      "jalali": "1382-07",
+      "jLabel": "مهر ۱۳۸۲",
+      "acad": "1382-1383",
+      "cpi": 100,
+      "cpi1395": 12.468,
+      "status": "official",
+      "sourceId": "cbi-gazette-20714"
+    },
+    {
+      "time": "2003-10-23",
+      "jalali": "1382-08",
+      "jLabel": "آبان ۱۳۸۲",
+      "acad": "1382-1383",
+      "cpi": 101.29,
+      "cpi1395": 12.629,
+      "status": "official",
+      "sourceId": "cbi-gazette-20714"
+    },
+    {
+      "time": "2003-11-22",
+      "jalali": "1382-09",
+      "jLabel": "آذر ۱۳۸۲",
+      "acad": "1382-1383",
+      "cpi": 103.55,
+      "cpi1395": 12.911,
+      "status": "official",
+      "sourceId": "cbi-gazette-20714"
+    },
+    {
+      "time": "2003-12-22",
+      "jalali": "1382-10",
+      "jLabel": "دی ۱۳۸۲",
+      "acad": "1382-1383",
+      "cpi": 104.84,
+      "cpi1395": 13.072,
+      "status": "official",
+      "sourceId": "cbi-gazette-20714"
+    },
+    {
+      "time": "2004-01-21",
+      "jalali": "1382-11",
+      "jLabel": "بهمن ۱۳۸۲",
+      "acad": "1382-1383",
+      "cpi": 105.49,
+      "cpi1395": 13.152,
+      "status": "official",
+      "sourceId": "cbi-gazette-20714"
+    },
+    {
+      "time": "2004-02-20",
+      "jalali": "1382-12",
+      "jLabel": "اسفند ۱۳۸۲",
+      "acad": "1382-1383",
+      "cpi": 107.1,
+      "cpi1395": 13.353,
+      "status": "official",
+      "sourceId": "cbi-gazette-20714"
+    },
+    {
+      "time": "2004-03-20",
+      "jalali": "1383-01",
+      "jLabel": "فروردین ۱۳۸۳",
+      "acad": "1382-1383",
+      "cpi": 110.04,
+      "cpi1395": 13.72,
+      "status": "official",
+      "sourceId": "cbi-gazette-20714"
+    },
+    {
+      "time": "2004-04-20",
+      "jalali": "1383-02",
+      "jLabel": "اردیبهشت ۱۳۸۳",
+      "acad": "1382-1383",
+      "cpi": 111.32,
+      "cpi1395": 13.88,
+      "status": "official",
+      "sourceId": "cbi-gazette-20714"
+    },
+    {
+      "time": "2004-05-21",
+      "jalali": "1383-03",
+      "jLabel": "خرداد ۱۳۸۳",
+      "acad": "1382-1383",
+      "cpi": 112.93,
+      "cpi1395": 14.08,
+      "status": "official",
+      "sourceId": "cbi-gazette-20714"
+    },
+    {
+      "time": "2004-06-21",
+      "jalali": "1383-04",
+      "jLabel": "تیر ۱۳۸۳",
+      "acad": "1382-1383",
+      "cpi": 114.21,
+      "cpi1395": 14.24,
+      "status": "official",
+      "sourceId": "cbi-gazette-20714"
+    },
+    {
+      "time": "2004-07-22",
+      "jalali": "1383-05",
+      "jLabel": "مرداد ۱۳۸۳",
+      "acad": "1382-1383",
+      "cpi": 114.85,
+      "cpi1395": 14.32,
+      "status": "official",
+      "sourceId": "cbi-gazette-20714"
+    },
+    {
+      "time": "2004-08-22",
+      "jalali": "1383-06",
+      "jLabel": "شهریور ۱۳۸۳",
+      "acad": "1382-1383",
+      "cpi": 115.17,
+      "cpi1395": 14.36,
+      "status": "official",
+      "sourceId": "cbi-gazette-20714"
+    },
+    {
+      "time": "2004-09-22",
+      "jalali": "1383-07",
+      "jLabel": "مهر ۱۳۸۳",
+      "acad": "1383-1384",
+      "cpi": 116.46,
+      "cpi1395": 14.52,
+      "status": "official",
+      "sourceId": "cbi-gazette-20714"
+    },
+    {
+      "time": "2004-10-22",
+      "jalali": "1383-08",
+      "jLabel": "آبان ۱۳۸۳",
+      "acad": "1383-1384",
+      "cpi": 117.42,
+      "cpi1395": 14.64,
+      "status": "official",
+      "sourceId": "cbi-gazette-20714"
+    },
+    {
+      "time": "2004-11-21",
+      "jalali": "1383-09",
+      "jLabel": "آذر ۱۳۸۳",
+      "acad": "1383-1384",
+      "cpi": 118.7,
+      "cpi1395": 14.8,
+      "status": "official",
+      "sourceId": "cbi-gazette-20714"
+    },
+    {
+      "time": "2004-12-21",
+      "jalali": "1383-10",
+      "jLabel": "دی ۱۳۸۳",
+      "acad": "1383-1384",
+      "cpi": 120.31,
+      "cpi1395": 15,
+      "status": "official",
+      "sourceId": "cbi-gazette-20714"
+    },
+    {
+      "time": "2005-01-20",
+      "jalali": "1383-11",
+      "jLabel": "بهمن ۱۳۸۳",
+      "acad": "1383-1384",
+      "cpi": 121.59,
+      "cpi1395": 15.16,
+      "status": "official",
+      "sourceId": "cbi-gazette-20714"
+    },
+    {
+      "time": "2005-02-19",
+      "jalali": "1383-12",
+      "jLabel": "اسفند ۱۳۸۳",
+      "acad": "1383-1384",
+      "cpi": 123.84,
+      "cpi1395": 15.44,
+      "status": "official",
+      "sourceId": "cbi-gazette-20714"
+    },
+    {
+      "time": "2005-03-21",
+      "jalali": "1384-01",
+      "jLabel": "فروردین ۱۳۸۴",
+      "acad": "1383-1384",
+      "cpi": 128.09,
+      "cpi1395": 15.97,
+      "status": "official",
+      "sourceId": "cbi-gazette-20714"
+    },
+    {
+      "time": "2005-04-21",
+      "jalali": "1384-02",
+      "jLabel": "اردیبهشت ۱۳۸۴",
+      "acad": "1383-1384",
+      "cpi": 127.13,
+      "cpi1395": 15.85,
+      "status": "official",
+      "sourceId": "cbi-gazette-20714"
+    },
+    {
+      "time": "2005-05-22",
+      "jalali": "1384-03",
+      "jLabel": "خرداد ۱۳۸۴",
+      "acad": "1383-1384",
+      "cpi": 126.8,
+      "cpi1395": 15.81,
+      "status": "official",
+      "sourceId": "cbi-gazette-20714"
+    },
+    {
+      "time": "2005-06-22",
+      "jalali": "1384-04",
+      "jLabel": "تیر ۱۳۸۴",
+      "acad": "1383-1384",
+      "cpi": 125.84,
+      "cpi1395": 15.69,
+      "status": "official",
+      "sourceId": "cbi-gazette-20714"
+    },
+    {
+      "time": "2005-07-23",
+      "jalali": "1384-05",
+      "jLabel": "مرداد ۱۳۸۴",
+      "acad": "1383-1384",
+      "cpi": 125.84,
+      "cpi1395": 15.69,
+      "status": "official",
+      "sourceId": "cbi-gazette-20714"
+    },
+    {
+      "time": "2005-08-23",
+      "jalali": "1384-06",
+      "jLabel": "شهریور ۱۳۸۴",
+      "acad": "1383-1384",
+      "cpi": 126.16,
+      "cpi1395": 15.73,
+      "status": "official",
+      "sourceId": "cbi-gazette-20714"
+    },
+    {
+      "time": "2005-09-23",
+      "jalali": "1384-07",
+      "jLabel": "مهر ۱۳۸۴",
+      "acad": "1384-1385",
+      "cpi": 127.13,
+      "cpi1395": 15.85,
+      "status": "official",
+      "sourceId": "cbi-gazette-20714"
+    },
+    {
+      "time": "2005-10-23",
+      "jalali": "1384-08",
+      "jLabel": "آبان ۱۳۸۴",
+      "acad": "1384-1385",
+      "cpi": 128.41,
+      "cpi1395": 16.01,
+      "status": "official",
+      "sourceId": "cbi-gazette-20714"
+    },
+    {
+      "time": "2005-11-22",
+      "jalali": "1384-09",
+      "jLabel": "آذر ۱۳۸۴",
+      "acad": "1384-1385",
+      "cpi": 129.69,
+      "cpi1395": 16.17,
+      "status": "official",
+      "sourceId": "cbi-gazette-20714"
+    },
+    {
+      "time": "2005-12-22",
+      "jalali": "1384-10",
+      "jLabel": "دی ۱۳۸۴",
+      "acad": "1384-1385",
+      "cpi": 130.65,
+      "cpi1395": 16.29,
+      "status": "official",
+      "sourceId": "cbi-gazette-20714"
+    },
+    {
+      "time": "2006-01-21",
+      "jalali": "1384-11",
+      "jLabel": "بهمن ۱۳۸۴",
+      "acad": "1384-1385",
+      "cpi": 131.94,
+      "cpi1395": 16.45,
+      "status": "official",
+      "sourceId": "cbi-gazette-20714"
+    },
+    {
+      "time": "2006-02-20",
+      "jalali": "1384-12",
+      "jLabel": "اسفند ۱۳۸۴",
+      "acad": "1384-1385",
+      "cpi": 133.86,
+      "cpi1395": 16.69,
+      "status": "official",
+      "sourceId": "cbi-gazette-20714"
+    },
+    {
+      "time": "2006-03-21",
+      "jalali": "1385-01",
+      "jLabel": "فروردین ۱۳۸۵",
+      "acad": "1384-1385",
+      "cpi": 134.83,
+      "cpi1395": 16.81,
+      "status": "official",
+      "sourceId": "cbi-gazette-20714"
+    },
+    {
+      "time": "2006-04-21",
+      "jalali": "1385-02",
+      "jLabel": "اردیبهشت ۱۳۸۵",
+      "acad": "1384-1385",
+      "cpi": 136.11,
+      "cpi1395": 16.97,
+      "status": "official",
+      "sourceId": "cbi-gazette-20714"
+    },
+    {
+      "time": "2006-05-22",
+      "jalali": "1385-03",
+      "jLabel": "خرداد ۱۳۸۵",
+      "acad": "1384-1385",
+      "cpi": 138.35,
+      "cpi1395": 17.25,
+      "status": "official",
+      "sourceId": "cbi-gazette-20714"
+    },
+    {
+      "time": "2006-06-22",
+      "jalali": "1385-04",
+      "jLabel": "تیر ۱۳۸۵",
+      "acad": "1384-1385",
+      "cpi": 138.35,
+      "cpi1395": 17.25,
+      "status": "official",
+      "sourceId": "cbi-gazette-20714"
+    },
+    {
+      "time": "2006-07-23",
+      "jalali": "1385-05",
+      "jLabel": "مرداد ۱۳۸۵",
+      "acad": "1384-1385",
+      "cpi": 139,
+      "cpi1395": 17.33,
+      "status": "official",
+      "sourceId": "cbi-gazette-20714"
+    },
+    {
+      "time": "2006-08-23",
+      "jalali": "1385-06",
+      "jLabel": "شهریور ۱۳۸۵",
+      "acad": "1384-1385",
+      "cpi": 141.64,
+      "cpi1395": 17.66,
+      "status": "official",
+      "sourceId": "cbi-gazette-20714"
+    },
+    {
+      "time": "2006-09-23",
+      "jalali": "1385-07",
+      "jLabel": "مهر ۱۳۸۵",
+      "acad": "1385-1386",
+      "cpi": 143.57,
+      "cpi1395": 17.9,
+      "status": "official",
+      "sourceId": "cbi-gazette-20714"
+    },
+    {
+      "time": "2006-10-23",
+      "jalali": "1385-08",
+      "jLabel": "آبان ۱۳۸۵",
+      "acad": "1385-1386",
+      "cpi": 144.85,
+      "cpi1395": 18.06,
+      "status": "official",
+      "sourceId": "cbi-gazette-20714"
+    },
+    {
+      "time": "2006-11-22",
+      "jalali": "1385-09",
+      "jLabel": "آذر ۱۳۸۵",
+      "acad": "1385-1386",
+      "cpi": 148.38,
+      "cpi1395": 18.5,
+      "status": "official",
+      "sourceId": "cbi-gazette-20714"
+    },
+    {
+      "time": "2006-12-22",
+      "jalali": "1385-10",
+      "jLabel": "دی ۱۳۸۵",
+      "acad": "1385-1386",
+      "cpi": 151.27,
+      "cpi1395": 18.86,
+      "status": "official",
+      "sourceId": "cbi-gazette-20714"
+    },
+    {
+      "time": "2007-01-21",
+      "jalali": "1385-11",
+      "jLabel": "بهمن ۱۳۸۵",
+      "acad": "1385-1386",
+      "cpi": 153.19,
+      "cpi1395": 19.1,
+      "status": "official",
+      "sourceId": "cbi-gazette-20714"
+    },
+    {
+      "time": "2007-02-20",
+      "jalali": "1385-12",
+      "jLabel": "اسفند ۱۳۸۵",
+      "acad": "1385-1386",
+      "cpi": 154.88,
+      "cpi1395": 19.31,
+      "status": "official",
+      "sourceId": "cbi-gazette-20714"
+    },
+    {
+      "time": "2007-03-21",
+      "jalali": "1386-01",
+      "jLabel": "فروردین ۱۳۸۶",
+      "acad": "1385-1386",
+      "cpi": 157.44,
+      "cpi1395": 19.63,
+      "status": "official",
+      "sourceId": "cbi-gazette-20714"
+    },
+    {
+      "time": "2007-04-21",
+      "jalali": "1386-02",
+      "jLabel": "اردیبهشت ۱۳۸۶",
+      "acad": "1385-1386",
+      "cpi": 158.73,
+      "cpi1395": 19.79,
+      "status": "official",
+      "sourceId": "cbi-gazette-20714"
+    },
+    {
+      "time": "2007-05-22",
+      "jalali": "1386-03",
+      "jLabel": "خرداد ۱۳۸۶",
+      "acad": "1385-1386",
+      "cpi": 160.65,
+      "cpi1395": 20.03,
+      "status": "official",
+      "sourceId": "cbi-gazette-20714"
+    },
+    {
+      "time": "2007-06-22",
+      "jalali": "1386-04",
+      "jLabel": "تیر ۱۳۸۶",
+      "acad": "1385-1386",
+      "cpi": 161.93,
+      "cpi1395": 20.19,
+      "status": "official",
+      "sourceId": "cbi-gazette-20714"
+    },
+    {
+      "time": "2007-07-23",
+      "jalali": "1386-05",
+      "jLabel": "مرداد ۱۳۸۶",
+      "acad": "1385-1386",
+      "cpi": 162.9,
+      "cpi1395": 20.31,
+      "status": "official",
+      "sourceId": "cbi-gazette-20714"
+    },
+    {
+      "time": "2007-08-23",
+      "jalali": "1386-06",
+      "jLabel": "شهریور ۱۳۸۶",
+      "acad": "1385-1386",
+      "cpi": 167.07,
+      "cpi1395": 20.83,
+      "status": "official",
+      "sourceId": "cbi-gazette-20714"
+    },
+    {
+      "time": "2007-09-23",
+      "jalali": "1386-07",
+      "jLabel": "مهر ۱۳۸۶",
+      "acad": "1386-1387",
+      "cpi": 169.71,
+      "cpi1395": 21.16,
+      "status": "official",
+      "sourceId": "cbi-gazette-20714"
+    },
+    {
+      "time": "2007-10-23",
+      "jalali": "1386-08",
+      "jLabel": "آبان ۱۳۸۶",
+      "acad": "1386-1387",
+      "cpi": 172.6,
+      "cpi1395": 21.52,
+      "status": "official",
+      "sourceId": "cbi-gazette-20714"
+    },
+    {
+      "time": "2007-11-22",
+      "jalali": "1386-09",
+      "jLabel": "آذر ۱۳۸۶",
+      "acad": "1386-1387",
+      "cpi": 177.41,
+      "cpi1395": 22.12,
+      "status": "official",
+      "sourceId": "cbi-gazette-20714"
+    },
+    {
+      "time": "2007-12-22",
+      "jalali": "1386-10",
+      "jLabel": "دی ۱۳۸۶",
+      "acad": "1386-1387",
+      "cpi": 180.3,
+      "cpi1395": 22.48,
+      "status": "official",
+      "sourceId": "cbi-gazette-20714"
+    },
+    {
+      "time": "2008-01-21",
+      "jalali": "1386-11",
+      "jLabel": "بهمن ۱۳۸۶",
+      "acad": "1386-1387",
+      "cpi": 184.23,
+      "cpi1395": 22.97,
+      "status": "official",
+      "sourceId": "cbi-gazette-20714"
+    },
+    {
+      "time": "2008-02-20",
+      "jalali": "1386-12",
+      "jLabel": "اسفند ۱۳۸۶",
+      "acad": "1386-1387",
+      "cpi": 189.69,
+      "cpi1395": 23.65,
+      "status": "official",
+      "sourceId": "cbi-gazette-20714"
+    },
+    {
+      "time": "2008-03-20",
+      "jalali": "1387-01",
+      "jLabel": "فروردین ۱۳۸۷",
+      "acad": "1386-1387",
+      "cpi": 195.46,
+      "cpi1395": 24.37,
+      "status": "official",
+      "sourceId": "cbi-gazette-20714"
+    },
+    {
+      "time": "2008-04-20",
+      "jalali": "1387-02",
+      "jLabel": "اردیبهشت ۱۳۸۷",
+      "acad": "1386-1387",
+      "cpi": 198.75,
+      "cpi1395": 24.78,
+      "status": "official",
+      "sourceId": "cbi-gazette-20714"
+    },
+    {
+      "time": "2008-05-21",
+      "jalali": "1387-03",
+      "jLabel": "خرداد ۱۳۸۷",
+      "acad": "1386-1387",
+      "cpi": 203.24,
+      "cpi1395": 25.34,
+      "status": "official",
+      "sourceId": "cbi-gazette-20714"
+    },
+    {
+      "time": "2008-06-21",
+      "jalali": "1387-04",
+      "jLabel": "تیر ۱۳۸۷",
+      "acad": "1386-1387",
+      "cpi": 204.2,
+      "cpi1395": 25.46,
+      "status": "official",
+      "sourceId": "cbi-gazette-20714"
+    },
+    {
+      "time": "2008-07-22",
+      "jalali": "1387-05",
+      "jLabel": "مرداد ۱۳۸۷",
+      "acad": "1386-1387",
+      "cpi": 208.05,
+      "cpi1395": 25.94,
+      "status": "official",
+      "sourceId": "cbi-gazette-20714"
+    },
+    {
+      "time": "2008-08-22",
+      "jalali": "1387-06",
+      "jLabel": "شهریور ۱۳۸۷",
+      "acad": "1386-1387",
+      "cpi": 216.15,
+      "cpi1395": 26.95,
+      "status": "official",
+      "sourceId": "cbi-gazette-20714"
+    },
+    {
+      "time": "2008-09-22",
+      "jalali": "1387-07",
+      "jLabel": "مهر ۱۳۸۷",
+      "acad": "1387-1388",
+      "cpi": 219.68,
+      "cpi1395": 27.39,
+      "status": "official",
+      "sourceId": "cbi-gazette-20714"
+    },
+    {
+      "time": "2008-10-22",
+      "jalali": "1387-08",
+      "jLabel": "آبان ۱۳۸۷",
+      "acad": "1387-1388",
+      "cpi": 221.29,
+      "cpi1395": 27.59,
+      "status": "official",
+      "sourceId": "cbi-gazette-20714"
+    },
+    {
+      "time": "2008-11-21",
+      "jalali": "1387-09",
+      "jLabel": "آذر ۱۳۸۷",
+      "acad": "1387-1388",
+      "cpi": 224.17,
+      "cpi1395": 27.95,
+      "status": "official",
+      "sourceId": "cbi-gazette-20714"
+    },
+    {
+      "time": "2008-12-21",
+      "jalali": "1387-10",
+      "jLabel": "دی ۱۳۸۷",
+      "acad": "1387-1388",
+      "cpi": 223.21,
+      "cpi1395": 27.83,
+      "status": "official",
+      "sourceId": "cbi-gazette-20714"
+    },
+    {
+      "time": "2009-01-20",
+      "jalali": "1387-11",
+      "jLabel": "بهمن ۱۳۸۷",
+      "acad": "1387-1388",
+      "cpi": 222.25,
+      "cpi1395": 27.71,
+      "status": "official",
+      "sourceId": "cbi-gazette-20714"
+    },
+    {
+      "time": "2009-02-19",
+      "jalali": "1387-12",
+      "jLabel": "اسفند ۱۳۸۷",
+      "acad": "1387-1388",
+      "cpi": 223.21,
+      "cpi1395": 27.83,
+      "status": "official",
+      "sourceId": "cbi-gazette-20714"
+    },
+    {
+      "time": "2009-03-21",
+      "jalali": "1388-01",
+      "jLabel": "فروردین ۱۳۸۸",
+      "acad": "1387-1388",
+      "cpi": 225.78,
+      "cpi1395": 28.15,
+      "status": "official",
+      "sourceId": "cbi-gazette-20714"
+    },
+    {
+      "time": "2009-04-21",
+      "jalali": "1388-02",
+      "jLabel": "اردیبهشت ۱۳۸۸",
+      "acad": "1387-1388",
+      "cpi": 228.75,
+      "cpi1395": 28.52,
+      "status": "official",
+      "sourceId": "cbi-gazette-20714"
+    },
+    {
+      "time": "2009-05-22",
+      "jalali": "1388-03",
+      "jLabel": "خرداد ۱۳۸۸",
+      "acad": "1387-1388",
+      "cpi": 232.6,
+      "cpi1395": 29,
+      "status": "official",
+      "sourceId": "cbi-gazette-20714"
+    },
+    {
+      "time": "2009-06-22",
+      "jalali": "1388-04",
+      "jLabel": "تیر ۱۳۸۸",
+      "acad": "1387-1388",
+      "cpi": 232.92,
+      "cpi1395": 29.04,
+      "status": "official",
+      "sourceId": "cbi-gazette-20714"
+    },
+    {
+      "time": "2009-07-23",
+      "jalali": "1388-05",
+      "jLabel": "مرداد ۱۳۸۸",
+      "acad": "1387-1388",
+      "cpi": 235.16,
+      "cpi1395": 29.32,
+      "status": "official",
+      "sourceId": "cbi-gazette-20714"
+    },
+    {
+      "time": "2009-08-23",
+      "jalali": "1388-06",
+      "jLabel": "شهریور ۱۳۸۸",
+      "acad": "1387-1388",
+      "cpi": 236.12,
+      "cpi1395": 29.44,
+      "status": "official",
+      "sourceId": "cbi-gazette-20714"
+    },
+    {
+      "time": "2009-09-23",
+      "jalali": "1388-07",
+      "jLabel": "مهر ۱۳۸۸",
+      "acad": "1388-1389",
+      "cpi": 236.45,
+      "cpi1395": 29.48,
+      "status": "official",
+      "sourceId": "cbi-gazette-20714"
+    },
+    {
+      "time": "2009-10-23",
+      "jalali": "1388-08",
+      "jLabel": "آبان ۱۳۸۸",
+      "acad": "1388-1389",
+      "cpi": 237.73,
+      "cpi1395": 29.64,
+      "status": "official",
+      "sourceId": "cbi-gazette-20714"
+    },
+    {
+      "time": "2009-11-22",
+      "jalali": "1388-09",
+      "jLabel": "آذر ۱۳۸۸",
+      "acad": "1388-1389",
+      "cpi": 240.62,
+      "cpi1395": 30,
+      "status": "official",
+      "sourceId": "cbi-gazette-20714"
+    },
+    {
+      "time": "2009-12-22",
+      "jalali": "1388-10",
+      "jLabel": "دی ۱۳۸۸",
+      "acad": "1388-1389",
+      "cpi": 240.62,
+      "cpi1395": 30,
+      "status": "official",
+      "sourceId": "cbi-gazette-20714"
+    },
+    {
+      "time": "2010-01-21",
+      "jalali": "1388-11",
+      "jLabel": "بهمن ۱۳۸۸",
+      "acad": "1388-1389",
+      "cpi": 242.3,
+      "cpi1395": 30.21,
+      "status": "official",
+      "sourceId": "cbi-gazette-20714"
+    },
+    {
+      "time": "2010-02-20",
+      "jalali": "1388-12",
+      "jLabel": "اسفند ۱۳۸۸",
+      "acad": "1388-1389",
+      "cpi": 246.79,
+      "cpi1395": 30.77,
+      "status": "official",
+      "sourceId": "cbi-gazette-20714"
+    },
+    {
+      "time": "2010-03-21",
+      "jalali": "1389-01",
+      "jLabel": "فروردین ۱۳۸۹",
+      "acad": "1388-1389",
+      "cpi": 249.04,
+      "cpi1395": 31.05,
+      "status": "official",
+      "sourceId": "cbi-gazette-20714"
+    },
+    {
+      "time": "2010-04-21",
+      "jalali": "1389-02",
+      "jLabel": "اردیبهشت ۱۳۸۹",
+      "acad": "1388-1389",
+      "cpi": 250,
+      "cpi1395": 31.17,
+      "status": "official",
+      "sourceId": "cbi-gazette-20714"
+    },
+    {
+      "time": "2010-05-22",
+      "jalali": "1389-03",
+      "jLabel": "خرداد ۱۳۸۹",
+      "acad": "1388-1389",
+      "cpi": 251.92,
+      "cpi1395": 31.41,
+      "status": "official",
+      "sourceId": "cbi-gazette-20714"
+    },
+    {
+      "time": "2010-06-22",
+      "jalali": "1389-04",
+      "jLabel": "تیر ۱۳۸۹",
+      "acad": "1388-1389",
+      "cpi": 254.49,
+      "cpi1395": 31.73,
+      "status": "official",
+      "sourceId": "cbi-gazette-20714"
+    },
+    {
+      "time": "2010-07-23",
+      "jalali": "1389-05",
+      "jLabel": "مرداد ۱۳۸۹",
+      "acad": "1388-1389",
+      "cpi": 257.78,
+      "cpi1395": 32.14,
+      "status": "official",
+      "sourceId": "cbi-gazette-20714"
+    },
+    {
+      "time": "2010-08-23",
+      "jalali": "1389-06",
+      "jLabel": "شهریور ۱۳۸۹",
+      "acad": "1388-1389",
+      "cpi": 259.7,
+      "cpi1395": 32.38,
+      "status": "official",
+      "sourceId": "cbi-gazette-20714"
+    },
+    {
+      "time": "2010-09-23",
+      "jalali": "1389-07",
+      "jLabel": "مهر ۱۳۸۹",
+      "acad": "1389-1390",
+      "cpi": 264.52,
+      "cpi1395": 32.98,
+      "status": "official",
+      "sourceId": "cbi-gazette-20714"
+    },
+    {
+      "time": "2010-10-23",
+      "jalali": "1389-08",
+      "jLabel": "آبان ۱۳۸۹",
+      "acad": "1389-1390",
+      "cpi": 267.4,
+      "cpi1395": 33.34,
+      "status": "official",
+      "sourceId": "cbi-gazette-20714"
+    },
+    {
+      "time": "2010-11-22",
+      "jalali": "1389-09",
+      "jLabel": "آذر ۱۳۸۹",
+      "acad": "1389-1390",
+      "cpi": 271.66,
+      "cpi1395": 33.87,
+      "status": "official",
+      "sourceId": "cbi-gazette-20714"
+    },
+    {
+      "time": "2010-12-22",
+      "jalali": "1389-10",
+      "jLabel": "دی ۱۳۸۹",
+      "acad": "1389-1390",
+      "cpi": 278.71,
+      "cpi1395": 34.75,
+      "status": "official",
+      "sourceId": "cbi-gazette-20714"
+    },
+    {
+      "time": "2011-01-21",
+      "jalali": "1389-11",
+      "jLabel": "بهمن ۱۳۸۹",
+      "acad": "1389-1390",
+      "cpi": 285.77,
+      "cpi1395": 35.63,
+      "status": "official",
+      "sourceId": "cbi-gazette-20714"
+    },
+    {
+      "time": "2011-02-20",
+      "jalali": "1389-12",
+      "jLabel": "اسفند ۱۳۸۹",
+      "acad": "1389-1390",
+      "cpi": 295.48,
+      "cpi1395": 36.84,
+      "status": "official",
+      "sourceId": "cbi-gazette-20714"
+    },
+    {
+      "time": "2011-03-21",
+      "jalali": "1390-01",
+      "jLabel": "فروردین ۱۳۹۰",
+      "acad": "1389-1390",
+      "cpi": 300.77,
+      "cpi1395": 37.5,
+      "status": "official",
+      "sourceId": "cbi-gazette-20714"
+    },
+    {
+      "time": "2011-04-21",
+      "jalali": "1390-02",
+      "jLabel": "اردیبهشت ۱۳۹۰",
+      "acad": "1389-1390",
+      "cpi": 305.58,
+      "cpi1395": 38.1,
+      "status": "official",
+      "sourceId": "cbi-gazette-20714"
+    },
+    {
+      "time": "2011-05-22",
+      "jalali": "1390-03",
+      "jLabel": "خرداد ۱۳۹۰",
+      "acad": "1389-1390",
+      "cpi": 309.59,
+      "cpi1395": 38.6,
+      "status": "official",
+      "sourceId": "cbi-gazette-20714"
+    },
+    {
+      "time": "2011-06-22",
+      "jalali": "1390-04",
+      "jLabel": "تیر ۱۳۹۰",
+      "acad": "1389-1390",
+      "cpi": 310.39,
+      "cpi1395": 38.7,
+      "status": "official",
+      "sourceId": "cbi-gazette-20714"
+    },
+    {
+      "time": "2011-07-23",
+      "jalali": "1390-05",
+      "jLabel": "مرداد ۱۳۹۰",
+      "acad": "1389-1390",
+      "cpi": 313.6,
+      "cpi1395": 39.1,
+      "status": "official",
+      "sourceId": "cbi-gazette-20714"
+    },
+    {
+      "time": "2011-08-23",
+      "jalali": "1390-06",
+      "jLabel": "شهریور ۱۳۹۰",
+      "acad": "1389-1390",
+      "cpi": 319.22,
+      "cpi1395": 39.8,
+      "status": "official",
+      "sourceId": "cbi-gazette-20714"
+    },
     {
       "time": "2011-09-23",
       "jalali": "1390-07",
       "jLabel": "مهر ۱۳۹۰",
       "acad": "1390-1391",
-      "cpi": 100,
+      "cpi": 322.43,
       "cpi1395": 40.2,
       "status": "official",
       "sourceId": "cbi-gazette-20714"
@@ -24,7 +984,7 @@
       "jalali": "1390-08",
       "jLabel": "آبان ۱۳۹۰",
       "acad": "1390-1391",
-      "cpi": 101.49,
+      "cpi": 327.24,
       "cpi1395": 40.8,
       "status": "official",
       "sourceId": "cbi-gazette-20714"
@@ -34,7 +994,7 @@
       "jalali": "1390-09",
       "jLabel": "آذر ۱۳۹۰",
       "acad": "1390-1391",
-      "cpi": 102.99,
+      "cpi": 332.05,
       "cpi1395": 41.4,
       "status": "official",
       "sourceId": "cbi-gazette-20714"
@@ -44,7 +1004,7 @@
       "jalali": "1390-10",
       "jLabel": "دی ۱۳۹۰",
       "acad": "1390-1391",
-      "cpi": 104.48,
+      "cpi": 336.86,
       "cpi1395": 42,
       "status": "official",
       "sourceId": "cbi-gazette-20714"
@@ -54,7 +1014,7 @@
       "jalali": "1390-11",
       "jLabel": "بهمن ۱۳۹۰",
       "acad": "1390-1391",
-      "cpi": 107.21,
+      "cpi": 345.68,
       "cpi1395": 43.1,
       "status": "official",
       "sourceId": "cbi-gazette-20714"
@@ -64,7 +1024,7 @@
       "jalali": "1390-12",
       "jLabel": "اسفند ۱۳۹۰",
       "acad": "1390-1391",
-      "cpi": 110.7,
+      "cpi": 356.91,
       "cpi1395": 44.5,
       "status": "official",
       "sourceId": "cbi-gazette-20714"
@@ -74,7 +1034,7 @@
       "jalali": "1391-01",
       "jLabel": "فروردین ۱۳۹۱",
       "acad": "1390-1391",
-      "cpi": 113.18,
+      "cpi": 364.93,
       "cpi1395": 45.5,
       "status": "official",
       "sourceId": "cbi-gazette-20714"
@@ -84,7 +1044,7 @@
       "jalali": "1391-02",
       "jLabel": "اردیبهشت ۱۳۹۱",
       "acad": "1390-1391",
-      "cpi": 115.92,
+      "cpi": 373.76,
       "cpi1395": 46.6,
       "status": "official",
       "sourceId": "cbi-gazette-20714"
@@ -94,7 +1054,7 @@
       "jalali": "1391-03",
       "jLabel": "خرداد ۱۳۹۱",
       "acad": "1390-1391",
-      "cpi": 117.16,
+      "cpi": 377.77,
       "cpi1395": 47.1,
       "status": "official",
       "sourceId": "cbi-gazette-20714"
@@ -104,7 +1064,7 @@
       "jalali": "1391-04",
       "jLabel": "تیر ۱۳۹۱",
       "acad": "1390-1391",
-      "cpi": 119.65,
+      "cpi": 385.79,
       "cpi1395": 48.1,
       "status": "official",
       "sourceId": "cbi-gazette-20714"
@@ -114,7 +1074,7 @@
       "jalali": "1391-05",
       "jLabel": "مرداد ۱۳۹۱",
       "acad": "1390-1391",
-      "cpi": 121.64,
+      "cpi": 392.2,
       "cpi1395": 48.9,
       "status": "official",
       "sourceId": "cbi-gazette-20714"
@@ -124,7 +1084,7 @@
       "jalali": "1391-06",
       "jLabel": "شهریور ۱۳۹۱",
       "acad": "1390-1391",
-      "cpi": 125.12,
+      "cpi": 403.43,
       "cpi1395": 50.3,
       "status": "official",
       "sourceId": "cbi-gazette-20714"
@@ -134,7 +1094,7 @@
       "jalali": "1391-07",
       "jLabel": "مهر ۱۳۹۱",
       "acad": "1391-1392",
-      "cpi": 131.09,
+      "cpi": 422.68,
       "cpi1395": 52.7,
       "status": "official",
       "sourceId": "cbi-gazette-20714"
@@ -144,7 +1104,7 @@
       "jalali": "1391-08",
       "jLabel": "آبان ۱۳۹۱",
       "acad": "1391-1392",
-      "cpi": 137.31,
+      "cpi": 442.73,
       "cpi1395": 55.2,
       "status": "official",
       "sourceId": "cbi-gazette-20714"
@@ -154,7 +1114,7 @@
       "jalali": "1391-09",
       "jLabel": "آذر ۱۳۹۱",
       "acad": "1391-1392",
-      "cpi": 140.3,
+      "cpi": 452.36,
       "cpi1395": 56.4,
       "status": "official",
       "sourceId": "cbi-gazette-20714"
@@ -164,7 +1124,7 @@
       "jalali": "1391-10",
       "jLabel": "دی ۱۳۹۱",
       "acad": "1391-1392",
-      "cpi": 143.03,
+      "cpi": 461.18,
       "cpi1395": 57.5,
       "status": "official",
       "sourceId": "cbi-gazette-20714"
@@ -174,7 +1134,7 @@
       "jalali": "1391-11",
       "jLabel": "بهمن ۱۳۹۱",
       "acad": "1391-1392",
-      "cpi": 150.5,
+      "cpi": 485.24,
       "cpi1395": 60.5,
       "status": "official",
       "sourceId": "cbi-gazette-20714"
@@ -184,7 +1144,7 @@
       "jalali": "1391-12",
       "jLabel": "اسفند ۱۳۹۱",
       "acad": "1391-1392",
-      "cpi": 156.47,
+      "cpi": 504.49,
       "cpi1395": 62.9,
       "status": "official",
       "sourceId": "cbi-gazette-20714"
@@ -194,7 +1154,7 @@
       "jalali": "1392-01",
       "jLabel": "فروردین ۱۳۹۲",
       "acad": "1391-1392",
-      "cpi": 160.95,
+      "cpi": 518.93,
       "cpi1395": 64.7,
       "status": "official",
       "sourceId": "cbi-gazette-20714"
@@ -204,7 +1164,7 @@
       "jalali": "1392-02",
       "jLabel": "اردیبهشت ۱۳۹۲",
       "acad": "1391-1392",
-      "cpi": 164.18,
+      "cpi": 529.36,
       "cpi1395": 66,
       "status": "official",
       "sourceId": "cbi-gazette-20714"
@@ -214,7 +1174,7 @@
       "jalali": "1392-03",
       "jLabel": "خرداد ۱۳۹۲",
       "acad": "1391-1392",
-      "cpi": 169.9,
+      "cpi": 547.8,
       "cpi1395": 68.3,
       "status": "official",
       "sourceId": "cbi-gazette-20714"
@@ -224,7 +1184,7 @@
       "jalali": "1392-04",
       "jLabel": "تیر ۱۳۹۲",
       "acad": "1391-1392",
-      "cpi": 172.14,
+      "cpi": 555.02,
       "cpi1395": 69.2,
       "status": "official",
       "sourceId": "cbi-gazette-20714"
@@ -234,7 +1194,7 @@
       "jalali": "1392-05",
       "jLabel": "مرداد ۱۳۹۲",
       "acad": "1391-1392",
-      "cpi": 174.13,
+      "cpi": 561.44,
       "cpi1395": 70,
       "status": "official",
       "sourceId": "cbi-gazette-20714"
@@ -244,7 +1204,7 @@
       "jalali": "1392-06",
       "jLabel": "شهریور ۱۳۹۲",
       "acad": "1391-1392",
-      "cpi": 177.11,
+      "cpi": 571.06,
       "cpi1395": 71.2,
       "status": "official",
       "sourceId": "cbi-gazette-20714"
@@ -254,7 +1214,7 @@
       "jalali": "1392-07",
       "jLabel": "مهر ۱۳۹۲",
       "acad": "1392-1393",
-      "cpi": 179.35,
+      "cpi": 578.28,
       "cpi1395": 72.1,
       "status": "official",
       "sourceId": "cbi-gazette-20714"
@@ -264,7 +1224,7 @@
       "jalali": "1392-08",
       "jLabel": "آبان ۱۳۹۲",
       "acad": "1392-1393",
-      "cpi": 181.09,
+      "cpi": 583.89,
       "cpi1395": 72.8,
       "status": "official",
       "sourceId": "cbi-gazette-20714"
@@ -274,7 +1234,7 @@
       "jalali": "1392-09",
       "jLabel": "آذر ۱۳۹۲",
       "acad": "1392-1393",
-      "cpi": 181.84,
+      "cpi": 586.3,
       "cpi1395": 73.1,
       "status": "official",
       "sourceId": "cbi-gazette-20714"
@@ -284,7 +1244,7 @@
       "jalali": "1392-10",
       "jLabel": "دی ۱۳۹۲",
       "acad": "1392-1393",
-      "cpi": 184.08,
+      "cpi": 593.52,
       "cpi1395": 74,
       "status": "official",
       "sourceId": "cbi-gazette-20714"
@@ -294,7 +1254,7 @@
       "jalali": "1392-11",
       "jLabel": "بهمن ۱۳۹۲",
       "acad": "1392-1393",
-      "cpi": 184.83,
+      "cpi": 595.93,
       "cpi1395": 74.3,
       "status": "official",
       "sourceId": "cbi-gazette-20714"
@@ -304,7 +1264,7 @@
       "jalali": "1392-12",
       "jLabel": "اسفند ۱۳۹۲",
       "acad": "1392-1393",
-      "cpi": 187.06,
+      "cpi": 603.14,
       "cpi1395": 75.2,
       "status": "official",
       "sourceId": "cbi-gazette-20714"
@@ -314,7 +1274,7 @@
       "jalali": "1393-01",
       "jLabel": "فروردین ۱۳۹۳",
       "acad": "1392-1393",
-      "cpi": 189.05,
+      "cpi": 609.56,
       "cpi1395": 76,
       "status": "official",
       "sourceId": "cbi-gazette-20714"
@@ -324,7 +1284,7 @@
       "jalali": "1393-02",
       "jLabel": "اردیبهشت ۱۳۹۳",
       "acad": "1392-1393",
-      "cpi": 191.29,
+      "cpi": 616.78,
       "cpi1395": 76.9,
       "status": "official",
       "sourceId": "cbi-gazette-20714"
@@ -334,7 +1294,7 @@
       "jalali": "1393-03",
       "jLabel": "خرداد ۱۳۹۳",
       "acad": "1392-1393",
-      "cpi": 194.53,
+      "cpi": 627.21,
       "cpi1395": 78.2,
       "status": "official",
       "sourceId": "cbi-gazette-20714"
@@ -344,7 +1304,7 @@
       "jalali": "1393-04",
       "jLabel": "تیر ۱۳۹۳",
       "acad": "1392-1393",
-      "cpi": 197.26,
+      "cpi": 636.03,
       "cpi1395": 79.3,
       "status": "official",
       "sourceId": "cbi-gazette-20714"
@@ -354,7 +1314,7 @@
       "jalali": "1393-05",
       "jLabel": "مرداد ۱۳۹۳",
       "acad": "1392-1393",
-      "cpi": 200,
+      "cpi": 644.85,
       "cpi1395": 80.4,
       "status": "official",
       "sourceId": "cbi-gazette-20714"
@@ -364,7 +1324,7 @@
       "jalali": "1393-06",
       "jLabel": "شهریور ۱۳۹۳",
       "acad": "1392-1393",
-      "cpi": 202.49,
+      "cpi": 652.87,
       "cpi1395": 81.4,
       "status": "official",
       "sourceId": "cbi-gazette-20714"
@@ -374,7 +1334,7 @@
       "jalali": "1393-07",
       "jLabel": "مهر ۱۳۹۳",
       "acad": "1393-1394",
-      "cpi": 205.47,
+      "cpi": 662.5,
       "cpi1395": 82.6,
       "status": "official",
       "sourceId": "cbi-gazette-20714"
@@ -384,7 +1344,7 @@
       "jalali": "1393-08",
       "jLabel": "آبان ۱۳۹۳",
       "acad": "1393-1394",
-      "cpi": 208.46,
+      "cpi": 672.12,
       "cpi1395": 83.8,
       "status": "official",
       "sourceId": "cbi-gazette-20714"
@@ -394,7 +1354,7 @@
       "jalali": "1393-09",
       "jLabel": "آذر ۱۳۹۳",
       "acad": "1393-1394",
-      "cpi": 212.44,
+      "cpi": 684.95,
       "cpi1395": 85.4,
       "status": "official",
       "sourceId": "cbi-gazette-20714"
@@ -404,7 +1364,7 @@
       "jalali": "1393-10",
       "jLabel": "دی ۱۳۹۳",
       "acad": "1393-1394",
-      "cpi": 212.94,
+      "cpi": 686.56,
       "cpi1395": 85.6,
       "status": "official",
       "sourceId": "cbi-gazette-20714"
@@ -414,7 +1374,7 @@
       "jalali": "1393-11",
       "jLabel": "بهمن ۱۳۹۳",
       "acad": "1393-1394",
-      "cpi": 214.68,
+      "cpi": 692.17,
       "cpi1395": 86.3,
       "status": "official",
       "sourceId": "cbi-gazette-20714"
@@ -424,7 +1384,7 @@
       "jalali": "1393-12",
       "jLabel": "اسفند ۱۳۹۳",
       "acad": "1393-1394",
-      "cpi": 217.41,
+      "cpi": 700.99,
       "cpi1395": 87.4,
       "status": "official",
       "sourceId": "cbi-gazette-20714"
@@ -434,7 +1394,7 @@
       "jalali": "1394-01",
       "jLabel": "فروردین ۱۳۹۴",
       "acad": "1393-1394",
-      "cpi": 220.15,
+      "cpi": 709.82,
       "cpi1395": 88.5,
       "status": "official",
       "sourceId": "cbi-gazette-20714"
@@ -444,7 +1404,7 @@
       "jalali": "1394-02",
       "jLabel": "اردیبهشت ۱۳۹۴",
       "acad": "1393-1394",
-      "cpi": 222.39,
+      "cpi": 717.04,
       "cpi1395": 89.4,
       "status": "official",
       "sourceId": "cbi-gazette-20714"
@@ -454,7 +1414,7 @@
       "jalali": "1394-03",
       "jLabel": "خرداد ۱۳۹۴",
       "acad": "1393-1394",
-      "cpi": 226.12,
+      "cpi": 729.07,
       "cpi1395": 90.9,
       "status": "official",
       "sourceId": "cbi-gazette-20714"
@@ -464,7 +1424,7 @@
       "jalali": "1394-04",
       "jLabel": "تیر ۱۳۹۴",
       "acad": "1393-1394",
-      "cpi": 225.37,
+      "cpi": 726.66,
       "cpi1395": 90.6,
       "status": "official",
       "sourceId": "cbi-gazette-20714"
@@ -474,7 +1434,7 @@
       "jalali": "1394-05",
       "jLabel": "مرداد ۱۳۹۴",
       "acad": "1393-1394",
-      "cpi": 225.12,
+      "cpi": 725.86,
       "cpi1395": 90.5,
       "status": "official",
       "sourceId": "cbi-gazette-20714"
@@ -484,7 +1444,7 @@
       "jalali": "1394-06",
       "jLabel": "شهریور ۱۳۹۴",
       "acad": "1393-1394",
-      "cpi": 226.37,
+      "cpi": 729.87,
       "cpi1395": 91,
       "status": "official",
       "sourceId": "cbi-gazette-20714"
@@ -494,7 +1454,7 @@
       "jalali": "1394-07",
       "jLabel": "مهر ۱۳۹۴",
       "acad": "1394-1395",
-      "cpi": 227.61,
+      "cpi": 733.88,
       "cpi1395": 91.5,
       "status": "official",
       "sourceId": "cbi-gazette-20714"
@@ -504,7 +1464,7 @@
       "jalali": "1394-08",
       "jLabel": "آبان ۱۳۹۴",
       "acad": "1394-1395",
-      "cpi": 229.35,
+      "cpi": 739.49,
       "cpi1395": 92.2,
       "status": "official",
       "sourceId": "cbi-gazette-20714"
@@ -514,7 +1474,7 @@
       "jalali": "1394-09",
       "jLabel": "آذر ۱۳۹۴",
       "acad": "1394-1395",
-      "cpi": 232.34,
+      "cpi": 749.12,
       "cpi1395": 93.4,
       "status": "official",
       "sourceId": "cbi-gazette-20714"
@@ -524,7 +1484,7 @@
       "jalali": "1394-10",
       "jLabel": "دی ۱۳۹۴",
       "acad": "1394-1395",
-      "cpi": 233.33,
+      "cpi": 752.33,
       "cpi1395": 93.8,
       "status": "official",
       "sourceId": "cbi-gazette-20714"
@@ -534,7 +1494,7 @@
       "jalali": "1394-11",
       "jLabel": "بهمن ۱۳۹۴",
       "acad": "1394-1395",
-      "cpi": 233.83,
+      "cpi": 753.93,
       "cpi1395": 94,
       "status": "official",
       "sourceId": "cbi-gazette-20714"
@@ -544,7 +1504,7 @@
       "jalali": "1394-12",
       "jLabel": "اسفند ۱۳۹۴",
       "acad": "1394-1395",
-      "cpi": 235.57,
+      "cpi": 759.54,
       "cpi1395": 94.7,
       "status": "official",
       "sourceId": "cbi-gazette-20714"
@@ -554,7 +1514,7 @@
       "jalali": "1395-01",
       "jLabel": "فروردین ۱۳۹۵",
       "acad": "1394-1395",
-      "cpi": 236.32,
+      "cpi": 761.95,
       "cpi1395": 95,
       "status": "official",
       "sourceId": "cbi-cpi-urban"
@@ -564,7 +1524,7 @@
       "jalali": "1395-02",
       "jLabel": "اردیبهشت ۱۳۹۵",
       "acad": "1394-1395",
-      "cpi": 239.55,
+      "cpi": 772.38,
       "cpi1395": 96.3,
       "status": "official",
       "sourceId": "cbi-cpi-urban"
@@ -574,7 +1534,7 @@
       "jalali": "1395-03",
       "jLabel": "خرداد ۱۳۹۵",
       "acad": "1394-1395",
-      "cpi": 243.03,
+      "cpi": 783.61,
       "cpi1395": 97.7,
       "status": "official",
       "sourceId": "cbi-cpi-urban"
@@ -584,7 +1544,7 @@
       "jalali": "1395-04",
       "jLabel": "تیر ۱۳۹۵",
       "acad": "1394-1395",
-      "cpi": 244.53,
+      "cpi": 788.42,
       "cpi1395": 98.3,
       "status": "official",
       "sourceId": "cbi-cpi-urban"
@@ -594,7 +1554,7 @@
       "jalali": "1395-05",
       "jLabel": "مرداد ۱۳۹۵",
       "acad": "1394-1395",
-      "cpi": 246.77,
+      "cpi": 795.64,
       "cpi1395": 99.2,
       "status": "official",
       "sourceId": "cbi-cpi-urban"
@@ -604,7 +1564,7 @@
       "jalali": "1395-06",
       "jLabel": "شهریور ۱۳۹۵",
       "acad": "1394-1395",
-      "cpi": 247.76,
+      "cpi": 798.85,
       "cpi1395": 99.6,
       "status": "official",
       "sourceId": "cbi-cpi-urban"
@@ -614,7 +1574,7 @@
       "jalali": "1395-07",
       "jLabel": "مهر ۱۳۹۵",
       "acad": "1395-1396",
-      "cpi": 248.76,
+      "cpi": 802.05,
       "cpi1395": 100,
       "status": "official",
       "sourceId": "cbi-cpi-urban"
@@ -624,7 +1584,7 @@
       "jalali": "1395-08",
       "jLabel": "آبان ۱۳۹۵",
       "acad": "1395-1396",
-      "cpi": 249.25,
+      "cpi": 803.66,
       "cpi1395": 100.2,
       "status": "official",
       "sourceId": "cbi-cpi-urban"
@@ -634,7 +1594,7 @@
       "jalali": "1395-09",
       "jLabel": "آذر ۱۳۹۵",
       "acad": "1395-1396",
-      "cpi": 252.99,
+      "cpi": 815.69,
       "cpi1395": 101.7,
       "status": "official",
       "sourceId": "cbi-cpi-urban"
@@ -644,7 +1604,7 @@
       "jalali": "1395-10",
       "jLabel": "دی ۱۳۹۵",
       "acad": "1395-1396",
-      "cpi": 254.98,
+      "cpi": 822.1,
       "cpi1395": 102.5,
       "status": "official",
       "sourceId": "cbi-cpi-urban"
@@ -654,7 +1614,7 @@
       "jalali": "1395-11",
       "jLabel": "بهمن ۱۳۹۵",
       "acad": "1395-1396",
-      "cpi": 257.96,
+      "cpi": 831.73,
       "cpi1395": 103.7,
       "status": "official",
       "sourceId": "cbi-cpi-urban"
@@ -664,7 +1624,7 @@
       "jalali": "1395-12",
       "jLabel": "اسفند ۱۳۹۵",
       "acad": "1395-1396",
-      "cpi": 263.43,
+      "cpi": 849.37,
       "cpi1395": 105.9,
       "status": "official",
       "sourceId": "cbi-cpi-urban"
@@ -674,7 +1634,7 @@
       "jalali": "1396-01",
       "jLabel": "فروردین ۱۳۹۶",
       "acad": "1395-1396",
-      "cpi": 266.42,
+      "cpi": 859,
       "cpi1395": 107.1,
       "status": "official",
       "sourceId": "cbi-cpi-urban"
@@ -684,7 +1644,7 @@
       "jalali": "1396-02",
       "jLabel": "اردیبهشت ۱۳۹۶",
       "acad": "1395-1396",
-      "cpi": 266.42,
+      "cpi": 859,
       "cpi1395": 107.1,
       "status": "official",
       "sourceId": "cbi-cpi-urban"
@@ -694,7 +1654,7 @@
       "jalali": "1396-03",
       "jLabel": "خرداد ۱۳۹۶",
       "acad": "1395-1396",
-      "cpi": 268.16,
+      "cpi": 864.61,
       "cpi1395": 107.8,
       "status": "official",
       "sourceId": "cbi-cpi-urban"
@@ -704,7 +1664,7 @@
       "jalali": "1396-04",
       "jLabel": "تیر ۱۳۹۶",
       "acad": "1395-1396",
-      "cpi": 267.41,
+      "cpi": 862.21,
       "cpi1395": 107.5,
       "status": "official",
       "sourceId": "cbi-cpi-urban"
@@ -714,7 +1674,7 @@
       "jalali": "1396-05",
       "jLabel": "مرداد ۱۳۹۶",
       "acad": "1395-1396",
-      "cpi": 267.91,
+      "cpi": 863.81,
       "cpi1395": 107.7,
       "status": "official",
       "sourceId": "cbi-cpi-urban"
@@ -724,7 +1684,7 @@
       "jalali": "1396-06",
       "jLabel": "شهریور ۱۳۹۶",
       "acad": "1395-1396",
-      "cpi": 268.66,
+      "cpi": 866.22,
       "cpi1395": 108,
       "status": "official",
       "sourceId": "cbi-cpi-urban"
@@ -734,7 +1694,7 @@
       "jalali": "1396-07",
       "jLabel": "مهر ۱۳۹۶",
       "acad": "1396-1397",
-      "cpi": 269.65,
+      "cpi": 869.43,
       "cpi1395": 108.4,
       "status": "official",
       "sourceId": "cbi-cpi-urban"
@@ -744,7 +1704,7 @@
       "jalali": "1396-08",
       "jLabel": "آبان ۱۳۹۶",
       "acad": "1396-1397",
-      "cpi": 273.13,
+      "cpi": 880.65,
       "cpi1395": 109.8,
       "status": "official",
       "sourceId": "cbi-cpi-urban"
@@ -754,7 +1714,7 @@
       "jalali": "1396-09",
       "jLabel": "آذر ۱۳۹۶",
       "acad": "1396-1397",
-      "cpi": 278.36,
+      "cpi": 897.5,
       "cpi1395": 111.9,
       "status": "official",
       "sourceId": "cbi-cpi-urban"
@@ -764,7 +1724,7 @@
       "jalali": "1396-10",
       "jLabel": "دی ۱۳۹۶",
       "acad": "1396-1397",
-      "cpi": 279.6,
+      "cpi": 901.51,
       "cpi1395": 112.4,
       "status": "official",
       "sourceId": "cbi-cpi-urban"
@@ -774,7 +1734,7 @@
       "jalali": "1396-11",
       "jLabel": "بهمن ۱۳۹۶",
       "acad": "1396-1397",
-      "cpi": 282.09,
+      "cpi": 909.53,
       "cpi1395": 113.4,
       "status": "official",
       "sourceId": "cbi-cpi-urban"
@@ -784,7 +1744,7 @@
       "jalali": "1396-12",
       "jLabel": "اسفند ۱۳۹۶",
       "acad": "1396-1397",
-      "cpi": 285.32,
+      "cpi": 919.96,
       "cpi1395": 114.7,
       "status": "official",
       "sourceId": "cbi-cpi-urban"
@@ -794,7 +1754,7 @@
       "jalali": "1397-01",
       "jLabel": "فروردین ۱۳۹۷",
       "acad": "1396-1397",
-      "cpi": 287.56,
+      "cpi": 927.17,
       "cpi1395": 115.6,
       "status": "official",
       "sourceId": "cbi-cpi-urban"
@@ -804,7 +1764,7 @@
       "jalali": "1397-02",
       "jLabel": "اردیبهشت ۱۳۹۷",
       "acad": "1396-1397",
-      "cpi": 292.29,
+      "cpi": 942.41,
       "cpi1395": 117.5,
       "status": "official",
       "sourceId": "cbi-cpi-urban"
@@ -814,7 +1774,7 @@
       "jalali": "1397-03",
       "jLabel": "خرداد ۱۳۹۷",
       "acad": "1396-1397",
-      "cpi": 304.98,
+      "cpi": 983.32,
       "cpi1395": 122.6,
       "status": "official",
       "sourceId": "cbi-cpi-urban"
@@ -824,7 +1784,7 @@
       "jalali": "1397-04",
       "jLabel": "تیر ۱۳۹۷",
       "acad": "1396-1397",
-      "cpi": 315.42,
+      "cpi": 1017,
       "cpi1395": 126.8,
       "status": "official",
       "sourceId": "cbi-cpi-urban"
@@ -834,7 +1794,7 @@
       "jalali": "1397-05",
       "jLabel": "مرداد ۱۳۹۷",
       "acad": "1396-1397",
-      "cpi": 332.84,
+      "cpi": 1073.15,
       "cpi1395": 133.8,
       "status": "official",
       "sourceId": "cbi-cpi-urban"
@@ -844,7 +1804,7 @@
       "jalali": "1397-06",
       "jLabel": "شهریور ۱۳۹۷",
       "acad": "1396-1397",
-      "cpi": 352.99,
+      "cpi": 1138.11,
       "cpi1395": 141.9,
       "status": "official",
       "sourceId": "cbi-cpi-urban"
@@ -854,7 +1814,7 @@
       "jalali": "1397-07",
       "jLabel": "مهر ۱۳۹۷",
       "acad": "1397-1398",
-      "cpi": 369.15,
+      "cpi": 1190.25,
       "cpi1395": 148.4,
       "status": "official",
       "sourceId": "cbi-cpi-urban"
@@ -864,7 +1824,7 @@
       "jalali": "1397-08",
       "jLabel": "آبان ۱۳۹۷",
       "acad": "1397-1398",
-      "cpi": 382.09,
+      "cpi": 1231.95,
       "cpi1395": 153.6,
       "status": "official",
       "sourceId": "cbi-cpi-urban"
@@ -874,7 +1834,7 @@
       "jalali": "1397-09",
       "jLabel": "آذر ۱۳۹۷",
       "acad": "1397-1398",
-      "cpi": 396.27,
+      "cpi": 1277.67,
       "cpi1395": 159.3,
       "status": "official",
       "sourceId": "cbi-cpi-urban"
@@ -884,7 +1844,7 @@
       "jalali": "1397-10",
       "jLabel": "دی ۱۳۹۷",
       "acad": "1397-1398",
-      "cpi": 403.23,
+      "cpi": 1300.13,
       "cpi1395": 162.1,
       "status": "official",
       "sourceId": "cbi-cpi-urban"
@@ -894,7 +1854,7 @@
       "jalali": "1397-11",
       "jLabel": "بهمن ۱۳۹۷",
       "acad": "1397-1398",
-      "cpi": 417.16,
+      "cpi": 1345.04,
       "cpi1395": 167.7,
       "status": "official",
       "sourceId": "cbi-cpi-urban"
@@ -904,7 +1864,7 @@
       "jalali": "1397-12",
       "jLabel": "اسفند ۱۳۹۷",
       "acad": "1397-1398",
-      "cpi": 439.8,
+      "cpi": 1418.03,
       "cpi1395": 176.8,
       "status": "official",
       "sourceId": "cbi-cpi-urban"
@@ -914,7 +1874,7 @@
       "jalali": "1398-01",
       "jLabel": "فروردین ۱۳۹۸",
       "acad": "1397-1398",
-      "cpi": 454.48,
+      "cpi": 1465.35,
       "cpi1395": 182.7,
       "status": "official",
       "sourceId": "cbi-cpi-urban"
@@ -924,7 +1884,7 @@
       "jalali": "1398-02",
       "jLabel": "اردیبهشت ۱۳۹۸",
       "acad": "1397-1398",
-      "cpi": 468.16,
+      "cpi": 1509.46,
       "cpi1395": 188.2,
       "status": "official",
       "sourceId": "cbi-cpi-urban"
@@ -934,7 +1894,7 @@
       "jalali": "1398-03",
       "jLabel": "خرداد ۱۳۹۸",
       "acad": "1397-1398",
-      "cpi": 479.1,
+      "cpi": 1544.75,
       "cpi1395": 192.6,
       "status": "official",
       "sourceId": "cbi-cpi-urban"
@@ -944,7 +1904,7 @@
       "jalali": "1398-04",
       "jLabel": "تیر ۱۳۹۸",
       "acad": "1397-1398",
-      "cpi": 489.8,
+      "cpi": 1579.24,
       "cpi1395": 196.9,
       "status": "official",
       "sourceId": "cbi-cpi-urban"
@@ -954,7 +1914,7 @@
       "jalali": "1398-05",
       "jLabel": "مرداد ۱۳۹۸",
       "acad": "1397-1398",
-      "cpi": 493.78,
+      "cpi": 1592.08,
       "cpi1395": 198.5,
       "status": "official",
       "sourceId": "cbi-cpi-urban"
@@ -964,7 +1924,7 @@
       "jalali": "1398-06",
       "jLabel": "شهریور ۱۳۹۸",
       "acad": "1397-1398",
-      "cpi": 497.76,
+      "cpi": 1604.91,
       "cpi1395": 200.1,
       "status": "official",
       "sourceId": "cbi-cpi-urban"
@@ -974,7 +1934,7 @@
       "jalali": "1398-07",
       "jLabel": "مهر ۱۳۹۸",
       "acad": "1398-1399",
-      "cpi": 501,
+      "cpi": 1615.34,
       "cpi1395": 201.4,
       "status": "official",
       "sourceId": "cbi-cpi-urban"
@@ -984,7 +1944,7 @@
       "jalali": "1398-08",
       "jLabel": "آبان ۱۳۹۸",
       "acad": "1398-1399",
-      "cpi": 507.71,
+      "cpi": 1636.99,
       "cpi1395": 204.1,
       "status": "official",
       "sourceId": "cbi-cpi-urban"
@@ -994,7 +1954,7 @@
       "jalali": "1398-09",
       "jLabel": "آذر ۱۳۹۸",
       "acad": "1398-1399",
-      "cpi": 528.61,
+      "cpi": 1704.36,
       "cpi1395": 212.5,
       "status": "official",
       "sourceId": "cbi-cpi-urban"
@@ -1004,7 +1964,7 @@
       "jalali": "1398-10",
       "jLabel": "دی ۱۳۹۸",
       "acad": "1398-1399",
-      "cpi": 534.08,
+      "cpi": 1722.01,
       "cpi1395": 214.7,
       "status": "official",
       "sourceId": "cbi-cpi-urban"
@@ -1014,7 +1974,7 @@
       "jalali": "1398-11",
       "jLabel": "بهمن ۱۳۹۸",
       "acad": "1398-1399",
-      "cpi": 546.27,
+      "cpi": 1761.31,
       "cpi1395": 219.6,
       "status": "official",
       "sourceId": "cbi-cpi-urban"
@@ -1024,7 +1984,7 @@
       "jalali": "1398-12",
       "jLabel": "اسفند ۱۳۹۸",
       "acad": "1398-1399",
-      "cpi": 563.43,
+      "cpi": 1816.65,
       "cpi1395": 226.5,
       "status": "official",
       "sourceId": "cbi-cpi-urban"
@@ -1034,7 +1994,7 @@
       "jalali": "1399-01",
       "jLabel": "فروردین ۱۳۹۹",
       "acad": "1398-1399",
-      "cpi": 571.89,
+      "cpi": 1843.92,
       "cpi1395": 229.9,
       "status": "official",
       "sourceId": "cbi-cpi-urban"
@@ -1044,7 +2004,7 @@
       "jalali": "1399-02",
       "jLabel": "اردیبهشت ۱۳۹۹",
       "acad": "1398-1399",
-      "cpi": 597.51,
+      "cpi": 1926.53,
       "cpi1395": 240.2,
       "status": "official",
       "sourceId": "cbi-cpi-urban"
@@ -1054,7 +2014,7 @@
       "jalali": "1399-03",
       "jLabel": "خرداد ۱۳۹۹",
       "acad": "1398-1399",
-      "cpi": 621.39,
+      "cpi": 2003.53,
       "cpi1395": 249.8,
       "status": "official",
       "sourceId": "cbi-cpi-urban"
@@ -1064,7 +2024,7 @@
       "jalali": "1399-04",
       "jLabel": "تیر ۱۳۹۹",
       "acad": "1398-1399",
-      "cpi": 651.24,
+      "cpi": 2099.78,
       "cpi1395": 261.8,
       "status": "official",
       "sourceId": "cbi-cpi-urban"
@@ -1074,7 +2034,7 @@
       "jalali": "1399-05",
       "jLabel": "مرداد ۱۳۹۹",
       "acad": "1398-1399",
-      "cpi": 673.63,
+      "cpi": 2171.96,
       "cpi1395": 270.8,
       "status": "official",
       "sourceId": "cbi-cpi-urban"
@@ -1084,7 +2044,7 @@
       "jalali": "1399-06",
       "jLabel": "شهریور ۱۳۹۹",
       "acad": "1398-1399",
-      "cpi": 699.75,
+      "cpi": 2256.18,
       "cpi1395": 281.3,
       "status": "official",
       "sourceId": "cbi-cpi-urban"
@@ -1094,7 +2054,7 @@
       "jalali": "1399-07",
       "jLabel": "مهر ۱۳۹۹",
       "acad": "1399-1400",
-      "cpi": 753.23,
+      "cpi": 2428.62,
       "cpi1395": 302.8,
       "status": "official",
       "sourceId": "cbi-cpi-urban"
@@ -1104,7 +2064,7 @@
       "jalali": "1399-08",
       "jLabel": "آبان ۱۳۹۹",
       "acad": "1399-1400",
-      "cpi": 811.19,
+      "cpi": 2615.5,
       "cpi1395": 326.1,
       "status": "official",
       "sourceId": "cbi-cpi-urban"
@@ -1114,7 +2074,7 @@
       "jalali": "1399-09",
       "jLabel": "آذر ۱۳۹۹",
       "acad": "1399-1400",
-      "cpi": 843.03,
+      "cpi": 2718.16,
       "cpi1395": 338.9,
       "status": "official",
       "sourceId": "cbi-cpi-urban"
@@ -1124,7 +2084,7 @@
       "jalali": "1399-10",
       "jLabel": "دی ۱۳۹۹",
       "acad": "1399-1400",
-      "cpi": 864.43,
+      "cpi": 2787.14,
       "cpi1395": 347.5,
       "status": "official",
       "sourceId": "cbi-cpi-urban"
@@ -1134,7 +2094,7 @@
       "jalali": "1399-11",
       "jLabel": "بهمن ۱۳۹۹",
       "acad": "1399-1400",
-      "cpi": 902.99,
+      "cpi": 2911.45,
       "cpi1395": 363,
       "status": "official",
       "sourceId": "cbi-cpi-urban"
@@ -1144,7 +2104,7 @@
       "jalali": "1399-12",
       "jLabel": "اسفند ۱۳۹۹",
       "acad": "1399-1400",
-      "cpi": 930.85,
+      "cpi": 3001.28,
       "cpi1395": 374.2,
       "status": "official",
       "sourceId": "cbi-cpi-urban"
@@ -1154,7 +2114,7 @@
       "jalali": "1400-01",
       "jLabel": "فروردین ۱۴۰۰",
       "acad": "1399-1400",
-      "cpi": 941.04,
+      "cpi": 3034.17,
       "cpi1395": 378.3,
       "status": "official",
       "sourceId": "cbi-cpi-urban"
@@ -1164,7 +2124,7 @@
       "jalali": "1400-02",
       "jLabel": "اردیبهشت ۱۴۰۰",
       "acad": "1399-1400",
-      "cpi": 950.25,
+      "cpi": 3063.84,
       "cpi1395": 382,
       "status": "official",
       "sourceId": "cbi-cpi-urban"
@@ -1174,7 +2134,7 @@
       "jalali": "1400-03",
       "jLabel": "خرداد ۱۴۰۰",
       "acad": "1399-1400",
-      "cpi": 993.28,
+      "cpi": 3202.6,
       "cpi1395": 399.3,
       "status": "official",
       "sourceId": "cbi-cpi-urban"
@@ -1184,7 +2144,7 @@
       "jalali": "1400-04",
       "jLabel": "تیر ۱۴۰۰",
       "acad": "1399-1400",
-      "cpi": 1019.9,
+      "cpi": 3288.42,
       "cpi1395": 410,
       "status": "official",
       "sourceId": "cbi-cpi-urban"
@@ -1194,7 +2154,7 @@
       "jalali": "1400-05",
       "jLabel": "مرداد ۱۴۰۰",
       "acad": "1399-1400",
-      "cpi": 1049,
+      "cpi": 3382.26,
       "cpi1395": 421.7,
       "status": "official",
       "sourceId": "cbi-cpi-urban"
@@ -1204,7 +2164,7 @@
       "jalali": "1400-06",
       "jLabel": "شهریور ۱۴۰۰",
       "acad": "1399-1400",
-      "cpi": 1083.58,
+      "cpi": 3493.74,
       "cpi1395": 435.6,
       "status": "official",
       "sourceId": "cbi-cpi-urban"
@@ -1214,7 +2174,7 @@
       "jalali": "1400-07",
       "jLabel": "مهر ۱۴۰۰",
       "acad": "1400-1401",
-      "cpi": 1116.67,
+      "cpi": 3600.42,
       "cpi1395": 448.9,
       "status": "official",
       "sourceId": "cbi-cpi-urban"
@@ -1224,7 +2184,7 @@
       "jalali": "1400-08",
       "jLabel": "آبان ۱۴۰۰",
       "acad": "1400-1401",
-      "cpi": 1143.53,
+      "cpi": 3687.04,
       "cpi1395": 459.7,
       "status": "official",
       "sourceId": "cbi-cpi-urban"
@@ -1234,7 +2194,7 @@
       "jalali": "1400-09",
       "jLabel": "آذر ۱۴۰۰",
       "acad": "1400-1401",
-      "cpi": 1164.68,
+      "cpi": 3755.21,
       "cpi1395": 468.2,
       "status": "official",
       "sourceId": "cbi-cpi-urban"
@@ -1244,7 +2204,7 @@
       "jalali": "1400-10",
       "jLabel": "دی ۱۴۰۰",
       "acad": "1400-1401",
-      "cpi": 1179.6,
+      "cpi": 3803.34,
       "cpi1395": 474.2,
       "status": "official",
       "sourceId": "cbi-cpi-urban"
@@ -1254,7 +2214,7 @@
       "jalali": "1400-11",
       "jLabel": "بهمن ۱۴۰۰",
       "acad": "1400-1401",
-      "cpi": 1199,
+      "cpi": 3865.9,
       "cpi1395": 482,
       "status": "official",
       "sourceId": "cbi-cpi-urban"
@@ -1264,7 +2224,7 @@
       "jalali": "1400-12",
       "jLabel": "اسفند ۱۴۰۰",
       "acad": "1400-1401",
-      "cpi": 1205.47,
+      "cpi": 3886.75,
       "cpi1395": 484.6,
       "status": "official",
       "sourceId": "cbi-cpi-urban"
@@ -1274,7 +2234,7 @@
       "jalali": "1401-01",
       "jLabel": "فروردین ۱۴۰۱",
       "acad": "1400-1401",
-      "cpi": 1231.59,
+      "cpi": 3970.97,
       "cpi1395": 495.1,
       "status": "official",
       "sourceId": "cbi-cpi-urban"
@@ -1284,7 +2244,7 @@
       "jalali": "1401-02",
       "jLabel": "اردیبهشت ۱۴۰۱",
       "acad": "1400-1401",
-      "cpi": 1294.53,
+      "cpi": 4173.89,
       "cpi1395": 520.4,
       "status": "official",
       "sourceId": "cbi-cpi-urban"
@@ -1294,7 +2254,7 @@
       "jalali": "1401-03",
       "jLabel": "خرداد ۱۴۰۱",
       "acad": "1400-1401",
-      "cpi": 1431.34,
+      "cpi": 4615.01,
       "cpi1395": 575.4,
       "status": "official",
       "sourceId": "cbi-cpi-urban"
@@ -1304,7 +2264,7 @@
       "jalali": "1401-04",
       "jLabel": "تیر ۱۴۰۱",
       "acad": "1400-1401",
-      "cpi": 1493.53,
+      "cpi": 4815.53,
       "cpi1395": 600.4,
       "status": "official",
       "sourceId": "cbi-cpi-urban"
@@ -1314,7 +2274,7 @@
       "jalali": "1401-05",
       "jLabel": "مرداد ۱۴۰۱",
       "acad": "1400-1401",
-      "cpi": 1529.35,
+      "cpi": 4931.02,
       "cpi1395": 614.8,
       "status": "official",
       "sourceId": "cbi-cpi-urban"
@@ -1324,7 +2284,7 @@
       "jalali": "1401-06",
       "jLabel": "شهریور ۱۴۰۱",
       "acad": "1400-1401",
-      "cpi": 1569.65,
+      "cpi": 5060.96,
       "cpi1395": 631,
       "status": "official",
       "sourceId": "cbi-cpi-urban"
@@ -1334,7 +2294,7 @@
       "jalali": "1401-07",
       "jLabel": "مهر ۱۴۰۱",
       "acad": "1401-1402",
-      "cpi": 1615.67,
+      "cpi": 5209.34,
       "cpi1395": 649.5,
       "status": "official",
       "sourceId": "cbi-cpi-urban"
@@ -1344,7 +2304,7 @@
       "jalali": "1401-08",
       "jLabel": "آبان ۱۴۰۱",
       "acad": "1401-1402",
-      "cpi": 1650.5,
+      "cpi": 5321.62,
       "cpi1395": 663.5,
       "status": "official",
       "sourceId": "cbi-cpi-urban"
@@ -1354,7 +2314,7 @@
       "jalali": "1401-09",
       "jLabel": "آذر ۱۴۰۱",
       "acad": "1401-1402",
-      "cpi": 1691.04,
+      "cpi": 5452.36,
       "cpi1395": 679.8,
       "status": "official",
       "sourceId": "cbi-cpi-urban"
@@ -1364,7 +2324,7 @@
       "jalali": "1401-10",
       "jLabel": "دی ۱۴۰۱",
       "acad": "1401-1402",
-      "cpi": 1774.63,
+      "cpi": 5721.85,
       "cpi1395": 713.4,
       "status": "official",
       "sourceId": "cbi-cpi-urban"
@@ -1374,7 +2334,7 @@
       "jalali": "1401-11",
       "jLabel": "بهمن ۱۴۰۱",
       "acad": "1401-1402",
-      "cpi": 1853.48,
+      "cpi": 5976.1,
       "cpi1395": 745.1,
       "status": "official",
       "sourceId": "cbi-cpi-urban"
@@ -1384,7 +2344,7 @@
       "jalali": "1401-12",
       "jLabel": "اسفند ۱۴۰۱",
       "acad": "1401-1402",
-      "cpi": 1975.87,
+      "cpi": 6370.71,
       "cpi1395": 794.3,
       "status": "official",
       "sourceId": "cbi-cpi-urban"
@@ -1394,7 +2354,7 @@
       "jalali": "1402-01",
       "jLabel": "فروردین ۱۴۰۲",
       "acad": "1401-1402",
-      "cpi": 2076.87,
+      "cpi": 6696.34,
       "cpi1395": 834.9,
       "status": "official",
       "sourceId": "cbi-cpi-urban"
@@ -1404,7 +2364,7 @@
       "jalali": "1402-02",
       "jLabel": "اردیبهشت ۱۴۰۲",
       "acad": "1401-1402",
-      "cpi": 2135.07,
+      "cpi": 6884.02,
       "cpi1395": 858.3,
       "status": "official",
       "sourceId": "cbi-cpi-urban"
@@ -1414,7 +2374,7 @@
       "jalali": "1402-03",
       "jLabel": "خرداد ۱۴۰۲",
       "acad": "1401-1402",
-      "cpi": 2203.48,
+      "cpi": 7104.59,
       "cpi1395": 885.8,
       "status": "official",
       "sourceId": "cbi-cpi-urban"
@@ -1424,7 +2384,7 @@
       "jalali": "1402-04",
       "jLabel": "تیر ۱۴۰۲",
       "acad": "1401-1402",
-      "cpi": 2260.7,
+      "cpi": 7289.06,
       "cpi1395": 908.8,
       "status": "official",
       "sourceId": "cbi-cpi-urban"
@@ -1434,7 +2394,7 @@
       "jalali": "1402-05",
       "jLabel": "مرداد ۱۴۰۲",
       "acad": "1401-1402",
-      "cpi": 2339.8,
+      "cpi": 7544.11,
       "cpi1395": 940.6,
       "status": "official",
       "sourceId": "cbi-cpi-urban"
@@ -1444,7 +2404,7 @@
       "jalali": "1402-06",
       "jLabel": "شهریور ۱۴۰۲",
       "acad": "1401-1402",
-      "cpi": 2416.92,
+      "cpi": 7792.75,
       "cpi1395": 971.6,
       "status": "official",
       "sourceId": "cbi-cpi-urban"
@@ -1454,7 +2414,7 @@
       "jalali": "1402-07",
       "jLabel": "مهر ۱۴۰۲",
       "acad": "1402-1403",
-      "cpi": 2477.36,
+      "cpi": 7987.65,
       "cpi1395": 995.9,
       "status": "official",
       "sourceId": "cbi-cpi-urban"
@@ -1464,7 +2424,7 @@
       "jalali": "1402-08",
       "jLabel": "آبان ۱۴۰۲",
       "acad": "1402-1403",
-      "cpi": 2524.38,
+      "cpi": 8139.24,
       "cpi1395": 1014.8,
       "status": "official",
       "sourceId": "cbi-cpi-urban"
@@ -1474,7 +2434,7 @@
       "jalali": "1402-09",
       "jLabel": "آذر ۱۴۰۲",
       "acad": "1402-1403",
-      "cpi": 2607.71,
+      "cpi": 8407.92,
       "cpi1395": 1048.3,
       "status": "official",
       "sourceId": "cbi-cpi-urban"
@@ -1484,7 +2444,7 @@
       "jalali": "1402-10",
       "jLabel": "دی ۱۴۰۲",
       "acad": "1402-1403",
-      "cpi": 2651.99,
+      "cpi": 8550.69,
       "cpi1395": 1066.1,
       "status": "official",
       "sourceId": "cbi-cpi-urban"
@@ -1494,7 +2454,7 @@
       "jalali": "1402-11",
       "jLabel": "بهمن ۱۴۰۲",
       "acad": "1402-1403",
-      "cpi": 2678.61,
+      "cpi": 8636.51,
       "cpi1395": 1076.8,
       "status": "official",
       "sourceId": "cbi-cpi-urban"
@@ -1504,7 +2464,7 @@
       "jalali": "1402-12",
       "jLabel": "اسفند ۱۴۰۲",
       "acad": "1402-1403",
-      "cpi": 2729.6,
+      "cpi": 8800.93,
       "cpi1395": 1097.3,
       "status": "official",
       "sourceId": "cbi-cpi-urban"
@@ -1514,7 +2474,7 @@
       "jalali": "1403-01",
       "jLabel": "فروردین ۱۴۰۳",
       "acad": "1402-1403",
-      "cpi": 2800.5,
+      "cpi": 9029.52,
       "cpi1395": 1125.8,
       "status": "official",
       "sourceId": "cbi-cpi-urban"
@@ -1524,7 +2484,7 @@
       "jalali": "1403-02",
       "jLabel": "اردیبهشت ۱۴۰۳",
       "acad": "1402-1403",
-      "cpi": 2884.58,
+      "cpi": 9300.61,
       "cpi1395": 1159.6,
       "status": "official",
       "sourceId": "cbi-cpi-urban"
@@ -1534,7 +2494,7 @@
       "jalali": "1403-03",
       "jLabel": "خرداد ۱۴۰۳",
       "acad": "1402-1403",
-      "cpi": 3000,
+      "cpi": 9672.76,
       "cpi1395": 1206,
       "status": "official",
       "sourceId": "cbi-cpi-urban"
@@ -1544,7 +2504,7 @@
       "jalali": "1403-04",
       "jLabel": "تیر ۱۴۰۳",
       "acad": "1402-1403",
-      "cpi": 3090.05,
+      "cpi": 9963.11,
       "cpi1395": 1242.2,
       "status": "official",
       "sourceId": "cbi-cpi-urban"
@@ -1554,7 +2514,7 @@
       "jalali": "1403-05",
       "jLabel": "مرداد ۱۴۰۳",
       "acad": "1402-1403",
-      "cpi": 3176.62,
+      "cpi": 10242.22,
       "cpi1395": 1277,
       "status": "official",
       "sourceId": "cbi-cpi-urban"
@@ -1564,7 +2524,7 @@
       "jalali": "1403-06",
       "jLabel": "شهریور ۱۴۰۳",
       "acad": "1402-1403",
-      "cpi": 3249.75,
+      "cpi": 10478.02,
       "cpi1395": 1306.4,
       "status": "official",
       "sourceId": "cbi-cpi-urban"
@@ -1574,7 +2534,7 @@
       "jalali": "1403-07",
       "jLabel": "مهر ۱۴۰۳",
       "acad": "1403-1404",
-      "cpi": 3331.09,
+      "cpi": 10740.3,
       "cpi1395": 1339.1,
       "status": "official",
       "sourceId": "cbi-cpi-urban"
@@ -1584,7 +2544,7 @@
       "jalali": "1403-08",
       "jLabel": "آبان ۱۴۰۳",
       "acad": "1403-1404",
-      "cpi": 3431.09,
+      "cpi": 11062.72,
       "cpi1395": 1379.3,
       "status": "official",
       "sourceId": "cbi-cpi-urban"
@@ -1594,7 +2554,7 @@
       "jalali": "1403-09",
       "jLabel": "آذر ۱۴۰۳",
       "acad": "1403-1404",
-      "cpi": 3489.3,
+      "cpi": 11250.4,
       "cpi1395": 1402.7,
       "status": "official",
       "sourceId": "cbi-cpi-urban"
@@ -1604,7 +2564,7 @@
       "jalali": "1403-10",
       "jLabel": "دی ۱۴۰۳",
       "acad": "1403-1404",
-      "cpi": 3566.17,
+      "cpi": 11498.24,
       "cpi1395": 1433.6,
       "status": "official",
       "sourceId": "cbi-cpi-urban"
@@ -1614,7 +2574,7 @@
       "jalali": "1403-11",
       "jLabel": "بهمن ۱۴۰۳",
       "acad": "1403-1404",
-      "cpi": 3694.53,
+      "cpi": 11912.09,
       "cpi1395": 1485.2,
       "status": "official",
       "sourceId": "cbi-cpi-urban"
@@ -1624,7 +2584,7 @@
       "jalali": "1403-12",
       "jLabel": "اسفند ۱۴۰۳",
       "acad": "1403-1404",
-      "cpi": 3808.96,
+      "cpi": 12281.04,
       "cpi1395": 1531.2,
       "status": "official",
       "sourceId": "cbi-cpi-urban"
@@ -1634,7 +2594,7 @@
       "jalali": "1404-01",
       "jLabel": "فروردین ۱۴۰۴",
       "acad": "1403-1404",
-      "cpi": 3953.98,
+      "cpi": 12748.64,
       "cpi1395": 1589.5,
       "status": "official",
       "sourceId": "cbi-cpi-urban"
@@ -1644,7 +2604,7 @@
       "jalali": "1404-02",
       "jLabel": "اردیبهشت ۱۴۰۴",
       "acad": "1403-1404",
-      "cpi": 4044.03,
+      "cpi": 13038.98,
       "cpi1395": 1625.7,
       "status": "official",
       "sourceId": "cbi-cpi-urban"
@@ -1654,7 +2614,7 @@
       "jalali": "1404-03",
       "jLabel": "خرداد ۱۴۰۴",
       "acad": "1403-1404",
-      "cpi": 4201.99,
+      "cpi": 13548.28,
       "cpi1395": 1689.2,
       "status": "official",
       "sourceId": "cbi-cpi-urban"
@@ -1664,7 +2624,7 @@
       "jalali": "1404-04",
       "jLabel": "تیر ۱۴۰۴",
       "acad": "1403-1404",
-      "cpi": 4335.07,
+      "cpi": 13977.38,
       "cpi1395": 1742.7,
       "status": "official",
       "sourceId": "cbi-cpi-urban"
@@ -1674,7 +2634,7 @@
       "jalali": "1404-05",
       "jLabel": "مرداد ۱۴۰۴",
       "acad": "1403-1404",
-      "cpi": 4484.08,
+      "cpi": 14457.81,
       "cpi1395": 1802.6,
       "status": "official",
       "sourceId": "cbi-cpi-urban"
@@ -1684,7 +2644,7 @@
       "jalali": "1404-06",
       "jLabel": "شهریور ۱۴۰۴",
       "acad": "1403-1404",
-      "cpi": 4671.39,
+      "cpi": 15061.76,
       "cpi1395": 1877.9,
       "status": "official",
       "sourceId": "cbi-cpi-urban"
@@ -1694,7 +2654,7 @@
       "jalali": "1404-07",
       "jLabel": "مهر ۱۴۰۴",
       "acad": "1404-1405",
-      "cpi": 4894.53,
+      "cpi": 15781.2,
       "cpi1395": 1967.6,
       "status": "official",
       "sourceId": "cbi-cpi-urban"
@@ -1704,7 +2664,7 @@
       "jalali": "1404-08",
       "jLabel": "آبان ۱۴۰۴",
       "acad": "1404-1405",
-      "cpi": 5058.96,
+      "cpi": 16311.36,
       "cpi1395": 2033.7,
       "status": "official",
       "sourceId": "cbi-cpi-urban"
@@ -1714,7 +2674,7 @@
       "jalali": "1404-09",
       "jLabel": "آذر ۱۴۰۴",
       "acad": "1404-1405",
-      "cpi": 5226.12,
+      "cpi": 16850.34,
       "cpi1395": 2100.9,
       "status": "official",
       "sourceId": "cbi-cpi-urban"
@@ -1724,7 +2684,7 @@
       "jalali": "1404-10",
       "jLabel": "دی ۱۴۰۴",
       "acad": "1404-1405",
-      "cpi": 5524.13,
+      "cpi": 17811.2,
       "cpi1395": 2220.7,
       "status": "official",
       "sourceId": "cbi-cpi-urban"
@@ -1734,7 +2694,7 @@
       "jalali": "1404-11",
       "jLabel": "بهمن ۱۴۰۴",
       "acad": "1404-1405",
-      "cpi": 5991.04,
+      "cpi": 19316.65,
       "cpi1395": 2408.4,
       "status": "official",
       "sourceId": "cbi-cpi-urban"
@@ -1744,7 +2704,7 @@
       "jalali": "1404-12",
       "jLabel": "اسفند ۱۴۰۴",
       "acad": "1404-1405",
-      "cpi": 6172.39,
+      "cpi": 19901.35,
       "cpi1395": 2481.3,
       "status": "official",
       "sourceId": "cbi-cpi-urban"
@@ -1754,7 +2714,7 @@
       "jalali": "1405-01",
       "jLabel": "فروردین ۱۴۰۵",
       "acad": "1404-1405",
-      "cpi": 6604.23,
+      "cpi": 21293.71,
       "cpi1395": 2654.9,
       "status": "official",
       "sourceId": "cbi-cpi-urban"
@@ -1764,7 +2724,7 @@
       "jalali": "1405-02",
       "jLabel": "اردیبهشت ۱۴۰۵",
       "acad": "1404-1405",
-      "cpi": 7165.17,
+      "cpi": 23102.34,
       "cpi1395": 2880.4,
       "status": "official",
       "sourceId": "cbi-cpi-urban"
@@ -1774,7 +2734,7 @@
       "jalali": "1405-03",
       "jLabel": "خرداد ۱۴۰۵",
       "acad": "1404-1405",
-      "cpi": 7692.29,
+      "cpi": 24801.89,
       "cpi1395": 3092.3,
       "status": "official",
       "sourceId": "cbi-cpi-urban"
@@ -1784,7 +2744,7 @@
       "jalali": "1405-04",
       "jLabel": "تیر ۱۴۰۵",
       "acad": "1404-1405",
-      "cpi": 7972.89,
+      "cpi": 25706.61,
       "cpi1395": 3205.1,
       "status": "official",
       "sourceId": "cbi-cpi-urban"
@@ -1794,7 +2754,7 @@
       "jalali": "1405-05",
       "jLabel": "مرداد ۱۴۰۵",
       "acad": "1404-1405",
-      "cpi": 8268.41,
+      "cpi": 26659.45,
       "cpi1395": 3323.9,
       "status": "official",
       "sourceId": "cbi-cpi-urban"
@@ -1804,7 +2764,7 @@
       "jalali": "1405-06",
       "jLabel": "شهریور ۱۴۰۵",
       "acad": "1404-1405",
-      "cpi": 8587.31,
+      "cpi": 27687.68,
       "cpi1395": 3452.1,
       "status": "official",
       "sourceId": "cbi-cpi-urban"
@@ -1814,7 +2774,7 @@
       "jalali": "1405-07",
       "jLabel": "مهر ۱۴۰۵",
       "acad": "1405-1406",
-      "cpi": 8982.84,
+      "cpi": 28962.95,
       "cpi1395": 3611.1,
       "status": "official",
       "sourceId": "cbi-cpi-urban"
@@ -1824,7 +2784,7 @@
       "jalali": "1405-08",
       "jLabel": "آبان ۱۴۰۵",
       "acad": "1405-1406",
-      "cpi": 9397.51,
+      "cpi": 30299.97,
       "cpi1395": 3777.8,
       "status": "official",
       "sourceId": "cbi-cpi-urban"

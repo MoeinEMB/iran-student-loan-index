@@ -3,13 +3,13 @@
 # Iran Student Loan Real Purchasing Power Index
 ### `LOAN_IR / CPI` &nbsp;•&nbsp; `LOAN_IR vs CPI` &nbsp;•&nbsp; `LOAN_IR / USD`
 
-**An ultra-lightweight, open-source, academic-grade tracker & auditable dataset measuring the real inflation-adjusted (CPI) and free-market USD purchasing power of Iran's Student Welfare Fund semester loans (1398–1405 SH / 2019–2026).**
+**An ultra-lightweight, open-source, academic-grade tracker & 182-month official dataset measuring the real inflation-adjusted (CBI CPI) and free-market USD (TGJU) purchasing power of Iran's Student Welfare Fund semester loans (Mehr 1390 – Aban 1405 SH / Sept 2011 – Oct 2026).**
 
 [![CI — Validate Data, Tests & Build](https://github.com/MoeinEMB/iran-student-loan-index/actions/workflows/ci.yml/badge.svg)](https://github.com/MoeinEMB/iran-student-loan-index/actions/workflows/ci.yml)
 [![Deploy GitHub Pages](https://github.com/MoeinEMB/iran-student-loan-index/actions/workflows/deploy.yml/badge.svg)](https://moeinemb.github.io/iran-student-loan-index/)
 [![Code License: MIT](https://img.shields.io/badge/Code-MIT-2962ff.svg)](./LICENSE)
 [![Data License: CC BY 4.0](https://img.shields.io/badge/Dataset-CC%20BY%204.0-26a69a.svg)](./LICENSE-DATA)
-[![Bundle Size](https://img.shields.io/badge/Bundle%20Size-~75%20KB%20gzip-f59e0b.svg)](https://moeinemb.github.io/iran-student-loan-index/)
+[![Dataset](https://img.shields.io/badge/Coverage-182%20Months%20(1390–1405)-8b5cf6.svg)](./data)
 [![TypeScript](https://img.shields.io/badge/TypeScript-Strict-3178c6.svg)](./tsconfig.json)
 
 <br/>
@@ -24,27 +24,35 @@
 
 ---
 
-## Why This Project Exists
+## Why 15 Years Matters (1390 → 1405 SH)
 
-Every academic year, nominal student loan figures announced by Iran's Student Welfare Fund (صندوق رفاه دانشجویان) increase in Toman terms—often framed as major nominal boosts (e.g., **7×** for Bachelor's students between 1398 and 1405 SH). Yet under persistent double-digit inflation, nominal figures obscure what actually matters to students: **real purchasing power**.
+Starting from 1398 SH hides half the story: by Mehr 1398, the Bachelor's semester loan had **already been frozen at 500,000 Toman for 4 years** and had fallen from **$196.23** (Mehr 1390) to **$44.52** (Mehr 1398).
 
-**`iran-student-loan-index`** provides a transparent, reproducible, and publicly auditable benchmark that answers two core economic questions:
-1. **Inflation-Adjusted Reality (Primary Focus):** What is today's student loan actually worth in constant **Mehr 1398 Tomans**, and how large would the loan need to be today just to preserve 1398 purchasing power under official **SCI CPI**?
-2. **Hard-Currency Equivalent (Secondary View):** How has the loan performed as a TradingView-style pair (`LOAN_IR / USD`) against the Tehran free-market dollar?
+Extending this dataset back to **Mehr 1390 SH (Sept 2011)** — covering **182 consecutive months** of official **Central Bank of Iran (CBI) Urban CPI** and **TGJU.org free-market USD/IRT archives** — reveals the full 15-year erosion across both sanctions waves and chronic inflation.
 
 ---
 
-## Key Findings at a Glance (1398 → Aban 1405 SH)
+## Key Findings at a Glance
 
-*Single students, comparing Mehr 1398 SH (`CPI = 100.0`, `USD ≈ 11,400 IRT`) vs. Aban 1405 SH (`CPI ≈ 1,249.8` [est.], `USD ≈ 268,900 IRT`, executive schedule):*
+### 15-Year Horizon: Mehr 1390 → Aban 1405 SH (Default Base)
+*Single students — CBI Urban CPI: `40.2 → 3,777.8` (**93.98×**), Free-market USD: `1,274 → 268,960 IRT` (**211.1×**), 1405 executive schedule:*
 
-| Degree Level | 1398 Nominal Loan | 1405 Nominal Loan | Nominal Growth | Cumulative CPI | Real Value (1398 Tomans) | Inflation-Indexed Loan Needed | Real Purchasing Power Gap | USD Equivalent (98 → 05) |
-| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| **Bachelor (کارشناسی)** | 1.00M IRT | 7.00M IRT | **7.0×** | **12.5×** | **560K IRT** | **12.50M IRT** | **-44.0%** | $87.72 → **$26.03** |
-| **Master / Prof. Doc (ارشد)** | 1.25M IRT | 10.00M IRT | **8.0×** | **12.5×** | **800K IRT** | **15.62M IRT** | **-36.0%** | $109.65 → **$37.19** |
-| **PhD (دکتری تخصصی)** | 1.50M IRT | 15.00M IRT | **10.0×** | **12.5×** | **1.20M IRT** | **18.75M IRT** | **-20.0%** | $131.58 → **$55.78** |
+| Degree Level | 1390 Loan | 1405 Loan | Nominal Growth | Real Value (1390 Tomans) | Inflation-Indexed Loan Needed | Real Gap vs 1390 | USD Value (90 → 05) |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **Bachelor (کارشناسی)** | 250K IRT | 7.0M IRT | **28.0×** | **74,488 IRT** | **23.49M IRT** | **-70.2%** | $196.23 → **$26.03** |
+| **Master / Prof. Doc (ارشد)** | 250K IRT | 10.0M IRT | **40.0×** | **106,411 IRT** | **23.49M IRT** | **-57.4%** | $196.23 → **$37.18** |
+| **PhD (دکتری تخصصی)** | 250K IRT | 15.0M IRT | **60.0×** | **159,617 IRT** | **23.49M IRT** | **-36.2%** | $196.23 → **$55.77** |
 
-> *Note: Switching to the 1405 circular upper-cap schedule (`10M / 15M / 20M`) or married status (`1.5×` until 1400, `2.0×` from 1401 onward) is supported interactively in the live dashboard.*
+### 7-Year Horizon: Mehr 1398 → Aban 1405 SH (Toggleable in UI)
+*Single students — CBI Urban CPI: `201.4 → 3,777.8` (**18.76×**), Free-market USD: `11,232 → 268,960 IRT` (**23.95×**):*
+
+| Degree Level | 1398 Loan | 1405 Loan | Nominal Growth | Real Value (1398 Tomans) | Inflation-Indexed Loan Needed | Real Gap vs 1398 | USD Value (98 → 05) |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **Bachelor (کارشناسی)** | 500K IRT | 7.0M IRT | **14.0×** | **373,180 IRT** | **9.38M IRT** | **-25.4%** | $44.52 → **$26.03** |
+| **Master / Prof. Doc (ارشد)** | 550K IRT | 10.0M IRT | **18.2×** | **533,115 IRT** | **10.32M IRT** | **-3.1%** | $48.97 → **$37.18** |
+| **PhD (دکتری تخصصی)** | 625K IRT | 15.0M IRT | **24.0×** | **799,672 IRT** | **11.72M IRT** | **+27.9%** | $55.64 → **$55.77** |
+
+> *Married students (`married` exact amounts for 1390–1400, `2.0×` from 1400–1401 onward) and the 1405 upper-cap schedule (`10M / 15M / 20M`) are supported interactively in the live dashboard.*
 
 ---
 
@@ -53,98 +61,46 @@ Every academic year, nominal student loan figures announced by Iran's Student We
 | Feature | Description |
 | :--- | :--- |
 | **3 Analytical Chart Views** | Switch instantly between **Real Purchasing Power (`LOAN_IR / CPI`)**, **Nominal vs. Inflation-Indexed Loan (`LOAN_IR vs CPI`)**, and **Free-Market USD Candlesticks (`LOAN_IR / USD`)**. |
-| **Jalali-Aligned Timeline** | Every monthly point is anchored to the exact Gregorian start date of its Solar Hijri month (`1398-07` → `1405-08`), with native Jalali tick labels on the time axis. |
-| **Future Scenario Simulator** | Stress-test custom monthly inflation rates, USD exchange rates, and hypothetical loan amounts directly on the live chart and KPI cards. |
-| **Researcher Export Toolkit** | One-click **CSV** & **JSON** dataset export (with metadata & CC BY 4.0 attribution), **high-res PNG chart export** with watermark, **shareable URL query state**, and **BibTeX** citation modal. |
-| **TradingView Pine Script v6** | Ready-to-paste indicator with automatic **Toman (1×) / Rial (10×)** unit scaling and 12-month moving average. |
-| **Ultra-Lightweight Zero-Framework Stack** | Built with **Vite + Vanilla TypeScript + Tailwind CSS v4 + Lightweight Charts** (~75 KB total gzipped, zero backend, instant GitHub Pages load). |
-
----
-
-## Architecture & Data Pipeline
-
-```mermaid
-flowchart LR
-    subgraph Data["Auditable Data Layer (data/ — CC BY 4.0)"]
-        L["loans.json\nSWF Circulars"]
-        C["cpi-monthly.json\nSCI Urban CPI"]
-        U["usd-monthly.json\nTehran USD OHLC"]
-        S["sources.json\nProvenance Registry"]
-    end
-
-    subgraph Engine["Economic Engine (src/engine/)"]
-        INF["inflation.ts\nReal Value, Indexed Loan, Gap%"]
-        FX["usd.ts\nInverse OHLC & MA(12)"]
-    end
-
-    subgraph UI["Zero-Framework UI (src/chart/ & src/ui/)"]
-        CH["Lightweight Charts\n3 Views + Jalali Axis + PNG Export"]
-        KPI["Dynamic KPIs & Academic Table\nCSV / JSON / URL Share"]
-    end
-
-    Data --> Engine --> UI
-```
+| **Base-Period Switcher** | Toggle live between **1390 Base (182 months / 15 years)** and **1398 Base (86 months / 7 years)** with continuous YoY inflation lookup. |
+| **Auditable Official Data** | Zero estimated CPI rows — all 182 months come directly from **Central Bank of Iran (CBI)** (`cpi1395` preserved verbatim) & **TGJU.org**, cross-checked against **Official Gazette No. 20714**. |
+| **Future Scenario Simulator** | Stress-test custom monthly inflation rates, USD exchange rates (pre-filled with Azar 1405 close `290,090 IRT`), and hypothetical loan amounts directly on the live chart. |
+| **Researcher Export Toolkit** | One-click **CSV** & **JSON** export (with both rebased & raw `cpi1395`), **PNG chart export** with watermark, **shareable URL query state**, and **BibTeX** citation modal. |
+| **TradingView Pine Script v6** | Complete 16-year (`2011–2026`) indicator with exact married schedules and automatic **Toman (1×) / Rial (10×)** unit scaling. |
 
 ---
 
 ## Economic Methodology (Summary)
 
-Full mathematical definitions, calendar alignment rules, and known limitations are documented in **[METHODOLOGY.md](./METHODOLOGY.md)**.
+Full mathematical definitions, data provenance, v1.1.0 audit corrections, and limitations are documented in **[METHODOLOGY.md](./METHODOLOGY.md)**.
 
-- **Real Value (Constant Mehr 1398 Tomans):**
-  $$V_{\text{real}}(t) = \text{Loan}(t) \times \frac{\text{CPI}_{\text{base}}}{\text{CPI}(t)}$$
-- **Inflation-Indexed Required Loan:**
-  $$\text{Loan}_{\text{required}}(t) = \text{Loan}_{\text{base}} \times \frac{\text{CPI}(t)}{\text{CPI}_{\text{base}}}$$
-- **Real Purchasing Power Gap (%):**
-  $$\text{Gap\%}(t) = \left( \frac{\text{Loan}(t) - \text{Loan}_{\text{required}}(t)}{\text{Loan}_{\text{required}}(t)} \right) \times 100$$
-- **Inverse USD OHLC (`LOAN_IR / USD`):**
-  $$\text{High} = \frac{\text{Loan}(t)}{\text{USD}_{\text{low}}}, \qquad \text{Low} = \frac{\text{Loan}(t)}{\text{USD}_{\text{high}}}$$
+$$V_{\text{real}}(t) = \text{Loan}(t) \times \frac{\text{CPI}(t_0)}{\text{CPI}(t)}, \qquad \text{Loan}_{\text{required}}(t) = \text{Loan}(t_0) \times \frac{\text{CPI}(t)}{\text{CPI}(t_0)}$$
 
-### Data Transparency & Status Badges
-Every monthly observation in `data/` carries a mandatory `sourceId` (verified against `data/sources.json`) and a `status` flag:
-- `official` — Published Statistical Center of Iran (SCI) CPI bulletin, SWF circular, or archived market rate.
-- `provisional` — Preliminary published figure subject to minor revision.
-- `estimated` — Transparent projection awaiting final official bulletin publication.
+$$\text{Gap\%}(t) = \left( \frac{\text{Loan}(t) - \text{Loan}_{\text{required}}(t)}{\text{Loan}_{\text{required}}(t)} \right) \times 100$$
 
 ---
 
 ## Local Development & Verification
 
 ```bash
-# 1. Clone and install
 git clone https://github.com/MoeinEMB/iran-student-loan-index.git
 cd iran-student-loan-index
 npm install
-
-# 2. Start local dev server
-npm run dev
-
-# 3. Run economic unit tests & dataset integrity checks
-npm test
-
-# 4. Strict TypeScript check & production build
-npm run typecheck
-npm run build
+npm run dev      # Local dev server
+npm test         # Economic unit tests & 182-month data integrity checks
+npm run build    # Strict TypeScript check + production build
 ```
 
 ---
 
-## Contributing
+## Contributing & Citation
 
-Data updates require **no programming knowledge**. Students, economists, and researchers can submit new monthly CPI bulletins, USD market rates, or SWF loan circulars via Pull Request or the [Data Update Issue Template](https://github.com/MoeinEMB/iran-student-loan-index/issues/new?template=data-update.yml).
-
-Every PR is automatically validated by GitHub Actions (`.github/workflows/ci.yml`) for chronological ordering, OHLC bounds, valid `sourceId` references, and TypeScript compilation. See **[CONTRIBUTING.md](./CONTRIBUTING.md)** for full guidelines.
-
----
-
-## Citation
-
-This repository includes a standard **[CITATION.cff](./CITATION.cff)** file (supported natively by GitHub's **"Cite this repository"** sidebar button).
+- Add new monthly CPI / USD values or SWF circulars via Pull Request — see **[CONTRIBUTING.md](./CONTRIBUTING.md)**.
+- Cite this dataset using GitHub's **"Cite this repository"** button or **[CITATION.cff](./CITATION.cff)**.
 
 ```bibtex
 @misc{moeinemb2026iranstudentloan,
   author       = {MoeinEMB},
-  title        = {Iran Student Loan Real Purchasing Power Index (CPI \& USD): 1398--1405 SH},
+  title        = {Iran Student Loan Real Purchasing Power Index (CPI \& USD): 1390--1405 SH},
   year         = {2026},
   publisher    = {GitHub},
   howpublished = {\url{https://github.com/MoeinEMB/iran-student-loan-index}},
@@ -152,9 +108,7 @@ This repository includes a standard **[CITATION.cff](./CITATION.cff)** file (sup
 }
 ```
 
----
-
 ## Dual License
 
-- **Source Code (`src/`, `tests/`, config):** Licensed under the **[MIT License](./LICENSE)**.
-- **Datasets (`data/`):** Licensed under **[Creative Commons Attribution 4.0 International (CC BY 4.0)](./LICENSE-DATA)** — free to use in academic papers, reports, and journalism with attribution.
+- **Source Code:** [MIT License](./LICENSE)
+- **Datasets (`data/`):** [CC BY 4.0](./LICENSE-DATA)

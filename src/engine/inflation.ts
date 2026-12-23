@@ -3,6 +3,7 @@ import cpiData from '../../data/cpi-monthly.json';
 import usdData from '../../data/usd-monthly.json';
 import type {
   AppState,
+  BasePeriod,
   ComputedMonthlyPoint,
   Degree,
   LoanScheduleEntry,
@@ -36,13 +37,17 @@ export function getLoanAmount(
   mode1405: Mode1405
 ): number {
   const row = getLoanScheduleRow(acad, mode1405);
-  const base = row[degree];
-  const mult = marital === 'married' ? row.marriedMult : 1.0;
-  return Math.round(base * mult);
+  if (marital === 'married') {
+    if (row.married) {
+      return Math.round(row.married[degree]);
+    }
+    return Math.round(row[degree] * row.marriedMult);
+  }
+  return Math.round(row[degree]);
 }
 
 /**
- * Real purchasing power in base-period (Mehr 1398) constant Tomans:
+ * Real purchasing power in base-period constant Tomans:
  * V_real(t) = Loan(t) * (CPI_base / CPI(t))
  */
 export function computeRealValue(loanToman: number, cpi: number, baseCpi: number): number {
@@ -65,22 +70,37 @@ export function computePurchasingPowerGapPct(loanToman: number, indexedLoanToman
   return Number((((loanToman - indexedLoanToman) / indexedLoanToman) * 100).toFixed(2));
 }
 
+export function getBaseYearLabel(basePeriod: BasePeriod): { shortFa: string; fullFa: string } {
+  return basePeriod === '1398-07'
+    ? { shortFa: '۹۸', fullFa: 'مهر ۱۳۹۸' }
+    : { shortFa: '۹۰', fullFa: 'مهر ۱۳۹۰' };
+}
+
 export function buildComputedDataset(state: AppState): ComputedMonthlyPoint[] {
   const usdByTime = new Map<string, MonthlyUsdRow>();
   for (const row of usdSeries) {
     usdByTime.set(row.time, row);
   }
 
-  const baseCpi = cpiSeries[0].cpi;
-  const baseLoanToman = getLoanAmount(cpiSeries[0].acad, state.degree, state.marital, state.mode1405);
+  const filteredCpi = cpiSeries.filter((r) => r.jalali >= state.basePeriod);
+  const baseRow = filteredCpi[0];
+  const baseCpi1395 = baseRow.cpi1395;
+  const baseLoanToman = getLoanAmount(baseRow.acad, state.degree, state.marital, state.mode1405);
 
   const combinedCpi: Array<MonthlyCpiRow & { isSimulated?: boolean; customLoan?: number; customUsd?: MonthlyUsdRow }> =
-    cpiSeries.map((r) => ({ ...r }));
+    filteredCpi.map((r) => ({ ...r }));
+
+  // Build lookup of full cpiSeries so YoY inflation is still exact during first 12 months of 1398-07 base
+  const fullCpiByJalali = new Map<string, number>();
+  for (const row of cpiSeries) {
+    fullCpiByJalali.set(row.jalali, row.cpi1395);
+  }
 
   if (state.simulation) {
     const lastCpi = cpiSeries[cpiSeries.length - 1];
     const lastUsd = usdSeries[usdSeries.length - 1];
-    const nextCpi = Number((lastCpi.cpi * (1 + state.simulation.monthlyInflationPct / 100)).toFixed(1));
+    const nextCpi1395 = Number((lastCpi.cpi1395 * (1 + state.simulation.monthlyInflationPct / 100)).toFixed(1));
+    const nextCpi = Number(((nextCpi1395 / baseCpi1395) * 100).toFixed(2));
     const simUsdClose = state.simulation.usdToman;
     const simUsdRow: MonthlyUsdRow = {
       time: '2026-11-22',
@@ -92,7 +112,7 @@ export function buildComputedDataset(state: AppState): ComputedMonthlyPoint[] {
       l: Math.round(Math.min(lastUsd.c, simUsdClose * 0.98)),
       c: simUsdClose,
       status: 'estimated',
-      sourceId: 'sci-cpi-provisional',
+      sourceId: 'cbi-cpi-urban',
     };
     combinedCpi.push({
       time: '2026-11-22',
@@ -100,8 +120,9 @@ export function buildComputedDataset(state: AppState): ComputedMonthlyPoint[] {
       jLabel: 'آذر ۱۴۰۵ (شبیه‌سازی)',
       acad: '1405-1406',
       cpi: nextCpi,
+      cpi1395: nextCpi1395,
       status: 'estimated',
-      sourceId: 'sci-cpi-provisional',
+      sourceId: 'cbi-cpi-urban',
       isSimulated: true,
       customLoan: state.simulation.loanToman,
       customUsd: simUsdRow,
@@ -117,13 +138,20 @@ export function buildComputedDataset(state: AppState): ComputedMonthlyPoint[] {
       throw new Error(`Missing USD entry for time: ${cpiRow.time}`);
     }
 
+    const loanScheduleRow = getLoanScheduleRow(cpiRow.acad, state.mode1405);
     const loanToman = cpiRow.customLoan ?? getLoanAmount(cpiRow.acad, state.degree, state.marital, state.mode1405);
-    const realValueToman = computeRealValue(loanToman, cpiRow.cpi, baseCpi);
-    const indexedLoanToman = computeIndexedLoan(baseLoanToman, cpiRow.cpi, baseCpi);
+    const rebasedCpi = Number(((cpiRow.cpi1395 / baseCpi1395) * 100).toFixed(2));
+    const realValueToman = computeRealValue(loanToman, cpiRow.cpi1395, baseCpi1395);
+    const indexedLoanToman = computeIndexedLoan(baseLoanToman, cpiRow.cpi1395, baseCpi1395);
     const purchasingPowerGapPct = computePurchasingPowerGapPct(loanToman, indexedLoanToman);
 
+    const [jy, jm] = cpiRow.jalali.split('-').map(Number);
+    const prevYearJalali = `${jy - 1}-${String(jm).padStart(2, '0')}`;
+    const prevYearCpi = fullCpiByJalali.get(prevYearJalali);
     const yoyInflationPct =
-      i >= 12 ? Number((((cpiRow.cpi - combinedCpi[i - 12].cpi) / combinedCpi[i - 12].cpi) * 100).toFixed(1)) : null;
+      prevYearCpi !== undefined
+        ? Number((((cpiRow.cpi1395 - prevYearCpi) / prevYearCpi) * 100).toFixed(1))
+        : null;
 
     const ohlc = computeInverseOhlc(loanToman, usdRow.o, usdRow.h, usdRow.l, usdRow.c);
 
@@ -133,7 +161,8 @@ export function buildComputedDataset(state: AppState): ComputedMonthlyPoint[] {
       jLabel: cpiRow.jLabel,
       acad: cpiRow.acad,
       loanToman,
-      cpi: cpiRow.cpi,
+      cpi: rebasedCpi,
+      cpi1395: cpiRow.cpi1395,
       yoyInflationPct,
       realValueToman,
       indexedLoanToman,
@@ -150,6 +179,7 @@ export function buildComputedDataset(state: AppState): ComputedMonthlyPoint[] {
       pairMa12: null,
       cpiStatus: cpiRow.status,
       usdStatus: usdRow.status,
+      loanStatus: loanScheduleRow.status,
       isSimulated: cpiRow.isSimulated,
     });
   }

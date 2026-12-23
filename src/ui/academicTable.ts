@@ -1,4 +1,5 @@
 import type { AppState, ComputedMonthlyPoint } from '../types';
+import { getBaseYearLabel } from '../engine/inflation';
 import {
   formatMillionsToman,
   formatPersianDecimal,
@@ -6,16 +7,7 @@ import {
   getStatusMeta,
 } from '../engine/jalali';
 
-const ACAD_YEARS = [
-  { key: '1398-1399', label: '۱۳۹۸ - ۱۳۹۹' },
-  { key: '1399-1400', label: '۱۳۹۹ - ۱۴۰۰' },
-  { key: '1400-1401', label: '۱۴۰۰ - ۱۴۰۱' },
-  { key: '1401-1402', label: '۱۴۰۱ - ۱۴۰۲' },
-  { key: '1402-1403', label: '۱۴۰۲ - ۱۴۰۳' },
-  { key: '1403-1404', label: '۱۴۰۳ - ۱۴۰۴' },
-  { key: '1404-1405', label: '۱۴۰۴ - ۱۴۰۵' },
-  { key: '1405-1406', label: '۱۴۰۵ - ۱۴۰۶ (تا آبان)' },
-];
+const toFaDigits = (s: string) => s.replace(/\d/g, (d) => '۰۱۲۳۴۵۶۷۸۹'[Number(d)]);
 
 export function renderAcademicTable(
   tbody: HTMLElement,
@@ -24,8 +16,16 @@ export function renderAcademicTable(
 ): void {
   tbody.innerHTML = '';
 
-  for (const yr of ACAD_YEARS) {
-    const months = data.filter((d) => d.acad === yr.key && !d.isSimulated);
+  const baseLabel = getBaseYearLabel(state.basePeriod);
+  const theadCpi = document.getElementById('th-cpi');
+  const theadReal = document.getElementById('th-real');
+  if (theadCpi) theadCpi.textContent = `شاخص CPI (پایه ${baseLabel.shortFa}=۱۰۰)`;
+  if (theadReal) theadReal.textContent = `ارزش واقعی (تومان ثابت ${baseLabel.shortFa})`;
+
+  const acadKeys = [...new Set(data.filter((d) => !d.isSimulated).map((d) => d.acad))].sort();
+
+  for (const key of acadKeys) {
+    const months = data.filter((d) => d.acad === key && !d.isSimulated);
     if (months.length === 0) continue;
 
     const start = months[0];
@@ -35,12 +35,16 @@ export function renderAcademicTable(
     const avgIndexed = months.reduce((s, m) => s + m.indexedLoanToman, 0) / months.length;
     const avgGap = ((start.loanToman - avgIndexed) / avgIndexed) * 100;
     const gapColor = avgGap >= 0 ? 'text-[#26a69a]' : 'text-[#ef5350]';
-    const statusMeta = getStatusMeta(end.cpiStatus);
+    const statusMeta = getStatusMeta(end.loanStatus === 'official' ? end.cpiStatus : end.loanStatus);
+    const label =
+      key === '1405-1406'
+        ? `${toFaDigits(key.replace('-', ' - '))} (تا آبان)${state.mode1405 === 'cap' ? ' • سقف' : ''}`
+        : toFaDigits(key.replace('-', ' - '));
 
     const tr = document.createElement('tr');
     tr.className = 'hover:bg-[#2a2e39]/50 transition';
     tr.innerHTML = `
-      <td class="p-2.5 font-semibold text-white whitespace-nowrap">${yr.label}${yr.key === '1405-1406' && state.mode1405 === 'cap' ? ' (سقف)' : ''}</td>
+      <td class="p-2.5 font-semibold text-white whitespace-nowrap">${label}</td>
       <td class="p-2.5 whitespace-nowrap">${formatPersianInt(start.loanToman)}</td>
       <td class="p-2.5 whitespace-nowrap">${formatPersianDecimal(avgCpi, 1)}</td>
       <td class="p-2.5 font-medium text-[#26a69a] whitespace-nowrap">${formatPersianInt(avgReal)}</td>
@@ -65,9 +69,10 @@ export function downloadDatasetCsv(data: ComputedMonthlyPoint[], state: AppState
     'jalali',
     'acad_year',
     'loan_toman',
-    'cpi_base_1398_07',
+    'cpi_rebased_100',
+    'cpi_cbi_1395_base',
     'yoy_inflation_pct',
-    'real_value_1398_toman',
+    'real_value_base_toman',
     'inflation_indexed_loan_toman',
     'purchasing_power_gap_pct',
     'usd_open',
@@ -77,6 +82,7 @@ export function downloadDatasetCsv(data: ComputedMonthlyPoint[], state: AppState
     'loan_usd_close',
     'cpi_status',
     'usd_status',
+    'loan_status',
   ];
 
   const rows = data.map((d) =>
@@ -86,6 +92,7 @@ export function downloadDatasetCsv(data: ComputedMonthlyPoint[], state: AppState
       d.acad,
       d.loanToman,
       d.cpi,
+      d.cpi1395,
       d.yoyInflationPct ?? '',
       d.realValueToman,
       d.indexedLoanToman,
@@ -97,11 +104,16 @@ export function downloadDatasetCsv(data: ComputedMonthlyPoint[], state: AppState
       d.pairClose,
       d.cpiStatus,
       d.usdStatus,
+      d.loanStatus,
     ].join(',')
   );
 
   const csv = '\uFEFF' + [headers.join(','), ...rows].join('\n');
-  triggerFileDownload(csv, `iran-student-loan-${state.degree}-${state.marital}.csv`, 'text/csv;charset=utf-8;');
+  triggerFileDownload(
+    csv,
+    `iran-student-loan-${state.degree}-${state.marital}-base-${state.basePeriod}.csv`,
+    'text/csv;charset=utf-8;'
+  );
 }
 
 export function downloadDatasetJson(data: ComputedMonthlyPoint[], state: AppState): void {
@@ -110,6 +122,7 @@ export function downloadDatasetJson(data: ComputedMonthlyPoint[], state: AppStat
       project: 'iran-student-loan-index',
       repository: 'https://github.com/MoeinEMB/iran-student-loan-index',
       license: 'CC BY 4.0',
+      basePeriod: state.basePeriod,
       degree: state.degree,
       marital: state.marital,
       mode1405: state.mode1405,
@@ -119,7 +132,7 @@ export function downloadDatasetJson(data: ComputedMonthlyPoint[], state: AppStat
   };
   triggerFileDownload(
     JSON.stringify(payload, null, 2),
-    `iran-student-loan-${state.degree}-${state.marital}.json`,
+    `iran-student-loan-${state.degree}-${state.marital}-base-${state.basePeriod}.json`,
     'application/json;charset=utf-8;'
   );
 }

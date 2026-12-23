@@ -1,4 +1,5 @@
 import type { AppState, ComputedMonthlyPoint } from '../types';
+import { getBaseYearLabel } from '../engine/inflation';
 import {
   formatMillionsToman,
   formatPersianDecimal,
@@ -17,6 +18,7 @@ export function renderKpiCards(
 
   const first = data[0];
   const latest = data[data.length - 1];
+  const baseLabel = getBaseYearLabel(state.basePeriod);
   const nominalGrowth = latest.loanToman / first.loanToman;
   const cumulativeCpiFactor = latest.cpi / first.cpi;
   const statusMeta = getStatusMeta(state.view === 'usd-candle' ? latest.usdStatus : latest.cpiStatus);
@@ -68,7 +70,7 @@ export function renderKpiCards(
 
       <div class="bg-[#1e222d] border border-[#2a2e39] rounded-md p-3 flex flex-col justify-between">
         <div class="flex items-center justify-between text-xs text-[#787b86]">
-          <span>تغییر قدرت خرید دلاری (۹۸ تا امروز)</span>
+          <span>تغییر قدرت خرید دلاری (${baseLabel.shortFa} تا امروز)</span>
           <span class="text-[10px] px-1.5 py-0.5 rounded ${statusMeta.className}">${statusMeta.label}</span>
         </div>
         <div class="mt-1.5 flex items-baseline justify-between gap-2">
@@ -80,19 +82,18 @@ export function renderKpiCards(
     return;
   }
 
-  // Inflation-focused KPIs (both real-cpi and nominal-vs-indexed)
   const gapColor = latest.purchasingPowerGapPct >= 0 ? 'text-[#26a69a]' : 'text-[#ef5350]';
   const deficitToman = latest.indexedLoanToman - latest.loanToman;
 
   container.innerHTML = `
     <div class="bg-[#1e222d] border border-[#2a2e39] rounded-md p-3 flex flex-col justify-between">
       <div class="flex items-center justify-between text-xs text-[#787b86]">
-        <span>ارزش واقعی فعلی (تومان ثابت ۹۸)</span>
+        <span>ارزش واقعی فعلی (تومان ثابت ${baseLabel.shortFa})</span>
         <span class="text-[11px] text-[#5b8def] font-medium">${latest.jLabel}</span>
       </div>
       <div class="mt-1.5 flex items-baseline justify-between gap-2">
         <span class="text-lg md:text-xl font-bold ${gapColor}">${formatPersianInt(latest.realValueToman)} <span class="text-xs font-normal text-[#787b86]">تومان</span></span>
-        <span class="text-[11px] text-[#787b86]">پایه ۹۸: <strong class="text-[#d1d4dc]">${formatMillionsToman(first.loanToman)}</strong></span>
+        <span class="text-[11px] text-[#787b86]">پایه ${baseLabel.shortFa}: <strong class="text-[#d1d4dc]">${formatPersianInt(first.loanToman)}</strong></span>
       </div>
     </div>
 
@@ -109,7 +110,7 @@ export function renderKpiCards(
 
     <div class="bg-[#1e222d] border border-[#2a2e39] rounded-md p-3 flex flex-col justify-between">
       <div class="flex items-center justify-between text-xs text-[#787b86]">
-        <span>شکاف قدرت خرید واقعی (نسبت به ۹۸)</span>
+        <span>شکاف قدرت خرید واقعی (نسبت به ${baseLabel.shortFa})</span>
         <span class="text-[10px] px-1.5 py-0.5 rounded ${statusMeta.className}">${statusMeta.label}</span>
       </div>
       <div class="mt-1.5 flex items-baseline justify-between gap-2">
@@ -121,7 +122,7 @@ export function renderKpiCards(
     <div class="bg-[#1e222d] border border-[#2a2e39] rounded-md p-3 flex flex-col justify-between">
       <div class="flex items-center justify-between text-xs text-[#787b86]">
         <span>تورم تجمعی در برابر رشد اسمی</span>
-        <span class="text-[11px] text-[#787b86]">از مهر ۱۳۹۸</span>
+        <span class="text-[11px] text-[#787b86]">از ${baseLabel.fullFa}</span>
       </div>
       <div class="mt-1.5 flex items-baseline justify-between gap-2">
         <span class="text-lg md:text-xl font-bold text-white">${formatPersianDecimal(cumulativeCpiFactor, 1)}× <span class="text-xs font-normal text-[#ef5350]">تورم</span></span>
@@ -137,6 +138,7 @@ export function renderChartLegend(
   state: AppState
 ): void {
   const degTitle = `وام تحصیلی ${getDegreeLabel(state.degree)} (${getMaritalLabel(state.marital)})`;
+  const baseLabel = getBaseYearLabel(state.basePeriod);
   const statusMeta = getStatusMeta(state.view === 'usd-candle' ? point.usdStatus : point.cpiStatus);
 
   if (state.view === 'usd-candle') {
@@ -182,12 +184,12 @@ export function renderChartLegend(
       <span class="bg-[#2962ff]/20 text-[#5b8def] px-2 py-0.5 rounded font-semibold">${point.jLabel}</span>
       <span class="text-[10px] px-1.5 py-0.5 rounded ${statusMeta.className}">${statusMeta.label}</span>
       <span class="text-[#787b86]">•</span>
-      <span class="text-[#787b86]">CPI: <strong class="text-[#d1d4dc]">${formatPersianDecimal(point.cpi, 1)}</strong></span>
+      <span class="text-[#787b86]">CPI(${baseLabel.shortFa}=۱۰۰): <strong class="text-[#d1d4dc]">${formatPersianDecimal(point.cpi, 1)}</strong></span>
       ${point.yoyInflationPct !== null ? `<span class="text-[#787b86]">(تورم نقطه‌به‌نقطه: <strong class="text-[#f59e0b]">${formatPersianDecimal(point.yoyInflationPct, 1)}%</strong>)</span>` : ''}
     </div>
     <div class="flex flex-wrap items-center gap-3 text-xs">
       <span><span class="text-[#787b86]">وام مصوب:</span> <strong class="text-[#5b8def]">${formatPersianInt(point.loanToman)} تومان</strong></span>
-      <span><span class="text-[#787b86]">ارزش واقعی (تومان ۹۸):</span> <strong class="text-[#26a69a]">${formatPersianInt(point.realValueToman)} تومان</strong></span>
+      <span><span class="text-[#787b86]">ارزش واقعی (تومان ${baseLabel.shortFa}):</span> <strong class="text-[#26a69a]">${formatPersianInt(point.realValueToman)} تومان</strong></span>
       <span><span class="text-[#787b86]">وام متناسب با تورم:</span> <strong class="text-[#ef5350]">${formatPersianInt(point.indexedLoanToman)} تومان</strong></span>
       <span class="px-1.5 py-0.5 rounded text-[11px] font-semibold mono-num ${gapBadge}">${point.purchasingPowerGapPct > 0 ? '+' : ''}${point.purchasingPowerGapPct.toFixed(1)}%</span>
     </div>

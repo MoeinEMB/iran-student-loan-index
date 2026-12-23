@@ -1,6 +1,7 @@
 export type Degree = 'bachelor' | 'master' | 'phd';
 export type MaritalStatus = 'single' | 'married';
 export type Mode1405 = 'exec' | 'cap';
+export type BasePeriod = '1390-07' | '1398-07';
 export type ChartView = 'real-cpi' | 'nominal-vs-indexed' | 'usd-candle';
 export type DataStatus = 'official' | 'provisional' | 'estimated';
 
@@ -20,9 +21,15 @@ export interface LoanScheduleEntry {
   bachelor: number;
   master: number;
   phd: number;
+  married?: {
+    bachelor: number;
+    master: number;
+    phd: number;
+  };
   marriedMult: number;
   status: DataStatus;
   sourceId: string;
+  note?: string;
 }
 
 export interface MonthlyCpiRow {
@@ -31,6 +38,7 @@ export interface MonthlyCpiRow {
   jLabel: string;
   acad: string;
   cpi: number;
+  cpi1395: number;
   status: DataStatus;
   sourceId: string;
 }
@@ -59,6 +67,7 @@ export interface AppState {
   degree: Degree;
   marital: MaritalStatus;
   mode1405: Mode1405;
+  basePeriod: BasePeriod;
   simulation: SimulatedScenario | null;
 }
 
@@ -69,6 +78,7 @@ export interface ComputedMonthlyPoint {
   acad: string;
   loanToman: number;
   cpi: number;
+  cpi1395: number;
   yoyInflationPct: number | null;
   realValueToman: number;
   indexedLoanToman: number;
@@ -85,5 +95,6 @@ export interface ComputedMonthlyPoint {
   pairMa12: number | null;
   cpiStatus: DataStatus;
   usdStatus: DataStatus;
+  loanStatus: DataStatus;
   isSimulated?: boolean;
 }

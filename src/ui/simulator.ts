@@ -5,7 +5,8 @@ import { formatPersianInt } from '../engine/jalali';
 export function mountSimulator(
   container: HTMLElement,
   getLatestRealPoint: () => ComputedMonthlyPoint,
-  getBaseCpi: () => number,
+  getBaseCpi1395: () => number,
+  getBaseShortLabel: () => string,
   onApply: (sim: SimulatedScenario) => void,
   onRemove: () => void
 ): void {
@@ -20,21 +21,21 @@ export function mountSimulator(
 
       <div>
         <label for="sim-inf-input" class="block text-xs text-[#787b86] mb-1.5">تورم ماهانه فرضی آذر ۱۴۰۵ (درصد)</label>
-        <input id="sim-inf-input" type="number" step="0.5" value="3.5"
+        <input id="sim-inf-input" type="number" step="0.5" value="4.6"
           class="w-full bg-[#1e222d] border border-[#2a2e39] rounded px-3 py-2 text-sm text-white mono-num focus:outline-none focus:border-[#2962ff]" />
-        <p class="text-[11px] text-[#787b86] mt-1">میانگین ماهانه ۳ تا ۴ درصد</p>
+        <p class="text-[11px] text-[#787b86] mt-1">تورم ماهانه مهر و آبان ۱۴۰۵: ۴.۶٪</p>
       </div>
 
       <div>
         <label for="sim-usd-input" class="block text-xs text-[#787b86] mb-1.5">نرخ دلار فرضی آذر ۱۴۰۵ (تومان)</label>
-        <input id="sim-usd-input" type="number" step="1000" value="280000"
+        <input id="sim-usd-input" type="number" step="1000" value="290090"
           class="w-full bg-[#1e222d] border border-[#2a2e39] rounded px-3 py-2 text-sm text-white mono-num focus:outline-none focus:border-[#2962ff]" />
-        <p class="text-[11px] text-[#787b86] mt-1">آبان ۱۴۰۵: ۲۶۸٬۹۰۰ تومان</p>
+        <p class="text-[11px] text-[#787b86] mt-1">پایانی واقعی آذر ۱۴۰۵ (TGJU): ۲۹۰٬۰۹۰ تومان</p>
       </div>
 
       <div class="flex flex-col justify-between bg-[#1e222d] border border-[#2a2e39] rounded p-3 gap-2">
         <div class="flex items-center justify-between text-xs">
-          <span class="text-[#787b86]">ارزش واقعی (تومان ۹۸):</span>
+          <span id="sim-real-label" class="text-[#787b86]">ارزش واقعی (تومان پایه):</span>
           <strong id="sim-preview-real" class="text-[#26a69a]">—</strong>
         </div>
         <div class="flex items-center justify-between text-xs">
@@ -58,16 +59,18 @@ export function mountSimulator(
   const usdInput = container.querySelector<HTMLInputElement>('#sim-usd-input')!;
   const previewReal = container.querySelector<HTMLElement>('#sim-preview-real')!;
   const previewUsd = container.querySelector<HTMLElement>('#sim-preview-usd')!;
+  const realLabel = container.querySelector<HTMLElement>('#sim-real-label')!;
 
   const updatePreview = () => {
     const loanVal = Math.max(0, Number(loanInput.value) || 0);
     const infPct = Number(infInput.value) || 0;
     const usdVal = Math.max(1, Number(usdInput.value) || 1);
     const latest = getLatestRealPoint();
-    const nextCpi = latest.cpi * (1 + infPct / 100);
-    const realVal = computeRealValue(loanVal, nextCpi, getBaseCpi());
+    const nextCpi1395 = latest.cpi1395 * (1 + infPct / 100);
+    const realVal = computeRealValue(loanVal, nextCpi1395, getBaseCpi1395());
     const usdEq = loanVal / usdVal;
 
+    realLabel.textContent = `ارزش واقعی (تومان ${getBaseShortLabel()}):`;
     previewReal.textContent = `${formatPersianInt(realVal)} تومان`;
     previewUsd.textContent = `$${usdEq.toFixed(2)}`;
   };
@@ -78,7 +81,7 @@ export function mountSimulator(
     onApply({
       loanToman: Math.max(100_000, Number(loanInput.value) || 10_000_000),
       monthlyInflationPct: Number(infInput.value) || 0,
-      usdToman: Math.max(1000, Number(usdInput.value) || 280_000),
+      usdToman: Math.max(1000, Number(usdInput.value) || 290_090),
     });
   });
 

@@ -8,9 +8,11 @@ describe('Academic Dataset Integrity', () => {
   const validSourceIds = new Set(sourcesData.sources.map((s) => s.id));
   const validStatuses = new Set(['official', 'provisional', 'estimated']);
 
-  it('has matching chronological length and timestamps between CPI and USD series', () => {
-    expect(cpiData.series.length).toBeGreaterThan(0);
+  it('has 182 aligned official monthly observations spanning 1390-07 to 1405-08', () => {
+    expect(cpiData.series.length).toBe(182);
     expect(cpiData.series.length).toBe(usdData.series.length);
+    expect(cpiData.series[0].jalali).toBe('1390-07');
+    expect(cpiData.series[cpiData.series.length - 1].jalali).toBe('1405-08');
 
     for (let i = 0; i < cpiData.series.length; i++) {
       const cpi = cpiData.series[i];
@@ -25,10 +27,12 @@ describe('Academic Dataset Integrity', () => {
     }
   });
 
-  it('validates all CPI entries have positive values, valid status, and registered sourceId', () => {
+  it('validates all CPI entries have positive values, exact cpi1395 base, status, and sourceId', () => {
     expect(cpiData.series[0].cpi).toBe(100.0);
+    expect(cpiData.series[0].cpi1395).toBe(40.2);
     for (const row of cpiData.series) {
       expect(row.cpi).toBeGreaterThan(0);
+      expect(row.cpi1395).toBeGreaterThan(0);
       expect(validStatuses.has(row.status)).toBe(true);
       expect(validSourceIds.has(row.sourceId)).toBe(true);
     }
@@ -46,12 +50,19 @@ describe('Academic Dataset Integrity', () => {
     }
   });
 
-  it('validates all loan schedules have valid sourceIds and positive amounts', () => {
+  it('validates all 16 academic years of loan schedules and exact married overrides', () => {
+    const acadSet = new Set(loansData.schedule.map((r) => r.acad));
+    expect(acadSet.size).toBe(16);
     for (const row of loansData.schedule) {
       expect(row.bachelor).toBeGreaterThan(0);
       expect(row.master).toBeGreaterThanOrEqual(row.bachelor);
       expect(row.phd).toBeGreaterThanOrEqual(row.master);
       expect(row.marriedMult).toBeGreaterThanOrEqual(1);
+      if ('married' in row && row.married) {
+        expect(row.married.bachelor).toBeGreaterThanOrEqual(row.bachelor);
+        expect(row.married.master).toBeGreaterThanOrEqual(row.master);
+        expect(row.married.phd).toBeGreaterThanOrEqual(row.phd);
+      }
       expect(validStatuses.has(row.status)).toBe(true);
       expect(validSourceIds.has(row.sourceId)).toBe(true);
     }

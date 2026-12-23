@@ -3,7 +3,7 @@ import type { SourceEntry } from '../types';
 
 const BIBTEX = `@misc{moeinemb2026iranstudentloan,
   author       = {MoeinEMB},
-  title        = {Iran Student Loan Real Purchasing Power Index (CPI \\& USD): 1398--1405 SH},
+  title        = {Iran Student Loan Real Purchasing Power Index (CPI \\& USD): 1390--1405 SH},
   year         = {2026},
   publisher    = {GitHub},
   howpublished = {\\url{https://github.com/MoeinEMB/iran-student-loan-index}},
@@ -40,7 +40,7 @@ export function mountMethodologyModal(modalEl: HTMLElement, openBtn: HTMLElement
       <div class="space-y-4 text-xs leading-6 text-[#d1d4dc]">
         <div class="bg-[#131722] border border-[#2a2e39] rounded p-3 space-y-1.5">
           <h3 class="font-bold text-white text-sm">فرمول‌های محاسبه قدرت خرید واقعی</h3>
-          <p>• <strong>ارزش واقعی (تومان ثابت مهر ۱۳۹۸):</strong> <span class="mono-num text-[#26a69a]">V_real(t) = Loan(t) × (CPI_base / CPI(t))</span></p>
+          <p>• <strong>ارزش واقعی (تومان ثابت سال پایه):</strong> <span class="mono-num text-[#26a69a]">V_real(t) = Loan(t) × (CPI_base / CPI(t))</span></p>
           <p>• <strong>وام متناسب با تورم:</strong> <span class="mono-num text-[#f59e0b]">Loan_required(t) = Loan_base × (CPI(t) / CPI_base)</span></p>
           <p>• <strong>شکاف قدرت خرید:</strong> <span class="mono-num text-[#ef5350]">Gap%(t) = ((Loan(t) - Loan_required(t)) / Loan_required(t)) × 100</span></p>
           <p>• <strong>ارزش دلاری معکوس:</strong> <span class="mono-num text-[#5b8def]">High = Loan / USD_Low , Low = Loan / USD_High</span></p>
@@ -49,9 +49,9 @@ export function mountMethodologyModal(modalEl: HTMLElement, openBtn: HTMLElement
         <div>
           <h3 class="font-bold text-white text-sm mb-2">شفافیت وضعیت داده‌ها</h3>
           <div class="flex flex-wrap gap-2">
-            <span class="px-2 py-1 rounded text-[11px] status-badge-official">رسمی: منتشرشده در بولتن مرکز آمار / بخشنامه صندوق رفاه</span>
-            <span class="px-2 py-1 rounded text-[11px] status-badge-provisional">مقدماتی: بر اساس گزارش‌های اولیه</span>
-            <span class="px-2 py-1 rounded text-[11px] status-badge-estimated">برآوردی: در انتظار انتشار بولتن نهایی</span>
+            <span class="px-2 py-1 rounded text-[11px] status-badge-official">رسمی: منتشرشده در روزنامه رسمی / بانک مرکزی / TGJU / بخشنامه صندوق رفاه</span>
+            <span class="px-2 py-1 rounded text-[11px] status-badge-provisional">مقدماتی: بر اساس گزارش‌های سرانه یا تداوم بخشنامه سال قبل</span>
+            <span class="px-2 py-1 rounded text-[11px] status-badge-estimated">برآوردی: سناریوی شبیه‌سازی‌شده کاربر</span>
           </div>
         </div>
 

@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>شاخص قدرت خرید واقعی وام دانشجویی ایران (CPI &amp; USD) — LOAN_IR</title>
-  <meta name="description" content="پایش آکادمیک و اوپن‌سورس قدرت خرید واقعی وام تحصیلی صندوق رفاه دانشجویان ایران در برابر تورم رسمی (CPI مرکز آمار) و نرخ دلار بازار آزاد از ۱۳۹۸ تا ۱۴۰۵." />
+  <meta name="description" content="پایش آکادمیک و اوپن‌سورس قدرت خرید واقعی وام تحصیلی صندوق رفاه دانشجویان ایران در برابر تورم رسمی (CPI بانک مرکزی) و نرخ دلار بازار آزاد از ۱۳۹۰ تا ۱۴۰۵ (۱۸۲ ماه)." />
   <meta name="author" content="MoeinEMB" />
   <meta name="theme-color" content="#131722" />
 
@@ -12,11 +12,11 @@
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://moeinemb.github.io/iran-student-loan-index/" />
   <meta property="og:title" content="شاخص قدرت خرید واقعی وام دانشجویی ایران (تورم و دلار) — LOAN_IR" />
-  <meta property="og:description" content="مقایسه علمی وام دانشجویی صندوق رفاه دانشجویان با تورم تجمعی (CPI) و نرخ دلار بازار آزاد از ۱۳۹۸ تا ۱۴۰۵ همراه با دیتاست باز و مستند." />
+  <meta property="og:description" content="مقایسه علمی وام دانشجویی صندوق رفاه دانشجویان با تورم رسمی بانک مرکزی (CPI) و نرخ دلار بازار آزاد (TGJU) از ۱۳۹۰ تا ۱۴۰۵ (۱۸۲ ماه داده رسمی)." />
   <meta property="og:image" content="https://moeinemb.github.io/iran-student-loan-index/og-image.svg" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Iran Student Loan Real Purchasing Power Index (CPI &amp; USD)" />
-  <meta name="twitter:description" content="Open-source academic tracker comparing Iran's Student Welfare Fund loans against CPI inflation and free-market USD (2019–2026)." />
+  <meta name="twitter:description" content="Open-source academic tracker comparing Iran's Student Welfare Fund loans against official CBI CPI inflation and free-market USD (2011–2026 / 1390–1405 SH)." />
 
   <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -35,7 +35,7 @@
       </div>
       <div class="hidden xl:flex flex-col">
         <h1 class="text-xs font-bold text-[#d1d4dc]">شاخص قدرت خرید واقعی وام تحصیلی صندوق رفاه دانشجویان</h1>
-        <span class="text-[11px] text-[#787b86]">مقایسه علمی با تورم رسمی (CPI پایه مهر ۱۳۹۸) و نرخ دلار بازار آزاد (۱۳۹۸–۱۴۰۵)</span>
+        <span class="text-[11px] text-[#787b86]">مقایسه علمی با تورم رسمی بانک مرکزی (CPI) و دلار آزاد TGJU (مهر ۱۳۹۰ تا آبان ۱۴۰۵ — ۱۸۲ ماه)</span>
       </div>
     </div>
 
@@ -73,6 +73,16 @@
         </button>
         <button id="mode-cap" data-mode="cap" class="tv-btn text-xs px-2.5 py-1 rounded border-0" title="سقف بخشنامه ۱۴۰۵: کارشناسی ۱۰، ارشد ۱۵، دکتری ۲۰ میلیون تومان">
           سقف ۱۴۰۵
+        </button>
+      </div>
+
+      <!-- Base Period Selector -->
+      <div class="flex items-center bg-[#131722] p-0.5 rounded-md border border-[#2a2e39]" role="group" aria-label="سال پایه">
+        <button id="base-1390" data-base="1390-07" class="tv-btn tv-btn-active text-xs px-2.5 py-1 rounded" title="مقایسه ۱۵ ساله از مهر ۱۳۹۰ (۱۸۲ ماه)">
+          پایه ۱۳۹۰
+        </button>
+        <button id="base-1398" data-base="1398-07" class="tv-btn text-xs px-2.5 py-1 rounded border-0" title="مقایسه ۷ ساله از مهر ۱۳۹۸ (۸۶ ماه)">
+          پایه ۱۳۹۸
         </button>
       </div>
 
@@ -144,8 +154,8 @@
             <tr class="border-b border-[#2a2e39] text-[#787b86] bg-[#131722]">
               <th class="p-2.5 font-medium">سال تحصیلی</th>
               <th class="p-2.5 font-medium">وام مصوب (تومان)</th>
-              <th class="p-2.5 font-medium">شاخص CPI (پایه ۹۸=۱۰۰)</th>
-              <th class="p-2.5 font-medium">ارزش واقعی (تومان ثابت ۹۸)</th>
+              <th id="th-cpi" class="p-2.5 font-medium">شاخص CPI (پایه ۹۰=۱۰۰)</th>
+              <th id="th-real" class="p-2.5 font-medium">ارزش واقعی (تومان ثابت ۹۰)</th>
               <th class="p-2.5 font-medium">وام متناسب با تورم</th>
               <th class="p-2.5 font-medium">شکاف قدرت خرید</th>
               <th class="p-2.5 font-medium">معادل دلاری (اول ← آخر سال)</th>

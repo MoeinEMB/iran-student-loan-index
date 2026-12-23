@@ -1,7 +1,7 @@
 {
   "name": "iran-student-loan-index",
-  "version": "1.0.0",
-  "description": "Open-source, academic-grade tracker measuring the real inflation-adjusted (CPI) and USD purchasing power of Iran's Student Welfare Fund loans (1398–1405 SH / 2019–2026).",
+  "version": "1.1.0",
+  "description": "Open-source, academic-grade tracker measuring the real inflation-adjusted (CBI CPI) and USD purchasing power of Iran's Student Welfare Fund loans across 182 months (1390–1405 SH / 2011–2026).",
   "type": "module",
   "homepage": "https://moeinemb.github.io/iran-student-loan-index/",
   "repository": {

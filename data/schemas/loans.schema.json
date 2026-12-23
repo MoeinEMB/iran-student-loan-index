@@ -18,9 +18,19 @@
           "bachelor": { "type": "number", "exclusiveMinimum": 0 },
           "master": { "type": "number", "exclusiveMinimum": 0 },
           "phd": { "type": "number", "exclusiveMinimum": 0 },
+          "married": {
+            "type": "object",
+            "required": ["bachelor", "master", "phd"],
+            "properties": {
+              "bachelor": { "type": "number", "exclusiveMinimum": 0 },
+              "master": { "type": "number", "exclusiveMinimum": 0 },
+              "phd": { "type": "number", "exclusiveMinimum": 0 }
+            }
+          },
           "marriedMult": { "type": "number", "minimum": 1 },
           "status": { "type": "string", "enum": ["official", "provisional", "estimated"] },
-          "sourceId": { "type": "string", "minLength": 1 }
+          "sourceId": { "type": "string", "minLength": 1 },
+          "note": { "type": "string" }
         }
       }
     }

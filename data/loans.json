@@ -2,59 +2,160 @@
   "meta": {
     "currency": "IRT (Toman)",
     "unit": "per semester (وام تحصیلی ترمی)",
-    "coverage": "1398-1399 to 1405-1406 SH",
-    "notes": "Married students received 1.5x base loan until 1400-1401 and 2.0x from 1401-1402 onward."
+    "coverage": "1390-1391 to 1405-1406 SH (16 academic years)",
+    "notes": "Values represent SWF general living/education loans (وام تحصیلی) per semester for state-university daily students. Years 1390–1395 had uniform base amounts across degrees; degree differentiation began in 1395–1396. Exact married amounts are stored in `married` when the ratio varied by degree (1390–1400). From 1400–1401 onward, married students receive exactly 2.0× the single amount. Special PhD supplemental loans (وام ویژه دکتری) introduced separately in 1393–1394 are documented in METHODOLOGY.md."
   },
   "schedule": [
     {
+      "acad": "1390-1391",
+      "label": "۱۳۹۰ - ۱۳۹۱",
+      "bachelor": 250000,
+      "master": 250000,
+      "phd": 250000,
+      "married": { "bachelor": 350000, "master": 350000, "phd": 350000 },
+      "marriedMult": 1.4,
+      "status": "official",
+      "sourceId": "swf-1390-1391",
+      "note": "50,000 Toman/mo single (70,000 married) × 5-month semester (Sem 1 4.5mo = 225K / 315K)"
+    },
+    {
+      "acad": "1391-1392",
+      "label": "۱۳۹۱ - ۱۳۹۲",
+      "bachelor": 375000,
+      "master": 375000,
+      "phd": 375000,
+      "married": { "bachelor": 525000, "master": 525000, "phd": 525000 },
+      "marriedMult": 1.4,
+      "status": "provisional",
+      "sourceId": "swf-1391-1393",
+      "note": "SWF reported 75K/mo single (375K/term) and 105K/mo married (525K/term)"
+    },
+    {
+      "acad": "1392-1393",
+      "label": "۱۳۹۲ - ۱۳۹۳",
+      "bachelor": 375000,
+      "master": 375000,
+      "phd": 375000,
+      "married": { "bachelor": 525000, "master": 525000, "phd": 525000 },
+      "marriedMult": 1.4,
+      "status": "provisional",
+      "sourceId": "swf-1391-1393",
+      "note": "Carried forward until 1393-1394 circular raised monthly rate to 85K/115K"
+    },
+    {
+      "acad": "1393-1394",
+      "label": "۱۳۹۳ - ۱۳۹۴",
+      "bachelor": 382500,
+      "master": 382500,
+      "phd": 382500,
+      "married": { "bachelor": 517500, "master": 517500, "phd": 517500 },
+      "marriedMult": 1.353,
+      "status": "official",
+      "sourceId": "swf-1393-1395",
+      "note": "85,000 Toman/mo single (115,000 married) × 4.5-month semester"
+    },
+    {
+      "acad": "1394-1395",
+      "label": "۱۳۹۴ - ۱۳۹۵",
+      "bachelor": 382500,
+      "master": 382500,
+      "phd": 382500,
+      "married": { "bachelor": 517500, "master": 517500, "phd": 517500 },
+      "marriedMult": 1.353,
+      "status": "official",
+      "sourceId": "swf-1393-1395",
+      "note": "85,000 Toman/mo single (115,000 married) × 4.5-month semester"
+    },
+    {
+      "acad": "1395-1396",
+      "label": "۱۳۹۵ - ۱۳۹۶",
+      "bachelor": 500000,
+      "master": 550000,
+      "phd": 625000,
+      "married": { "bachelor": 625000, "master": 750000, "phd": 875000 },
+      "marriedMult": 1.25,
+      "status": "official",
+      "sourceId": "swf-1395-1397",
+      "note": "First degree-tiered schedule: 100K/110K/125K single (125K/150K/175K married) × 5 months"
+    },
+    {
+      "acad": "1396-1397",
+      "label": "۱۳۹۶ - ۱۳۹۷",
+      "bachelor": 500000,
+      "master": 550000,
+      "phd": 625000,
+      "married": { "bachelor": 625000, "master": 750000, "phd": 875000 },
+      "marriedMult": 1.25,
+      "status": "official",
+      "sourceId": "swf-1395-1397"
+    },
+    {
+      "acad": "1397-1398",
+      "label": "۱۳۹۷ - ۱۳۹۸",
+      "bachelor": 500000,
+      "master": 550000,
+      "phd": 625000,
+      "married": { "bachelor": 625000, "master": 750000, "phd": 875000 },
+      "marriedMult": 1.25,
+      "status": "official",
+      "sourceId": "swf-1397-1398"
+    },
+    {
       "acad": "1398-1399",
       "label": "۱۳۹۸ - ۱۳۹۹",
-      "bachelor": 1000000,
-      "master": 1250000,
-      "phd": 1500000,
-      "marriedMult": 1.5,
+      "bachelor": 500000,
+      "master": 550000,
+      "phd": 625000,
+      "married": { "bachelor": 625000, "master": 750000, "phd": 875000 },
+      "marriedMult": 1.25,
       "status": "official",
-      "sourceId": "swf-circulars-1398-1404"
+      "sourceId": "swf-1398-1399",
+      "note": "Corrected from v1 prototype (ANA 469811 confirmed 500K/550K/625K per 5-month semester)"
     },
     {
       "acad": "1399-1400",
       "label": "۱۳۹۹ - ۱۴۰۰",
       "bachelor": 1500000,
-      "master": 1750000,
-      "phd": 2000000,
-      "marriedMult": 1.5,
+      "master": 1500000,
+      "phd": 1500000,
+      "married": { "bachelor": 2000000, "master": 2000000, "phd": 2000000 },
+      "marriedMult": 1.333,
       "status": "official",
-      "sourceId": "swf-circulars-1398-1404"
+      "sourceId": "swf-1399-1400",
+      "note": "SWF announced 1.5M–2.0M Toman uniform semester range across all degrees"
     },
     {
       "acad": "1400-1401",
       "label": "۱۴۰۰ - ۱۴۰۱",
       "bachelor": 1950000,
       "master": 2600000,
-      "phd": 3250000,
-      "marriedMult": 1.5,
+      "phd": 6000000,
+      "marriedMult": 2.0,
       "status": "official",
-      "sourceId": "swf-circulars-1398-1404"
+      "sourceId": "swf-1400-1402",
+      "note": "Corrected PhD from 3.25M to official 6.0M (Masoud Ganji / Mehr News); 2× married rule introduced"
     },
     {
       "acad": "1401-1402",
       "label": "۱۴۰۱ - ۱۴۰۲",
       "bachelor": 2500000,
       "master": 3000000,
-      "phd": 3500000,
+      "phd": 6500000,
       "marriedMult": 2.0,
       "status": "official",
-      "sourceId": "swf-circulars-1398-1404"
+      "sourceId": "swf-1400-1402",
+      "note": "Corrected PhD from 3.5M to official 6.5M (Masoud Ganji / Mehr News)"
     },
     {
       "acad": "1402-1403",
       "label": "۱۴۰۲ - ۱۴۰۳",
       "bachelor": 3000000,
-      "master": 4000000,
-      "phd": 5000000,
+      "master": 5000000,
+      "phd": 7000000,
       "marriedMult": 2.0,
       "status": "official",
-      "sourceId": "swf-circulars-1398-1404"
+      "sourceId": "swf-1402-1403",
+      "note": "Corrected Master (4M→5M) and PhD (5M→7M)"
     },
     {
       "acad": "1403-1404",
@@ -64,17 +165,18 @@
       "phd": 10000000,
       "marriedMult": 2.0,
       "status": "official",
-      "sourceId": "swf-circulars-1398-1404"
+      "sourceId": "swf-1403-1404"
     },
     {
       "acad": "1404-1405",
       "label": "۱۴۰۴ - ۱۴۰۵",
       "bachelor": 5000000,
-      "master": 7000000,
+      "master": 7500000,
       "phd": 10000000,
       "marriedMult": 2.0,
       "status": "official",
-      "sourceId": "swf-circulars-1398-1404"
+      "sourceId": "swf-1404-1405",
+      "note": "Corrected Master from 7.0M (tuition loan) to official 7.5M (living/education loan)"
     },
     {
       "acad": "1405-1406",

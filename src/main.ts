@@ -1,6 +1,6 @@
 import './styles/main.css';
-import type { AppState, ChartView, ComputedMonthlyPoint, Degree, MaritalStatus, Mode1405 } from './types';
-import { buildComputedDataset } from './engine/inflation';
+import type { AppState, BasePeriod, ChartView, ComputedMonthlyPoint, Degree, MaritalStatus, Mode1405 } from './types';
+import { buildComputedDataset, getBaseYearLabel } from './engine/inflation';
 import { readStateFromUrl, writeStateToUrl } from './engine/urlState';
 import { getDegreeLabel, getMaritalLabel } from './engine/jalali';
 import { ChartManager } from './chart/chartManager';
@@ -17,6 +17,7 @@ const state: AppState = {
   degree: urlInitial.degree ?? 'bachelor',
   marital: urlInitial.marital ?? 'single',
   mode1405: urlInitial.mode1405 ?? 'exec',
+  basePeriod: urlInitial.basePeriod ?? '1390-07',
   simulation: null,
 };
 
@@ -61,6 +62,13 @@ function updateActiveButtons(): void {
   document.querySelectorAll<HTMLButtonElement>('[data-mode]').forEach((btn) => {
     btn.className =
       btn.dataset.mode === state.mode1405
+        ? 'tv-btn tv-btn-active text-xs px-2.5 py-1 rounded'
+        : 'tv-btn text-xs px-2.5 py-1 rounded border-0';
+  });
+
+  document.querySelectorAll<HTMLButtonElement>('[data-base]').forEach((btn) => {
+    btn.className =
+      btn.dataset.base === state.basePeriod
         ? 'tv-btn tv-btn-active text-xs px-2.5 py-1 rounded'
         : 'tv-btn text-xs px-2.5 py-1 rounded border-0';
   });
@@ -111,6 +119,13 @@ document.querySelectorAll<HTMLButtonElement>('[data-mode]').forEach((btn) => {
   });
 });
 
+document.querySelectorAll<HTMLButtonElement>('[data-base]').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    state.basePeriod = btn.dataset.base as BasePeriod;
+    renderAll();
+  });
+});
+
 // Tabs
 document.querySelectorAll<HTMLButtonElement>('[data-tab]').forEach((btn) => {
   btn.addEventListener('click', () => {
@@ -135,13 +150,14 @@ document.getElementById('btn-reset-zoom')?.addEventListener('click', () => {
 });
 
 document.getElementById('btn-export-png')?.addEventListener('click', () => {
+  const baseLabel = getBaseYearLabel(state.basePeriod);
   const modeTitle =
     state.view === 'usd-candle'
       ? 'ارزش دلاری وام تحصیلی (LOAN_IR / USD)'
       : state.view === 'nominal-vs-indexed'
         ? 'مقایسه وام مصوب با وام متناسب با تورم (CPI)'
-        : 'ارزش واقعی وام تحصیلی تعدیل‌شده با تورم (تومان ثابت ۱۳۹۸)';
-  const subtitle = `مقطع ${getDegreeLabel(state.degree)} (${getMaritalLabel(state.marital)}) — ۱۳۹۸ تا ۱۴۰۵`;
+        : `ارزش واقعی وام تحصیلی تعدیل‌شده با تورم (تومان ثابت ${baseLabel.fullFa})`;
+  const subtitle = `مقطع ${getDegreeLabel(state.degree)} (${getMaritalLabel(state.marital)}) — ${baseLabel.fullFa} تا آبان ۱۴۰۵`;
   chartManager.exportPng(modeTitle, subtitle);
 });
 
@@ -176,7 +192,8 @@ mountSimulator(
     const nonSim = currentData.filter((d) => !d.isSimulated);
     return nonSim[nonSim.length - 1];
   },
-  () => currentData[0].cpi,
+  () => currentData[0].cpi1395,
+  () => getBaseYearLabel(state.basePeriod).shortFa,
   (sim) => {
     state.simulation = sim;
     renderAll();

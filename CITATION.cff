@@ -6,7 +6,7 @@ authors:
   - alias: "MoeinEMB"
 repository-code: "https://github.com/MoeinEMB/iran-student-loan-index"
 url: "https://moeinemb.github.io/iran-student-loan-index/"
-abstract: "An open-source, reproducible dataset and lightweight interactive web application measuring the inflation-adjusted (CPI) real purchasing power and free-market USD equivalent of Iran's Student Welfare Fund (SWF) semester education loans from 1398 SH (2019) to 1405 SH (2026)."
+abstract: "An open-source, reproducible dataset (182 monthly observations) and lightweight interactive web application measuring the inflation-adjusted (Central Bank of Iran CPI) real purchasing power and free-market USD (TGJU) equivalent of Iran's Student Welfare Fund (SWF) semester education loans from Mehr 1390 SH (Sept 2011) to Aban 1405 SH (Oct 2026)."
 keywords:
   - iran
   - inflation
@@ -16,5 +16,5 @@ keywords:
   - higher-education-economics
   - open-data
 license: MIT
-version: "1.0.0"
+version: "1.1.0"
 date-released: "2026-12-23"

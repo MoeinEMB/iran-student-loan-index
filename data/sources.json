@@ -1,51 +1,139 @@
 {
   "sources": [
     {
-      "id": "swf-circulars-1398-1404",
-      "title": "بخشنامه‌های سالانه وام تحصیلی صندوق رفاه دانشجویان وزارت علوم (۱۳۹۸ تا ۱۴۰۴)",
-      "titleEn": "Annual Student Loan Circulars, Student Welfare Fund (SWF), Ministry of Science (1398–1404 SH)",
-      "organization": "صندوق رفاه دانشجویان وزارت علوم، تحقیقات و فناوری",
-      "url": "https://swf.ir",
+      "id": "swf-1390-1391",
+      "title": "اطلاعیه وام تحصیلی صندوق رفاه دانشجویان (۱۳۹۰-۱۳۹۱): مجرد ۲۲۵/۲۵۰ هزار، متأهل ۳۱۵/۳۵۰ هزار تومان",
+      "titleEn": "SWF Student Loan Notice (1390–1391 SH): IUST Refah FAQ & SNN interview with SWF deputy",
+      "organization": "دانشگاه علم و صنعت ایران / خبرگزاری دانشجو (SNN)",
+      "url": "https://ie.iust.ac.ir/content/21454/",
+      "type": "official-policy"
+    },
+    {
+      "id": "swf-1391-1393",
+      "title": "گزارش رئیس صندوق رفاه (کیوان مرادیان) برای سال تحصیلی ۱۳۹۱-۱۳۹۲ (سرانه وام تحصیلی ۳۷۵/۵۲۵ هزار تومان)",
+      "titleEn": "SWF Head Keyvan Moradian statement via Fars/QudsOnline (1391–1392 SH): 375K single / 525K married per semester",
+      "organization": "صندوق رفاه دانشجویان / قدس آنلاین",
+      "url": "https://www.qudsonline.ir/news/79649/",
+      "type": "official-policy"
+    },
+    {
+      "id": "swf-1393-1395",
+      "title": "بخشنامه وام تحصیلی صندوق رفاه ۱۳۹۳-۱۳۹۴ و ۱۳۹۴-۱۳۹۵ (ماهیانه ۸۵ هزار مجرد / ۱۱۵ هزار متأهل × ۴.۵ ماه)",
+      "titleEn": "SWF Annual Circulars (1393–1395 SH): 85K single / 115K married per month × 4.5 months",
+      "organization": "صندوق رفاه دانشجویان / روزنامه جوان / جماران",
+      "url": "https://www.javanonline.ir/fa/news/770014/",
+      "type": "official-policy"
+    },
+    {
+      "id": "swf-1395-1397",
+      "title": "جدول مصوب ۲۰ نوع وام دانشجویی صندوق رفاه (۱۳۹۵-۱۳۹۶ و ۱۳۹۶-۱۳۹۷)",
+      "titleEn": "SWF Official 20-Loan Schedule (1395–1397 SH) — Mehr News",
+      "organization": "صندوق رفاه دانشجویان / خبرگزاری مهر",
+      "url": "https://www.mehrnews.com/news/4092630/",
+      "type": "official-policy"
+    },
+    {
+      "id": "swf-1397-1398",
+      "title": "جدول مبالغ ۲۴ وام دانشجویی نیمسال دوم ۱۳۹۷-۱۳۹۸ (خبرگزاری دانشجو)",
+      "titleEn": "SWF 24-Loan Schedule for 1397–1398 SH — SNN",
+      "organization": "صندوق رفاه دانشجویان / خبرگزاری دانشجو (SNN)",
+      "url": "https://snn.ir/fa/news/740415/",
+      "type": "official-policy"
+    },
+    {
+      "id": "swf-1398-1399",
+      "title": "جدول مبالغ وام‌های دانشجویی سال تحصیلی ۱۳۹۸-۱۳۹۹ (خبرگزاری آنا)",
+      "titleEn": "SWF Student Loan Table for 1398–1399 SH — ANA News",
+      "organization": "صندوق رفاه دانشجویان / خبرگزاری آنا",
+      "url": "https://ana.ir/fa/news/469811/",
+      "type": "official-policy"
+    },
+    {
+      "id": "swf-1399-1400",
+      "title": "جدول نوع و مبلغ وام‌های دانشجویی سال تحصیلی ۱۳۹۹-۱۴۰۰ (۱.۵ تا ۲ میلیون تومان)",
+      "titleEn": "SWF Student Loan Table for 1399–1400 SH (1.5M–2.0M Toman) — Mehr/Alef",
+      "organization": "صندوق رفاه دانشجویان / پایگاه خبری الف",
+      "url": "https://www.alef.ir/news/3990925063.html",
+      "type": "official-policy"
+    },
+    {
+      "id": "swf-1400-1402",
+      "title": "مصاحبه مسعود گنجی رئیس صندوق رفاه (مهر / اختبار) درباره مبالغ ۱۴۰۰-۱۴۰۱ و ۱۴۰۱-۱۴۰۲ و دو برابر شدن وام متأهلین",
+      "titleEn": "SWF Head Masoud Ganji statement via Mehr/Ekhtebar covering 1400–1401 and 1401–1402 SH (exact PhD amounts & 2× married rule)",
+      "organization": "صندوق رفاه دانشجویان / اختبار / مهر",
+      "url": "https://www.ekhtebar.ir/%D9%85%D8%A8%D9%84%D8%BA-%D9%88%D8%A7%D9%85-%D9%87%D8%A7%DB%8C-%D8%AF%D8%A7%D9%86%D8%B4%D8%AC%D9%88%DB%8C%DB%8C-%D9%86%DB%8C%D9%85%D8%B3%D8%A7%D9%84-%D8%A7%D9%88%D9%84-%D8%B3%D8%A7%D9%84-%D8%AA%D8%AD/",
+      "type": "official-policy"
+    },
+    {
+      "id": "swf-1402-1403",
+      "title": "جدول مبالغ وام تحصیلی سال تحصیلی ۱۴۰۲-۱۴۰۳ (۳، ۵ و ۷ میلیون تومان)",
+      "titleEn": "SWF Student Loan Schedule for 1402–1403 SH (3M / 5M / 7M Toman)",
+      "organization": "صندوق رفاه دانشجویان / دیجی‌وام",
+      "url": "https://digivam.app/student-loan/",
+      "type": "official-policy"
+    },
+    {
+      "id": "swf-1403-1404",
+      "title": "جدول مبالغ وام تحصیلی سال تحصیلی ۱۴۰۳-۱۴۰۴ (۵، ۷.۵ و ۱۰ میلیون تومان)",
+      "titleEn": "SWF Student Loan Schedule for 1403–1404 SH (5M / 7.5M / 10M Toman)",
+      "organization": "صندوق رفاه دانشجویان / پی‌اچ‌دی تست",
+      "url": "https://phdtest.ir/1403/12/%D9%85%D8%A8%D8%A7%D9%84%D8%BA-%D9%88%D8%A7%D9%85-%D8%AF%D8%A7%D9%86%D8%B4%D8%AC%D9%88%DB%8C%DB%8C-%D8%AF%DA%A9%D8%AA%D8%B1%DB%8C-%DB%B1%DB%B4%DB%B0%DB%B4/",
+      "type": "official-policy"
+    },
+    {
+      "id": "swf-1404-1405",
+      "title": "اعلام مبالغ وام تحصیلی نیمسال دوم ۱۴۰۴-۱۴۰۵ (۵، ۷.۵ و ۱۰ میلیون تومان) — خبرگزاری مهر (۱۴۰۵/۰۱/۲۲)",
+      "titleEn": "SWF Student Loan Schedule for 1404–1405 SH (5M / 7.5M / 10M Toman) — Mehr News (2026-04-11)",
+      "organization": "صندوق رفاه دانشجویان / خبرگزاری مهر",
+      "url": "https://www.mehrnews.com",
       "type": "official-policy"
     },
     {
       "id": "swf-circular-1405-exec",
-      "title": "مصوبه اجرایی وام تحصیلی صندوق رفاه دانشجویان سال تحصیلی ۱۴۰۵-۱۴۰۶ (۷، ۱۰ و ۱۵ میلیون تومان)",
-      "titleEn": "SWF Executive Student Loan Schedule for Academic Year 1405–1406 SH (7M / 10M / 15M Toman)",
-      "organization": "صندوق رفاه دانشجویان وزارت علوم",
-      "url": "https://swf.ir",
+      "title": "جدول اجرایی وام تحصیلی سال تحصیلی ۱۴۰۵-۱۴۰۶ (۷، ۱۰ و ۱۵ میلیون تومان) — زومیت (مهر ۱۴۰۵)",
+      "titleEn": "SWF Executive Student Loan Schedule for 1405–1406 SH (7M / 10M / 15M Toman) — Zoomit (Oct 2026)",
+      "organization": "صندوق رفاه دانشجویان / زومیت",
+      "url": "https://www.zoomit.ir/iran-news/469118-iran-student-loans-updated-amounts/",
       "type": "official-policy"
     },
     {
       "id": "swf-circular-1405-cap",
-      "title": "جدول سقف اعتباری بخشنامه وام تحصیلی ۱۴۰۵-۱۴۰۶ (۱۰، ۱۵ و ۲۰ میلیون تومان)",
-      "titleEn": "SWF Upper-Cap Circular Schedule for Academic Year 1405–1406 SH (10M / 15M / 20M Toman)",
-      "organization": "صندوق رفاه دانشجویان وزارت علوم",
-      "url": "https://swf.ir",
+      "title": "جدول سقف اعتباری وام تحصیلی نیمسال اول ۱۴۰۵-۱۴۰۶ (۱۰، ۱۵ و ۲۰ میلیون تومان) — خبرآنلاین / مهر",
+      "titleEn": "SWF Upper-Cap Circular Schedule for 1405–1406 SH (10M / 15M / 20M Toman) — KhabarOnline/Mehr",
+      "organization": "صندوق رفاه دانشجویان / خبرآنلاین",
+      "url": "https://www.khabaronline.ir",
       "type": "official-policy"
     },
     {
-      "id": "sci-cpi-urban",
-      "title": "شاخص بهای کالاها و خدمات مصرفی خانوارهای شهری (CPI) — مرکز آمار ایران (بازپایه‌شده به مهر ۱۳۹۸ = ۱۰۰)",
-      "titleEn": "Urban Consumer Price Index (CPI), Statistical Center of Iran (SCI), re-indexed to Mehr 1398 = 100",
-      "organization": "مرکز آمار ایران (SCI)",
-      "url": "https://www.amar.org.ir",
+      "id": "cbi-gazette-20714",
+      "title": "روزنامه رسمی جمهوری اسلامی ایران شماره ۲۰۷۱۴ (۱۳۹۵/۰۱/۳۰) — جدول رسمی شاخص ماهانه بانک مرکزی (۱۳۹۰–۱۳۹۴)",
+      "titleEn": "Official Gazette of Iran No. 20714 (2016-04-18) — Official Central Bank of Iran Monthly CPI Table (1390–1394 SH)",
+      "organization": "بانک مرکزی ج.ا.ایران / روزنامه رسمی کشور",
+      "url": "https://davoudabadi.ir/page/48716902",
       "type": "official-statistics"
     },
     {
-      "id": "sci-cpi-provisional",
-      "title": "برآورد مقدماتی شاخص CPI بر اساس نرخ تورم ماهانه و نقطه‌به‌نقطه منتشرشده (در انتظار بولتن نهایی مرکز آمار)",
-      "titleEn": "Provisional/Estimated CPI trajectory pending final Statistical Center of Iran (SCI) monthly bulletin",
-      "organization": "پروژه شاخص وام دانشجویی (برآورد شفاف)",
-      "url": "https://www.amar.org.ir",
-      "type": "provisional-estimate"
+      "id": "cbi-cpi-urban",
+      "title": "شاخص کل بهای کالاها و خدمات مصرفی مناطق شهری ایران — بانک مرکزی ج.ا.ایران (پایه ۱۳۹۵=۱۰۰، بازپایه‌شده به مهر ۱۳۹۰ = ۱۰۰)",
+      "titleEn": "Central Bank of Iran (CBI) Urban Consumer Price Index (1395=100 official series through Aban 1405, re-indexed to Mehr 1390 = 100)",
+      "organization": "بانک مرکزی جمهوری اسلامی ایران (آرشیو دادحساب)",
+      "url": "https://app.dadhesab.com/latepaymentdamage",
+      "type": "official-statistics"
     },
     {
-      "id": "tehran-free-usd",
-      "title": "آرشیو ماهانه نرخ دلار بازار آزاد تهران (OHLC — تومان)",
-      "titleEn": "Tehran Free-Market USD/IRT Monthly OHLC Archive (in Toman)",
-      "organization": "بازار آزاد ارز تهران (آرشیو عمومی TGJU / بازار تهران)",
-      "url": "https://www.tgju.org",
+      "id": "tgju-usd-ohlc",
+      "title": "آرشیو روزانه OHLC دلار آزاد تهران (TGJU.org) — تجمیع‌شده به ماه شمسی (آذر ۱۳۹۰ تا آبان ۱۴۰۵)",
+      "titleEn": "TGJU.org Daily USD/IRR OHLC Archive aggregated to Solar Hijri months (Azar 1390–Aban 1405 SH, divided by 10 to Toman)",
+      "organization": "شبکه اطلاع‌رسانی طلا و ارز (TGJU) / kooroshkz Dataset",
+      "url": "https://github.com/kooroshkz/Dollar-Rial-Toman-Live-Price-Dataset",
+      "type": "market-archive"
+    },
+    {
+      "id": "tgju-usd-daily-avg",
+      "title": "آرشیو تاریخی روزانه میانگین دلار آزاد (TGJU.org) — مهر و آبان ۱۳۹۰",
+      "titleEn": "TGJU.org Historical Daily USD/IRR Mid-Rate Archive (Mehr & Aban 1390 SH, divided by 10 to Toman)",
+      "organization": "شبکه اطلاع‌رسانی طلا و ارز (TGJU) / alirezach Dataset",
+      "url": "https://github.com/alirezach/usd2Rials-tracker",
       "type": "market-archive"
     }
   ]

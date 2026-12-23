@@ -10,31 +10,34 @@ import { computeInverseOhlc } from '../src/engine/usd';
 
 describe('Economic Calculation Engine', () => {
   it('computes constant-Toman real purchasing power accurately', () => {
-    // Loan doubled (2M), CPI quadrupled (400 vs 100) => real value is 500,000
     expect(computeRealValue(2_000_000, 400, 100)).toBe(500_000);
-    // At base period, real value equals nominal loan
-    expect(computeRealValue(1_000_000, 100, 100)).toBe(1_000_000);
+    expect(computeRealValue(250_000, 40.2, 40.2)).toBe(250_000);
   });
 
   it('computes inflation-indexed required loan accurately', () => {
-    // Base loan 1M, CPI 1249.8 => required loan = 12,498,000
-    expect(computeIndexedLoan(1_000_000, 1249.8, 100)).toBe(12_498_000);
+    expect(computeIndexedLoan(250_000, 3777.8, 40.2)).toBe(23_493_781);
   });
 
   it('computes purchasing power gap percentage accurately', () => {
-    // Actual loan 7M vs required 14M => -50%
     expect(computePurchasingPowerGapPct(7_000_000, 14_000_000)).toBe(-50);
-    // Exact match => 0%
     expect(computePurchasingPowerGapPct(5_000_000, 5_000_000)).toBe(0);
   });
 
-  it('applies married multiplier correctly across policy eras', () => {
-    // 1.5x in 1398-1399
-    expect(getLoanAmount('1398-1399', 'bachelor', 'single', 'exec')).toBe(1_000_000);
-    expect(getLoanAmount('1398-1399', 'bachelor', 'married', 'exec')).toBe(1_500_000);
-    // 2.0x from 1401-1402 onward
-    expect(getLoanAmount('1401-1402', 'bachelor', 'married', 'exec')).toBe(5_000_000);
-    // 1405 exec vs cap modes
+  it('handles exact historical married loan overrides and 2x policy era accurately', () => {
+    // 1390-1391: 250K single / 350K married
+    expect(getLoanAmount('1390-1391', 'bachelor', 'single', 'exec')).toBe(250_000);
+    expect(getLoanAmount('1390-1391', 'bachelor', 'married', 'exec')).toBe(350_000);
+    // 1398-1399: degree-tiered married overrides (not uniform multiplier)
+    expect(getLoanAmount('1398-1399', 'bachelor', 'single', 'exec')).toBe(500_000);
+    expect(getLoanAmount('1398-1399', 'bachelor', 'married', 'exec')).toBe(625_000);
+    expect(getLoanAmount('1398-1399', 'master', 'married', 'exec')).toBe(750_000);
+    expect(getLoanAmount('1398-1399', 'phd', 'married', 'exec')).toBe(875_000);
+    // 1400-1401 & 1401-1402 official PhD and 2x married rule
+    expect(getLoanAmount('1400-1401', 'phd', 'single', 'exec')).toBe(6_000_000);
+    expect(getLoanAmount('1401-1402', 'phd', 'married', 'exec')).toBe(13_000_000);
+    // 1404-1405 corrected Master living loan (7.5M, not 7.0M tuition loan)
+    expect(getLoanAmount('1404-1405', 'master', 'single', 'exec')).toBe(7_500_000);
+    // 1405-1406 exec vs cap modes
     expect(getLoanAmount('1405-1406', 'phd', 'single', 'exec')).toBe(15_000_000);
     expect(getLoanAmount('1405-1406', 'phd', 'single', 'cap')).toBe(20_000_000);
   });
@@ -51,32 +54,51 @@ describe('Economic Calculation Engine', () => {
     expect(ohlc.low).toBeLessThanOrEqual(ohlc.close);
   });
 
-  it('builds full dataset and appends simulated scenario cleanly', () => {
-    const baseData = buildComputedDataset({
+  it('builds full 182-month (1390 base) and 86-month (1398 base) datasets accurately', () => {
+    const fullData = buildComputedDataset({
       view: 'real-cpi',
       degree: 'bachelor',
       marital: 'single',
       mode1405: 'exec',
+      basePeriod: '1390-07',
       simulation: null,
     });
-    expect(baseData.length).toBe(86);
-    expect(baseData[0].realValueToman).toBe(1_000_000);
-    expect(baseData[0].purchasingPowerGapPct).toBe(0);
-    expect(baseData[11].realValueMa12).not.toBeNull();
-    expect(baseData[12].yoyInflationPct).toBeCloseTo(41.4, 1);
+    expect(fullData.length).toBe(182);
+    expect(fullData[0].jalali).toBe('1390-07');
+    expect(fullData[0].realValueToman).toBe(250_000);
+    expect(fullData[0].purchasingPowerGapPct).toBe(0);
+    expect(fullData[11].realValueMa12).not.toBeNull();
+    // YoY inflation in Mehr 1391 = (52.7 - 40.2) / 40.2 = 31.1%
+    expect(fullData[12].yoyInflationPct).toBeCloseTo(31.1, 1);
+
+    const data1398 = buildComputedDataset({
+      view: 'real-cpi',
+      degree: 'bachelor',
+      marital: 'single',
+      mode1405: 'exec',
+      basePeriod: '1398-07',
+      simulation: null,
+    });
+    expect(data1398.length).toBe(86);
+    expect(data1398[0].jalali).toBe('1398-07');
+    expect(data1398[0].cpi).toBe(100);
+    expect(data1398[0].realValueToman).toBe(500_000);
+    // Even on index 0 of 1398 base, YoY inflation uses prior 1397-07 official data!
+    expect(data1398[0].yoyInflationPct).not.toBeNull();
 
     const simData = buildComputedDataset({
       view: 'real-cpi',
       degree: 'bachelor',
       marital: 'single',
       mode1405: 'exec',
+      basePeriod: '1390-07',
       simulation: {
         loanToman: 12_000_000,
-        monthlyInflationPct: 3.5,
-        usdToman: 280_000,
+        monthlyInflationPct: 4.6,
+        usdToman: 290_090,
       },
     });
-    expect(simData.length).toBe(87);
+    expect(simData.length).toBe(183);
     expect(simData[simData.length - 1].isSimulated).toBe(true);
     expect(simData[simData.length - 1].loanToman).toBe(12_000_000);
   });

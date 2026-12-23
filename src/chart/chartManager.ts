@@ -9,6 +9,7 @@ import {
 } from 'lightweight-charts';
 import type { AppState, ComputedMonthlyPoint } from '../types';
 import { formatJalaliAxisTick, formatShortTomanAxis } from '../engine/jalali';
+import { getBaseYearLabel } from '../engine/inflation';
 
 export class ChartManager {
   private container: HTMLElement;
@@ -131,7 +132,7 @@ export class ChartManager {
           timeFormatter: (time: Time) => this.dataByTime.get(String(time))?.jLabel ?? String(time),
         },
       });
-      this.renderRealCpi(data);
+      this.renderRealCpi(data, state);
     }
 
     if (this.latestPoint) {
@@ -157,13 +158,14 @@ export class ChartManager {
     return markers;
   }
 
-  private renderRealCpi(data: ComputedMonthlyPoint[]): void {
+  private renderRealCpi(data: ComputedMonthlyPoint[], state: AppState): void {
+    const baseLabel = getBaseYearLabel(state.basePeriod);
     const areaSeries = this.chart.addAreaSeries({
       lineColor: '#26a69a',
       topColor: 'rgba(38, 166, 154, 0.32)',
       bottomColor: 'rgba(38, 166, 154, 0.02)',
       lineWidth: 2,
-      title: 'ارزش واقعی (تومان ۹۸)',
+      title: `ارزش واقعی (تومان ${baseLabel.shortFa})`,
     });
     areaSeries.setData(data.map((d) => ({ time: d.time as Time, value: d.realValueToman })));
     areaSeries.setMarkers(this.buildLoanChangeMarkers(data));
@@ -175,7 +177,7 @@ export class ChartManager {
         lineWidth: 1,
         lineStyle: LineStyle.Dashed,
         axisLabelVisible: true,
-        title: 'سطح پایه مهر ۱۳۹۸',
+        title: `سطح پایه ${baseLabel.fullFa}`,
       });
     }
 

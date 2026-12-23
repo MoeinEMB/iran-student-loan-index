@@ -98,7 +98,7 @@ export function renderKpiCards(
           <span class="text-[10px] ${statusMeta.className}">${statusMeta.label}</span>
         </div>
         <span class="mono-num text-2xl font-semibold ${dropColor}">${totalDropPct > 0 ? '+' : ''}${totalDropPct.toFixed(1)}%</span>
-        <span class="text-[11px] text-[#5a564e] tnum">رشد اسمی وام: ${formatPersianDecimal(nominalGrowth, 1)}×</span>
+        <span class="text-[11px] text-[#5a564e] tnum">رشد اسمی وام: ${formatPersianDecimal(nominalGrowth, 1)} برابر</span>
       </div>
     `;
     return;
@@ -131,8 +131,8 @@ export function renderKpiCards(
 
     <div class="py-4 ps-4 lg:ps-6 lg:border-s border-[#ded9ce] flex flex-col justify-between gap-1">
       <span class="text-[11px] font-medium text-[#8a8479]">تورم تجمعی از ${baseLabel.fullFa}</span>
-      <span class="text-2xl font-bold text-[#1a1917] tnum">${formatPersianDecimal(cumulativeCpiFactor, 1)}×</span>
-      <span class="text-[11px] text-[#5a564e] tnum">رشد اسمی وام: ${formatPersianDecimal(nominalGrowth, 1)}×</span>
+      <span class="text-2xl font-bold text-[#1a1917] tnum">${formatPersianDecimal(cumulativeCpiFactor, 1)} <span class="text-sm font-medium text-[#5a564e]">برابر</span></span>
+      <span class="text-[11px] text-[#5a564e] tnum">رشد اسمی وام: ${formatPersianDecimal(nominalGrowth, 1)} برابر</span>
     </div>
   `;
 }

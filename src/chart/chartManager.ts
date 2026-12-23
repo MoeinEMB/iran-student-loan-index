@@ -68,7 +68,7 @@ export class ChartManager {
       },
       rightPriceScale: {
         borderColor: COLORS.rule,
-        scaleMargins: { top: 0.16, bottom: 0.12 },
+        scaleMargins: { top: 0.22, bottom: 0.16 },
       },
       timeScale: {
         borderColor: COLORS.rule,
@@ -132,7 +132,7 @@ export class ChartManager {
           timeFormatter: (time: Time) => this.dataByTime.get(String(time))?.jLabel ?? String(time),
         },
       });
-      this.renderUsdCandle(data);
+      this.renderUsdCandle(data, state);
     } else if (state.view === 'nominal-vs-indexed') {
       this.chart.applyOptions({
         localization: {
@@ -140,7 +140,7 @@ export class ChartManager {
           timeFormatter: (time: Time) => this.dataByTime.get(String(time))?.jLabel ?? String(time),
         },
       });
-      this.renderNominalVsIndexed(data);
+      this.renderNominalVsIndexed(data, state);
     } else {
       this.chart.applyOptions({
         localization: {
@@ -157,23 +157,30 @@ export class ChartManager {
     this.chart.timeScale().fitContent();
   }
 
-  private buildLoanChangeMarkers(data: ComputedMonthlyPoint[]): SeriesMarker<Time>[] {
+  private buildLoanChangeMarkers(data: ComputedMonthlyPoint[], view: AppState['view']): SeriesMarker<Time>[] {
     const markers: SeriesMarker<Time>[] = [];
     for (let i = 1; i < data.length; i++) {
       if (data[i].loanToman !== data[i - 1].loanToman) {
         const mil = data[i].loanToman >= 1_000_000
           ? `${Number((data[i].loanToman / 1_000_000).toFixed(2))}M`
           : `${Math.round(data[i].loanToman / 1_000)}K`;
-        const isLast = i === data.length - 1 || data[i].acad === '1405-1406';
-        // Keep marker text selective on 23-year view so labels don't clutter like terminal noise
-        const showLabel = data.length <= 120 || isLast || ['1390-1391', '1395-1396', '1399-1400', '1403-1404', '1405-1406'].includes(data[i].acad);
+        const isSim = Boolean(data[i].isSimulated);
+        const isFinal1405 = data[i].acad === '1405-1406' && !isSim;
+        // Avoid colliding with the right-axis price badge in nominal-vs-indexed view
+        const hideForPriceBadge = view === 'nominal-vs-indexed' && isFinal1405;
+        const showLabel =
+          !hideForPriceBadge &&
+          (isSim ||
+            data.length <= 120 ||
+            isFinal1405 ||
+            ['1390-1391', '1395-1396', '1399-1400'].includes(data[i].acad));
         markers.push({
           time: data[i].time as Time,
           position: 'aboveBar',
-          color: data[i].isSimulated ? COLORS.ochre : COLORS.teal,
+          color: isSim ? COLORS.ochre : COLORS.teal,
           shape: 'circle',
-          size: 0.6,
-          text: showLabel ? (data[i].isSimulated ? `سناریو ${mil}` : mil) : '',
+          size: 0.55,
+          text: showLabel ? (isSim ? `سناریو ${mil}` : mil) : '',
         });
       }
     }
@@ -192,7 +199,7 @@ export class ChartManager {
       title: `ارزش واقعی (${baseLabel.shortFa})`,
     });
     areaSeries.setData(data.map((d) => ({ time: d.time as Time, value: d.realValueToman })));
-    areaSeries.setMarkers(this.buildLoanChangeMarkers(data));
+    areaSeries.setMarkers(this.buildLoanChangeMarkers(data, state.view));
 
     if (data.length > 0) {
       areaSeries.createPriceLine({
@@ -221,7 +228,7 @@ export class ChartManager {
     this.activeSeries.push(areaSeries, maSeries);
   }
 
-  private renderNominalVsIndexed(data: ComputedMonthlyPoint[]): void {
+  private renderNominalVsIndexed(data: ComputedMonthlyPoint[], state: AppState): void {
     const indexedSeries = this.chart.addAreaSeries({
       lineColor: COLORS.crimson,
       topColor: COLORS.crimsonTop,
@@ -242,12 +249,12 @@ export class ChartManager {
       title: 'وام مصوب',
     });
     nominalSeries.setData(data.map((d) => ({ time: d.time as Time, value: d.loanToman })));
-    nominalSeries.setMarkers(this.buildLoanChangeMarkers(data));
+    nominalSeries.setMarkers(this.buildLoanChangeMarkers(data, state.view));
 
     this.activeSeries.push(indexedSeries, nominalSeries);
   }
 
-  private renderUsdCandle(data: ComputedMonthlyPoint[]): void {
+  private renderUsdCandle(data: ComputedMonthlyPoint[], state: AppState): void {
     const candleSeries = this.chart.addCandlestickSeries({
       upColor: COLORS.teal,
       downColor: COLORS.crimson,
@@ -265,7 +272,7 @@ export class ChartManager {
         close: d.pairClose,
       }))
     );
-    candleSeries.setMarkers(this.buildLoanChangeMarkers(data));
+    candleSeries.setMarkers(this.buildLoanChangeMarkers(data, state.view));
 
     const maSeries = this.chart.addLineSeries({
       color: COLORS.ochre,

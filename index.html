@@ -55,11 +55,11 @@
         <span class="hidden sm:inline">۲۷۸ ماه داده رسمی (مهر ۱۳۸۲ تا آبان ۱۴۰۵)</span>
       </div>
 
-      <h1 id="hero-thesis" class="text-xl sm:text-2xl md:text-[28px] font-bold leading-[1.45] text-[#1a1917] max-w-4xl tracking-tight">
+      <h1 id="hero-thesis" class="text-xl sm:text-2xl md:text-[26px] font-bold leading-[1.45] text-[#1a1917] tracking-tight">
         وام تحصیلی دانشجویی در ایران در برابر تورم رسمی و دلار آزاد
       </h1>
 
-      <p id="hero-deck" class="mt-2 text-xs sm:text-[13.5px] leading-6 text-[#5a564e] max-w-3xl">
+      <p id="hero-deck" class="mt-2 text-xs sm:text-[13.5px] leading-6 text-[#5a564e] max-w-4xl">
         مقایسه ارزش واقعی وام تحصیلی نیمسال با شاخص کل بهای کالاها و خدمات مصرفی بانک مرکزی (CPI پایه ۱۳۹۵=۱۰۰) و آرشیو روزانه دلار آزاد TGJU؛ منطبق بر جدول رسمی نیمسال اول ۱۴۰۵–۱۴۰۶ (۱۰ / ۱۵ / ۲۰ میلیون تومان).
       </p>
     </section>
@@ -74,7 +74,7 @@
       <!-- Single-Row Editorial Controls -->
       <div class="flex flex-col md:flex-row md:items-end justify-between gap-3 border-b border-[#ded9ce] pb-2 md:pb-0 mb-4 no-print">
         <!-- Analytical View Underline Tabs -->
-        <div class="flex items-center gap-5 overflow-x-auto" role="tablist" aria-label="نمای تحلیلی">
+        <div class="flex items-center gap-5 tab-bar" role="tablist" aria-label="نمای تحلیلی">
           <button id="view-real-cpi" data-view="real-cpi" role="tab" class="ed-tab ed-tab-active text-xs sm:text-[13px]">
             ارزش واقعی (تورم CPI)
           </button>
@@ -171,7 +171,7 @@
     <section class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-2 pb-12">
       <div class="border-t border-[#ded9ce]">
         <div class="flex flex-wrap items-center justify-between gap-3 border-b border-[#ded9ce] mb-5 no-print">
-          <div class="flex items-center gap-6 overflow-x-auto" role="tablist" aria-label="بخش‌های تکمیلی">
+          <div class="flex items-center gap-6 tab-bar" role="tablist" aria-label="بخش‌های تکمیلی">
             <button id="tab-btn-table" data-tab="table" role="tab" class="ed-tab ed-tab-active text-xs sm:text-[13px] py-3">
               جدول سال‌های تحصیلی (۲۴ سال)
             </button>
@@ -189,7 +189,7 @@
 
         <!-- Tab 1: Academic Ledger Table -->
         <div id="tab-content-table" class="overflow-x-auto bg-[#ffffff] border border-[#ded9ce]">
-          <table class="w-full text-right text-xs border-collapse tnum">
+          <table class="w-full text-right text-xs border-separate border-spacing-0 tnum">
             <thead>
               <tr class="border-b border-[#c7c0b1] text-[#5a564e] bg-[#f2efe8]">
                 <th class="px-3.5 py-2.5 font-semibold whitespace-nowrap">سال تحصیلی</th>
@@ -202,7 +202,7 @@
                 <th class="px-3.5 py-2.5 font-semibold whitespace-nowrap">وضعیت</th>
               </tr>
             </thead>
-            <tbody id="history-table-body" class="divide-y divide-[#ece8df]"></tbody>
+            <tbody id="history-table-body"></tbody>
           </table>
         </div>
 

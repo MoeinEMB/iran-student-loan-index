@@ -13,7 +13,7 @@ export function formatPersianDecimal(value: number, digits = 1): string {
 
 export function formatMillionsToman(toman: number): string {
   const mil = toman / 1_000_000;
-  return `${formatPersianDecimal(mil, mil >= 10 ? 1 : 2)} میلیون`;
+  return `${formatPersianDecimal(mil, mil >= 25 ? 1 : 2)} میلیون`;
 }
 
 export function formatShortTomanAxis(toman: number): string {

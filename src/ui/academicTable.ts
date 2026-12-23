@@ -44,18 +44,18 @@ export function renderAcademicTable(
     const tr = document.createElement('tr');
     tr.className = key === '1405-1406' ? 'bg-[#f6f4ef]/70 hover:bg-[#efece4]/70 transition' : 'hover:bg-[#f6f4ef] transition';
     tr.innerHTML = `
-      <td class="px-3.5 py-2.5 font-semibold text-[#1a1917] whitespace-nowrap">${label}</td>
-      <td class="px-3.5 py-2.5 text-[#1a1917] whitespace-nowrap">${formatPersianInt(start.loanToman)}</td>
-      <td class="px-3.5 py-2.5 text-[#5a564e] whitespace-nowrap">${formatPersianDecimal(avgCpi, 1)}</td>
-      <td class="px-3.5 py-2.5 font-medium text-[#0f5c5c] whitespace-nowrap">${formatPersianInt(avgReal)}</td>
-      <td class="px-3.5 py-2.5 text-[#5a564e] whitespace-nowrap">${formatMillionsToman(avgIndexed)}</td>
-      <td class="px-3.5 py-2.5 mono-num font-semibold ${gapColor} whitespace-nowrap">${avgGap > 0 ? '+' : ''}${avgGap.toFixed(1)}%</td>
-      <td class="px-3.5 py-2.5 mono-num text-[#5a564e] whitespace-nowrap">
+      <td class="px-3.5 py-2.5 border-b border-[#ece8df] font-semibold text-[#1a1917] whitespace-nowrap">${label}</td>
+      <td class="px-3.5 py-2.5 border-b border-[#ece8df] text-[#1a1917] whitespace-nowrap">${formatPersianInt(start.loanToman)}</td>
+      <td class="px-3.5 py-2.5 border-b border-[#ece8df] text-[#5a564e] whitespace-nowrap">${formatPersianDecimal(avgCpi, 1)}</td>
+      <td class="px-3.5 py-2.5 border-b border-[#ece8df] font-medium text-[#0f5c5c] whitespace-nowrap">${formatPersianInt(avgReal)}</td>
+      <td class="px-3.5 py-2.5 border-b border-[#ece8df] text-[#5a564e] whitespace-nowrap">${formatMillionsToman(avgIndexed)}</td>
+      <td class="px-3.5 py-2.5 border-b border-[#ece8df] mono-num font-semibold ${gapColor} whitespace-nowrap">${avgGap > 0 ? '+' : ''}${avgGap.toFixed(1)}%</td>
+      <td class="px-3.5 py-2.5 border-b border-[#ece8df] mono-num text-[#5a564e] whitespace-nowrap">
         <span>$${start.pairOpen.toFixed(2)}</span>
         <span class="text-[#c7c0b1] mx-1">→</span>
         <span class="text-[#1a1917] font-medium">$${end.pairClose.toFixed(2)}</span>
       </td>
-      <td class="px-3.5 py-2.5 whitespace-nowrap">
+      <td class="px-3.5 py-2.5 border-b border-[#ece8df] whitespace-nowrap">
         <span class="text-[11px] ${statusMeta.className}">${statusMeta.label}</span>
       </td>
     `;

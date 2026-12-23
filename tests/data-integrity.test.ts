@@ -67,4 +67,14 @@ describe('Academic Dataset Integrity', () => {
       expect(validSourceIds.has(row.sourceId)).toBe(true);
     }
   });
+
+  it('validates all source entries use safe https URLs without HTML tags', () => {
+    for (const s of sourcesData.sources) {
+      expect(() => new URL(s.url)).not.toThrow();
+      expect(new URL(s.url).protocol).toBe('https:');
+      expect(s.title).not.toMatch(/[<>]/);
+      expect(s.organization).not.toMatch(/[<>]/);
+      expect(s.id).toMatch(/^[a-z0-9-]+$/);
+    }
+  });
 });

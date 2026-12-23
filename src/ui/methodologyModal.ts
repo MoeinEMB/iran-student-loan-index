@@ -11,23 +11,44 @@ const BIBTEX = `@misc{moeinemb2026iranstudentloan,
   note         = {Open-source dataset (CC BY 4.0) and interactive web tool (MIT)}
 }`;
 
+function escapeHtml(value: string): string {
+  return value
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+function safeHttpsUrl(rawUrl: string): string {
+  try {
+    const parsed = new URL(rawUrl);
+    return parsed.protocol === 'https:' ? parsed.href : '#';
+  } catch {
+    return '#';
+  }
+}
+
 export function mountMethodologyModal(modalEl: HTMLElement): void {
   const sources = sourcesData.sources as SourceEntry[];
 
   const sourcesHtml = sources
     .map(
-      (s) => `
+      (s) => {
+        const href = escapeHtml(safeHttpsUrl(s.url));
+        return `
       <li class="py-2.5 border-b border-[#ece8df] last:border-b-0 flex flex-col gap-1">
         <div class="flex items-start justify-between gap-3">
-          <span class="text-xs font-medium text-[#1a1917] leading-5">${s.title}</span>
-          <span class="mono-num text-[10px] text-[#8a8479] shrink-0">${s.id}</span>
+          <span class="text-xs font-medium text-[#1a1917] leading-5">${escapeHtml(s.title)}</span>
+          <span class="mono-num text-[10px] text-[#8a8479] shrink-0">${escapeHtml(s.id)}</span>
         </div>
         <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] text-[#8a8479]">
-          <span>${s.organization}</span>
-          <a href="${s.url}" target="_blank" rel="noopener noreferrer" class="text-[#0f5c5c] hover:underline mono-num break-all">${s.url}</a>
+          <span>${escapeHtml(s.organization)}</span>
+          <a href="${href}" target="_blank" rel="noopener noreferrer" class="text-[#0f5c5c] hover:underline mono-num break-all">${escapeHtml(s.url)}</a>
         </div>
       </li>
-    `
+    `;
+      }
     )
     .join('');
 

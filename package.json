@@ -1,0 +1,46 @@
+{
+  "name": "iran-student-loan-index",
+  "version": "1.0.0",
+  "description": "Open-source, academic-grade tracker measuring the real inflation-adjusted (CPI) and USD purchasing power of Iran's Student Welfare Fund loans (1398–1405 SH / 2019–2026).",
+  "type": "module",
+  "homepage": "https://moeinemb.github.io/iran-student-loan-index/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/MoeinEMB/iran-student-loan-index.git"
+  },
+  "bugs": {
+    "url": "https://github.com/MoeinEMB/iran-student-loan-index/issues"
+  },
+  "keywords": [
+    "iran",
+    "economy",
+    "inflation",
+    "cpi",
+    "student-loan",
+    "purchasing-power",
+    "open-data",
+    "lightweight-charts",
+    "tradingview",
+    "economics"
+  ],
+  "author": "MoeinEMB",
+  "license": "MIT",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "dependencies": {
+    "lightweight-charts": "^4.2.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.1.0",
+    "tailwindcss": "^4.1.0",
+    "typescript": "^5.8.2",
+    "vite": "^6.2.0",
+    "vitest": "^3.0.9"
+  }
+}

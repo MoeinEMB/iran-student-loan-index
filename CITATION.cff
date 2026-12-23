@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+title: "Iran Student Loan Real Purchasing Power Index (CPI & USD)"
+message: "If you use this dataset or software in academic research, journalism, or policy analysis, please cite it using the metadata below."
+type: dataset
+authors:
+  - alias: "MoeinEMB"
+repository-code: "https://github.com/MoeinEMB/iran-student-loan-index"
+url: "https://moeinemb.github.io/iran-student-loan-index/"
+abstract: "An open-source, reproducible dataset and lightweight interactive web application measuring the inflation-adjusted (CPI) real purchasing power and free-market USD equivalent of Iran's Student Welfare Fund (SWF) semester education loans from 1398 SH (2019) to 1405 SH (2026)."
+keywords:
+  - iran
+  - inflation
+  - cpi
+  - purchasing-power
+  - student-loans
+  - higher-education-economics
+  - open-data
+license: MIT
+version: "1.0.0"
+date-released: "2026-12-23"

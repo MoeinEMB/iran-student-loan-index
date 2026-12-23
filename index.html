@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>شاخص قدرت خرید واقعی وام دانشجویی ایران (CPI &amp; USD) — LOAN_IR</title>
+  <meta name="description" content="پایش آکادمیک و اوپن‌سورس قدرت خرید واقعی وام تحصیلی صندوق رفاه دانشجویان ایران در برابر تورم رسمی (CPI مرکز آمار) و نرخ دلار بازار آزاد از ۱۳۹۸ تا ۱۴۰۵." />
+  <meta name="author" content="MoeinEMB" />
+  <meta name="theme-color" content="#131722" />
+
+  <!-- Open Graph / Social Sharing -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://moeinemb.github.io/iran-student-loan-index/" />
+  <meta property="og:title" content="شاخص قدرت خرید واقعی وام دانشجویی ایران (تورم و دلار) — LOAN_IR" />
+  <meta property="og:description" content="مقایسه علمی وام دانشجویی صندوق رفاه دانشجویان با تورم تجمعی (CPI) و نرخ دلار بازار آزاد از ۱۳۹۸ تا ۱۴۰۵ همراه با دیتاست باز و مستند." />
+  <meta property="og:image" content="https://moeinemb.github.io/iran-student-loan-index/og-image.svg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Iran Student Loan Real Purchasing Power Index (CPI &amp; USD)" />
+  <meta name="twitter:description" content="Open-source academic tracker comparing Iran's Student Welfare Fund loans against CPI inflation and free-market USD (2019–2026)." />
+
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+</head>
+<body class="min-h-screen flex flex-col bg-[#131722] text-[#d1d4dc]">
+  <!-- Top Navigation & Controls Header -->
+  <header class="bg-[#1e222d] border-b border-[#2a2e39] px-3 py-2.5 flex flex-wrap items-center justify-between gap-2.5 z-20 select-none">
+    <!-- Brand & Active Pair -->
+    <div class="flex items-center gap-3">
+      <div class="flex items-center gap-2 bg-[#131722] border border-[#2a2e39] px-3 py-1.5 rounded-md">
+        <span class="w-2.5 h-2.5 rounded-full bg-[#26a69a] animate-pulse"></span>
+        <span id="header-symbol" class="mono-num font-bold text-white text-sm md:text-base tracking-wide">LOAN_IR / CPI</span>
+        <span class="text-[11px] bg-[#2962ff]/20 text-[#5b8def] border border-[#2962ff]/40 px-1.5 py-0.5 rounded">1M</span>
+      </div>
+      <div class="hidden xl:flex flex-col">
+        <h1 class="text-xs font-bold text-[#d1d4dc]">شاخص قدرت خرید واقعی وام تحصیلی صندوق رفاه دانشجویان</h1>
+        <span class="text-[11px] text-[#787b86]">مقایسه علمی با تورم رسمی (CPI پایه مهر ۱۳۹۸) و نرخ دلار بازار آزاد (۱۳۹۸–۱۴۰۵)</span>
+      </div>
+    </div>
+
+    <!-- Primary Benchmark View Switcher -->
+    <div class="flex flex-wrap items-center gap-2">
+      <div class="flex items-center bg-[#131722] p-0.5 rounded-md border border-[#2a2e39]" role="group" aria-label="نمای تحلیلی">
+        <button id="view-real-cpi" data-view="real-cpi" class="tv-btn tv-btn-active text-xs px-2.5 py-1 rounded">
+          ارزش واقعی (تورم CPI)
+        </button>
+        <button id="view-nominal-vs-indexed" data-view="nominal-vs-indexed" class="tv-btn text-xs px-2.5 py-1 rounded border-0">
+          اسمی در برابر تورمی
+        </button>
+        <button id="view-usd-candle" data-view="usd-candle" class="tv-btn text-xs px-2.5 py-1 rounded border-0">
+          دلاری (کندل)
+        </button>
+      </div>
+
+      <!-- Degree Selector -->
+      <div class="flex items-center bg-[#131722] p-0.5 rounded-md border border-[#2a2e39]" role="group" aria-label="مقطع تحصیلی">
+        <button id="deg-bachelor" data-deg="bachelor" class="tv-btn tv-btn-active text-xs px-2.5 py-1 rounded">کارشناسی</button>
+        <button id="deg-master" data-deg="master" class="tv-btn text-xs px-2.5 py-1 rounded border-0">ارشد / دکتری حرفه‌ای</button>
+        <button id="deg-phd" data-deg="phd" class="tv-btn text-xs px-2.5 py-1 rounded border-0">دکتری تخصصی</button>
+      </div>
+
+      <!-- Marital Status -->
+      <div class="flex items-center bg-[#131722] p-0.5 rounded-md border border-[#2a2e39]" role="group" aria-label="وضعیت تاهل">
+        <button id="mar-single" data-mar="single" class="tv-btn tv-btn-active text-xs px-2.5 py-1 rounded">مجرد</button>
+        <button id="mar-married" data-mar="married" class="tv-btn text-xs px-2.5 py-1 rounded border-0">متاهل</button>
+      </div>
+
+      <!-- 1405 Mode Toggle -->
+      <div class="flex items-center bg-[#131722] p-0.5 rounded-md border border-[#2a2e39]" role="group" aria-label="حالت مصوبه ۱۴۰۵">
+        <button id="mode-exec" data-mode="exec" class="tv-btn tv-btn-active text-xs px-2.5 py-1 rounded" title="مصوبه اجرایی ۱۴۰۵: کارشناسی ۷، ارشد ۱۰، دکتری ۱۵ میلیون تومان">
+          اجرایی ۱۴۰۵
+        </button>
+        <button id="mode-cap" data-mode="cap" class="tv-btn text-xs px-2.5 py-1 rounded border-0" title="سقف بخشنامه ۱۴۰۵: کارشناسی ۱۰، ارشد ۱۵، دکتری ۲۰ میلیون تومان">
+          سقف ۱۴۰۵
+        </button>
+      </div>
+
+      <!-- Action Buttons -->
+      <div class="flex items-center gap-1.5">
+        <button id="btn-reset-zoom" class="tv-btn text-xs px-2.5 py-1.5 rounded-md" title="تنظیم مجدد بزرگنمایی چارت">
+          نمای کامل
+        </button>
+        <button id="btn-export-png" class="tv-btn text-xs px-2.5 py-1.5 rounded-md" title="ذخیره تصویر باکیفیت چارت">
+          ذخیره PNG
+        </button>
+        <button id="btn-share-url" class="tv-btn text-xs px-2.5 py-1.5 rounded-md" title="کپی لینک با فیلترهای فعلی">
+          اشتراک لینک
+        </button>
+        <button id="btn-methodology" class="tv-btn text-xs px-2.5 py-1.5 rounded-md border-[#2962ff]/50 text-[#5b8def]" title="روش‌شناسی علمی و منابع داده">
+          روش‌شناسی و منابع
+        </button>
+        <a href="https://github.com/MoeinEMB/iran-student-loan-index" target="_blank" rel="noopener noreferrer" class="tv-btn text-xs px-2.5 py-1.5 rounded-md flex items-center gap-1.5" title="مشاهده مخزن اوپن‌سورس در گیت‌هاب">
+          <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+          <span class="hidden sm:inline">GitHub</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Dynamic KPI Summary Strip -->
+  <section id="kpi-strip" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2 p-2.5 bg-[#131722] border-b border-[#2a2e39]"></section>
+
+  <!-- Main Chart Workspace -->
+  <main class="relative flex-grow flex flex-col">
+    <!-- Floating Legend Overlay -->
+    <div id="chart-legend" class="z-10 pointer-events-none p-3 flex flex-col gap-1.5 bg-[#131722]/90 backdrop-blur-sm border-b border-[#2a2e39] md:border md:rounded-md md:m-3 md:max-w-fit"></div>
+
+    <!-- Chart Canvas Container (LTR strictly for Lightweight Charts) -->
+    <div id="tv-chart-container" dir="ltr" class="w-full h-[430px] md:h-[510px] relative"></div>
+  </main>
+
+  <!-- Bottom Interactive Section -->
+  <section class="bg-[#1e222d] border-t border-[#2a2e39] p-4">
+    <div class="max-w-7xl mx-auto">
+      <!-- Tabs Header -->
+      <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[#2a2e39] pb-3 mb-4 select-none">
+        <div class="flex flex-wrap items-center gap-2">
+          <button id="tab-btn-table" data-tab="table" class="tv-btn tv-btn-active text-xs md:text-sm px-3.5 py-1.5 rounded-md">
+            جدول سال‌های تحصیلی (تورم و دلار)
+          </button>
+          <button id="tab-btn-sim" data-tab="sim" class="tv-btn text-xs md:text-sm px-3.5 py-1.5 rounded-md">
+            شبیه‌ساز سناریوی آینده (تورم و دلار)
+          </button>
+          <button id="tab-btn-pine" data-tab="pine" class="tv-btn text-xs md:text-sm px-3.5 py-1.5 rounded-md">
+            کد Pine Script v6 برای TradingView
+          </button>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <button id="btn-download-csv" class="tv-btn text-xs px-3 py-1.5 rounded-md" title="دانلود دیتاست کامل به فرمت CSV">
+            دانلود CSV
+          </button>
+          <button id="btn-download-json" class="tv-btn text-xs px-3 py-1.5 rounded-md" title="دانلود دیتاست کامل به فرمت JSON">
+            دانلود JSON
+          </button>
+        </div>
+      </div>
+
+      <!-- Tab 1: Academic Table -->
+      <div id="tab-content-table" class="overflow-x-auto">
+        <table class="w-full text-right text-xs md:text-sm border-collapse">
+          <thead>
+            <tr class="border-b border-[#2a2e39] text-[#787b86] bg-[#131722]">
+              <th class="p-2.5 font-medium">سال تحصیلی</th>
+              <th class="p-2.5 font-medium">وام مصوب (تومان)</th>
+              <th class="p-2.5 font-medium">شاخص CPI (پایه ۹۸=۱۰۰)</th>
+              <th class="p-2.5 font-medium">ارزش واقعی (تومان ثابت ۹۸)</th>
+              <th class="p-2.5 font-medium">وام متناسب با تورم</th>
+              <th class="p-2.5 font-medium">شکاف قدرت خرید</th>
+              <th class="p-2.5 font-medium">معادل دلاری (اول ← آخر سال)</th>
+              <th class="p-2.5 font-medium">وضعیت داده</th>
+            </tr>
+          </thead>
+          <tbody id="history-table-body" class="divide-y divide-[#2a2e39]"></tbody>
+        </table>
+      </div>
+
+      <!-- Tab 2: Future Scenario Simulator -->
+      <div id="tab-content-sim" class="hidden"></div>
+
+      <!-- Tab 3: Pine Script v6 -->
+      <div id="tab-content-pine" class="hidden"></div>
+    </div>
+  </section>
+
+  <!-- Academic Footer -->
+  <footer class="bg-[#131722] border-t border-[#2a2e39] px-4 py-3 text-xs text-[#787b86]">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+      <span>
+        پروژه اوپن‌سورس <strong class="text-[#d1d4dc]">iran-student-loan-index</strong> — لایسنس کد: <span class="mono-num">MIT</span> | لایسنس دیتاست: <span class="mono-num">CC BY 4.0</span>
+      </span>
+      <div class="flex items-center gap-3">
+        <a href="https://github.com/MoeinEMB/iran-student-loan-index/blob/main/METHODOLOGY.md" target="_blank" rel="noopener noreferrer" class="hover:text-white transition">مستند روش‌شناسی</a>
+        <span>•</span>
+        <a href="https://github.com/MoeinEMB/iran-student-loan-index/blob/main/CITATION.cff" target="_blank" rel="noopener noreferrer" class="hover:text-white transition">استناد آکادمیک (BibTeX)</a>
+        <span>•</span>
+        <a href="https://github.com/MoeinEMB/iran-student-loan-index/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener noreferrer" class="hover:text-white transition">مشارکت در به‌روزرسانی داده</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Methodology & Sources Modal -->
+  <div id="methodology-modal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-xs flex items-center justify-center p-4"></div>
+
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>

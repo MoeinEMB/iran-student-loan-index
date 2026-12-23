@@ -1,0 +1,89 @@
+@import "tailwindcss";
+
+:root {
+  --tv-bg: #131722;
+  --tv-panel: #1e222d;
+  --tv-panel-hover: #2a2e39;
+  --tv-border: #2a2e39;
+  --tv-text: #d1d4dc;
+  --tv-muted: #787b86;
+  --tv-blue: #2962ff;
+  --tv-green: #26a69a;
+  --tv-red: #ef5350;
+  --tv-amber: #f59e0b;
+}
+
+* {
+  box-sizing: border-box;
+  font-family: 'Vazirmatn', system-ui, -apple-system, sans-serif;
+}
+
+body {
+  background-color: var(--tv-bg);
+  color: var(--tv-text);
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+}
+
+.mono-num {
+  font-family: 'JetBrains Mono', 'Vazirmatn', monospace;
+  direction: ltr;
+  display: inline-block;
+}
+
+.tv-btn {
+  background-color: var(--tv-panel);
+  border: 1px solid var(--tv-border);
+  color: var(--tv-text);
+  transition: all 0.15s ease;
+  cursor: pointer;
+}
+
+.tv-btn:hover {
+  background-color: var(--tv-panel-hover);
+  border-color: #363a45;
+}
+
+.tv-btn-active {
+  background-color: rgba(41, 98, 255, 0.18);
+  border-color: var(--tv-blue);
+  color: #5b8def;
+  font-weight: 600;
+}
+
+.status-badge-official {
+  background-color: rgba(38, 166, 154, 0.15);
+  color: #26a69a;
+  border: 1px solid rgba(38, 166, 154, 0.35);
+}
+
+.status-badge-provisional {
+  background-color: rgba(245, 158, 11, 0.15);
+  color: #f59e0b;
+  border: 1px solid rgba(245, 158, 11, 0.35);
+}
+
+.status-badge-estimated {
+  background-color: rgba(239, 83, 80, 0.15);
+  color: #ef5350;
+  border: 1px solid rgba(239, 83, 80, 0.35);
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--tv-bg);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--tv-border);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #363a45;
+}

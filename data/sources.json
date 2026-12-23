@@ -1,0 +1,52 @@
+{
+  "sources": [
+    {
+      "id": "swf-circulars-1398-1404",
+      "title": "بخشنامه‌های سالانه وام تحصیلی صندوق رفاه دانشجویان وزارت علوم (۱۳۹۸ تا ۱۴۰۴)",
+      "titleEn": "Annual Student Loan Circulars, Student Welfare Fund (SWF), Ministry of Science (1398–1404 SH)",
+      "organization": "صندوق رفاه دانشجویان وزارت علوم، تحقیقات و فناوری",
+      "url": "https://swf.ir",
+      "type": "official-policy"
+    },
+    {
+      "id": "swf-circular-1405-exec",
+      "title": "مصوبه اجرایی وام تحصیلی صندوق رفاه دانشجویان سال تحصیلی ۱۴۰۵-۱۴۰۶ (۷، ۱۰ و ۱۵ میلیون تومان)",
+      "titleEn": "SWF Executive Student Loan Schedule for Academic Year 1405–1406 SH (7M / 10M / 15M Toman)",
+      "organization": "صندوق رفاه دانشجویان وزارت علوم",
+      "url": "https://swf.ir",
+      "type": "official-policy"
+    },
+    {
+      "id": "swf-circular-1405-cap",
+      "title": "جدول سقف اعتباری بخشنامه وام تحصیلی ۱۴۰۵-۱۴۰۶ (۱۰، ۱۵ و ۲۰ میلیون تومان)",
+      "titleEn": "SWF Upper-Cap Circular Schedule for Academic Year 1405–1406 SH (10M / 15M / 20M Toman)",
+      "organization": "صندوق رفاه دانشجویان وزارت علوم",
+      "url": "https://swf.ir",
+      "type": "official-policy"
+    },
+    {
+      "id": "sci-cpi-urban",
+      "title": "شاخص بهای کالاها و خدمات مصرفی خانوارهای شهری (CPI) — مرکز آمار ایران (بازپایه‌شده به مهر ۱۳۹۸ = ۱۰۰)",
+      "titleEn": "Urban Consumer Price Index (CPI), Statistical Center of Iran (SCI), re-indexed to Mehr 1398 = 100",
+      "organization": "مرکز آمار ایران (SCI)",
+      "url": "https://www.amar.org.ir",
+      "type": "official-statistics"
+    },
+    {
+      "id": "sci-cpi-provisional",
+      "title": "برآورد مقدماتی شاخص CPI بر اساس نرخ تورم ماهانه و نقطه‌به‌نقطه منتشرشده (در انتظار بولتن نهایی مرکز آمار)",
+      "titleEn": "Provisional/Estimated CPI trajectory pending final Statistical Center of Iran (SCI) monthly bulletin",
+      "organization": "پروژه شاخص وام دانشجویی (برآورد شفاف)",
+      "url": "https://www.amar.org.ir",
+      "type": "provisional-estimate"
+    },
+    {
+      "id": "tehran-free-usd",
+      "title": "آرشیو ماهانه نرخ دلار بازار آزاد تهران (OHLC — تومان)",
+      "titleEn": "Tehran Free-Market USD/IRT Monthly OHLC Archive (in Toman)",
+      "organization": "بازار آزاد ارز تهران (آرشیو عمومی TGJU / بازار تهران)",
+      "url": "https://www.tgju.org",
+      "type": "market-archive"
+    }
+  ]
+}

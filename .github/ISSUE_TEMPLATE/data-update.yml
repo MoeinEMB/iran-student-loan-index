@@ -1,0 +1,36 @@
+name: Data Update / New Circular
+description: Submit a new monthly CPI value, USD rate, or Student Welfare Fund loan circular.
+title: "[Data]: "
+labels: ["data-update"]
+body:
+  - type: dropdown
+    id: dataset
+    attributes:
+      label: Dataset
+      options:
+        - CPI Monthly (مرکز آمار ایران)
+        - USD Free-Market Monthly (دلار آزاد تهران)
+        - Student Welfare Fund Loan Circular (بخشنامه صندوق رفاه)
+    validations:
+      required: true
+  - type: input
+    id: period
+    attributes:
+      label: Jalali Month or Academic Year
+      placeholder: "e.g., 1405-09 (آذر ۱۴۰۵) or 1406-1407"
+    validations:
+      required: true
+  - type: textarea
+    id: values
+    attributes:
+      label: Reported Values
+      placeholder: "Provide exact numbers (CPI / OHLC / Loan amounts in Toman)"
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Official Source URL or Circular Number
+      placeholder: "https://www.amar.org.ir/... or https://swf.ir/..."
+    validations:
+      required: true

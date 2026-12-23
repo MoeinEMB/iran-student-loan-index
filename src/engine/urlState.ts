@@ -1,9 +1,8 @@
-import type { AppState, BasePeriod, ChartView, Degree, MaritalStatus, Mode1405 } from '../types';
+import type { AppState, BasePeriod, ChartView, Degree, MaritalStatus } from '../types';
 
 const VALID_VIEWS: ChartView[] = ['real-cpi', 'nominal-vs-indexed', 'usd-candle'];
 const VALID_DEGREES: Degree[] = ['bachelor', 'master', 'phd'];
 const VALID_MARITAL: MaritalStatus[] = ['single', 'married'];
-const VALID_MODES: Mode1405[] = ['exec', 'cap'];
 const VALID_BASES: BasePeriod[] = ['1382-07', '1390-07', '1398-07'];
 
 export function readStateFromUrl(): Partial<AppState> {
@@ -20,9 +19,6 @@ export function readStateFromUrl(): Partial<AppState> {
   const mar = params.get('mar') as MaritalStatus | null;
   if (mar && VALID_MARITAL.includes(mar)) partial.marital = mar;
 
-  const mode = params.get('mode') as Mode1405 | null;
-  if (mode && VALID_MODES.includes(mode)) partial.mode1405 = mode;
-
   const base = params.get('base') as BasePeriod | null;
   if (base && VALID_BASES.includes(base)) partial.basePeriod = base;
 
@@ -34,8 +30,8 @@ export function writeStateToUrl(state: AppState): string {
   url.searchParams.set('view', state.view);
   url.searchParams.set('deg', state.degree);
   url.searchParams.set('mar', state.marital);
-  url.searchParams.set('mode', state.mode1405);
   url.searchParams.set('base', state.basePeriod);
+  url.searchParams.delete('mode');
   window.history.replaceState({}, '', url.toString());
   return url.toString();
 }

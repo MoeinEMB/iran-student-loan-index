@@ -1,10 +1,10 @@
 import './styles/main.css';
-import type { AppState, BasePeriod, ChartView, ComputedMonthlyPoint, Degree, MaritalStatus, Mode1405 } from './types';
+import type { AppState, BasePeriod, ChartView, ComputedMonthlyPoint, Degree, MaritalStatus } from './types';
 import { buildComputedDataset, getBaseYearLabel } from './engine/inflation';
 import { readStateFromUrl, writeStateToUrl } from './engine/urlState';
 import { getDegreeLabel, getMaritalLabel } from './engine/jalali';
 import { ChartManager } from './chart/chartManager';
-import { renderChartLegend, renderKpiCards } from './ui/kpiCards';
+import { renderChartLegend, renderHeroThesis, renderKpiCards } from './ui/kpiCards';
 import { downloadDatasetCsv, downloadDatasetJson, renderAcademicTable } from './ui/academicTable';
 import { mountSimulator } from './ui/simulator';
 import { mountPineScriptTab } from './ui/pineScript';
@@ -16,7 +16,6 @@ const state: AppState = {
   view: urlInitial.view ?? 'real-cpi',
   degree: urlInitial.degree ?? 'bachelor',
   marital: urlInitial.marital ?? 'single',
-  mode1405: urlInitial.mode1405 ?? 'exec',
   basePeriod: urlInitial.basePeriod ?? '1382-07',
   simulation: null,
 };
@@ -24,6 +23,8 @@ const state: AppState = {
 let currentData: ComputedMonthlyPoint[] = [];
 
 const headerSymbolEl = document.getElementById('header-symbol')!;
+const heroThesisEl = document.getElementById('hero-thesis')!;
+const heroDeckEl = document.getElementById('hero-deck')!;
 const kpiStripEl = document.getElementById('kpi-strip')!;
 const chartLegendEl = document.getElementById('chart-legend')!;
 const chartContainerEl = document.getElementById('tv-chart-container')!;
@@ -31,7 +32,6 @@ const tableBodyEl = document.getElementById('history-table-body')!;
 const simContainerEl = document.getElementById('tab-content-sim')!;
 const pineContainerEl = document.getElementById('tab-content-pine')!;
 const methodologyModalEl = document.getElementById('methodology-modal')!;
-const methodologyBtnEl = document.getElementById('btn-methodology')!;
 
 const chartManager = new ChartManager(chartContainerEl, (point) => {
   renderChartLegend(chartLegendEl, point, state);
@@ -39,38 +39,24 @@ const chartManager = new ChartManager(chartContainerEl, (point) => {
 
 function updateActiveButtons(): void {
   document.querySelectorAll<HTMLButtonElement>('[data-view]').forEach((btn) => {
-    btn.className =
-      btn.dataset.view === state.view
-        ? 'tv-btn tv-btn-active text-xs px-2.5 py-1 rounded'
-        : 'tv-btn text-xs px-2.5 py-1 rounded border-0';
+    const active = btn.dataset.view === state.view;
+    btn.className = active
+      ? 'ed-tab ed-tab-active text-xs sm:text-[13px]'
+      : 'ed-tab text-xs sm:text-[13px]';
+    btn.setAttribute('aria-selected', String(active));
   });
 
   document.querySelectorAll<HTMLButtonElement>('[data-deg]').forEach((btn) => {
-    btn.className =
-      btn.dataset.deg === state.degree
-        ? 'tv-btn tv-btn-active text-xs px-2.5 py-1 rounded'
-        : 'tv-btn text-xs px-2.5 py-1 rounded border-0';
+    btn.className = btn.dataset.deg === state.degree ? 'ed-seg ed-seg-active' : 'ed-seg';
   });
 
   document.querySelectorAll<HTMLButtonElement>('[data-mar]').forEach((btn) => {
-    btn.className =
-      btn.dataset.mar === state.marital
-        ? 'tv-btn tv-btn-active text-xs px-2.5 py-1 rounded'
-        : 'tv-btn text-xs px-2.5 py-1 rounded border-0';
-  });
-
-  document.querySelectorAll<HTMLButtonElement>('[data-mode]').forEach((btn) => {
-    btn.className =
-      btn.dataset.mode === state.mode1405
-        ? 'tv-btn tv-btn-active text-xs px-2.5 py-1 rounded'
-        : 'tv-btn text-xs px-2.5 py-1 rounded border-0';
+    btn.className = btn.dataset.mar === state.marital ? 'ed-seg ed-seg-active' : 'ed-seg';
   });
 
   document.querySelectorAll<HTMLButtonElement>('[data-base]').forEach((btn) => {
     btn.className =
-      btn.dataset.base === state.basePeriod
-        ? 'tv-btn tv-btn-active text-xs px-2.5 py-1 rounded'
-        : 'tv-btn text-xs px-2.5 py-1 rounded border-0';
+      btn.dataset.base === state.basePeriod ? 'ed-seg ed-seg-active tnum' : 'ed-seg tnum';
   });
 
   headerSymbolEl.textContent =
@@ -85,12 +71,13 @@ function renderAll(): void {
   currentData = buildComputedDataset(state);
   updateActiveButtons();
   writeStateToUrl(state);
+  renderHeroThesis(heroThesisEl, heroDeckEl, currentData, state);
   chartManager.render(currentData, state);
   renderKpiCards(kpiStripEl, currentData, state);
   renderAcademicTable(tableBodyEl, currentData, state);
 }
 
-// Wire toolbar buttons
+// Wire controls
 document.querySelectorAll<HTMLButtonElement>('[data-view]').forEach((btn) => {
   btn.addEventListener('click', () => {
     state.view = btn.dataset.view as ChartView;
@@ -112,13 +99,6 @@ document.querySelectorAll<HTMLButtonElement>('[data-mar]').forEach((btn) => {
   });
 });
 
-document.querySelectorAll<HTMLButtonElement>('[data-mode]').forEach((btn) => {
-  btn.addEventListener('click', () => {
-    state.mode1405 = btn.dataset.mode as Mode1405;
-    renderAll();
-  });
-});
-
 document.querySelectorAll<HTMLButtonElement>('[data-base]').forEach((btn) => {
   btn.addEventListener('click', () => {
     state.basePeriod = btn.dataset.base as BasePeriod;
@@ -126,25 +106,24 @@ document.querySelectorAll<HTMLButtonElement>('[data-base]').forEach((btn) => {
   });
 });
 
-// Tabs
+// Bottom underline tabs
 document.querySelectorAll<HTMLButtonElement>('[data-tab]').forEach((btn) => {
   btn.addEventListener('click', () => {
     const target = btn.dataset.tab!;
     ['table', 'sim', 'pine'].forEach((t) => {
       const tabBtn = document.getElementById(`tab-btn-${t}`)!;
       const content = document.getElementById(`tab-content-${t}`)!;
-      if (t === target) {
-        tabBtn.className = 'tv-btn tv-btn-active text-xs md:text-sm px-3.5 py-1.5 rounded-md';
-        content.classList.remove('hidden');
-      } else {
-        tabBtn.className = 'tv-btn text-xs md:text-sm px-3.5 py-1.5 rounded-md';
-        content.classList.add('hidden');
-      }
+      const active = t === target;
+      tabBtn.className = active
+        ? 'ed-tab ed-tab-active text-xs sm:text-[13px] py-3'
+        : 'ed-tab text-xs sm:text-[13px] py-3';
+      tabBtn.setAttribute('aria-selected', String(active));
+      content.classList.toggle('hidden', !active);
     });
   });
 });
 
-// Action buttons
+// Utility actions
 document.getElementById('btn-reset-zoom')?.addEventListener('click', () => {
   chartManager.fitContent();
 });
@@ -166,12 +145,12 @@ shareBtn?.addEventListener('click', async () => {
   const url = writeStateToUrl(state);
   try {
     await navigator.clipboard.writeText(url);
-    shareBtn.textContent = 'لینک کپی شد!';
+    shareBtn.textContent = 'کپی شد';
     setTimeout(() => {
-      shareBtn.textContent = 'اشتراک لینک';
+      shareBtn.textContent = 'کپی لینک';
     }, 2000);
   } catch {
-    shareBtn.textContent = 'خطا در کپی';
+    shareBtn.textContent = 'خطا';
   }
 });
 
@@ -205,4 +184,4 @@ mountSimulator(
 );
 
 mountPineScriptTab(pineContainerEl);
-mountMethodologyModal(methodologyModalEl, methodologyBtnEl);
+mountMethodologyModal(methodologyModalEl);

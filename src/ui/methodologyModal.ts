@@ -5,25 +5,26 @@ const BIBTEX = `@misc{moeinemb2026iranstudentloan,
   author       = {MoeinEMB},
   title        = {Iran Student Loan Real Purchasing Power Index (CPI \\& USD): 1382--1405 SH},
   year         = {2026},
+  version      = {2.0.0},
   publisher    = {GitHub},
   howpublished = {\\url{https://github.com/MoeinEMB/iran-student-loan-index}},
   note         = {Open-source dataset (CC BY 4.0) and interactive web tool (MIT)}
 }`;
 
-export function mountMethodologyModal(modalEl: HTMLElement, openBtn: HTMLElement): void {
+export function mountMethodologyModal(modalEl: HTMLElement): void {
   const sources = sourcesData.sources as SourceEntry[];
 
   const sourcesHtml = sources
     .map(
       (s) => `
-      <li class="bg-[#131722] border border-[#2a2e39] rounded p-2.5 flex flex-col gap-1">
-        <div class="flex items-center justify-between gap-2">
-          <span class="text-xs font-semibold text-white">${s.title}</span>
-          <span class="mono-num text-[10px] text-[#787b86]">${s.id}</span>
+      <li class="py-2.5 border-b border-[#ece8df] last:border-b-0 flex flex-col gap-1">
+        <div class="flex items-start justify-between gap-3">
+          <span class="text-xs font-medium text-[#1a1917] leading-5">${s.title}</span>
+          <span class="mono-num text-[10px] text-[#8a8479] shrink-0">${s.id}</span>
         </div>
-        <div class="flex items-center justify-between text-[11px] text-[#787b86]">
+        <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] text-[#8a8479]">
           <span>${s.organization}</span>
-          <a href="${s.url}" target="_blank" rel="noopener noreferrer" class="text-[#5b8def] hover:underline mono-num">${s.url}</a>
+          <a href="${s.url}" target="_blank" rel="noopener noreferrer" class="text-[#0f5c5c] hover:underline mono-num break-all">${s.url}</a>
         </div>
       </li>
     `
@@ -31,41 +32,53 @@ export function mountMethodologyModal(modalEl: HTMLElement, openBtn: HTMLElement
     .join('');
 
   modalEl.innerHTML = `
-    <div class="bg-[#1e222d] border border-[#2a2e39] rounded-lg max-w-2xl w-full max-h-[85vh] overflow-y-auto p-5 shadow-2xl">
-      <div class="flex items-center justify-between border-b border-[#2a2e39] pb-3 mb-4">
-        <h2 class="text-base font-bold text-white">روش‌شناسی علمی، منابع داده و استناد آکادمیک</h2>
-        <button id="close-methodology-btn" class="tv-btn text-xs px-2.5 py-1 rounded">بستن ✕</button>
+    <div class="bg-[#ffffff] border border-[#c7c0b1] max-w-2xl w-full max-h-[86vh] overflow-y-auto p-6 shadow-xl">
+      <div class="flex items-center justify-between border-b border-[#ded9ce] pb-3.5 mb-5">
+        <div>
+          <h2 class="text-base font-bold text-[#1a1917]">روش‌شناسی علمی، منابع داده و استناد</h2>
+          <p class="text-[11px] text-[#8a8479] mt-0.5">نسخه ۲.۰.۰ — پوشش ۲۷۸ ماه رسمی (مهر ۱۳۸۲ تا آبان ۱۴۰۵)</p>
+        </div>
+        <button id="close-methodology-btn" class="ed-btn-ghost">بستن ✕</button>
       </div>
 
-      <div class="space-y-4 text-xs leading-6 text-[#d1d4dc]">
-        <div class="bg-[#131722] border border-[#2a2e39] rounded p-3 space-y-1.5">
-          <h3 class="font-bold text-white text-sm">فرمول‌های محاسبه قدرت خرید واقعی</h3>
-          <p>• <strong>ارزش واقعی (تومان ثابت سال پایه):</strong> <span class="mono-num text-[#26a69a]">V_real(t) = Loan(t) × (CPI_base / CPI(t))</span></p>
-          <p>• <strong>وام متناسب با تورم:</strong> <span class="mono-num text-[#f59e0b]">Loan_required(t) = Loan_base × (CPI(t) / CPI_base)</span></p>
-          <p>• <strong>شکاف قدرت خرید:</strong> <span class="mono-num text-[#ef5350]">Gap%(t) = ((Loan(t) - Loan_required(t)) / Loan_required(t)) × 100</span></p>
-          <p>• <strong>ارزش دلاری معکوس:</strong> <span class="mono-num text-[#5b8def]">High = Loan / USD_Low , Low = Loan / USD_High</span></p>
+      <div class="space-y-5 text-xs leading-6 text-[#5a564e]">
+        <div class="bg-[#f6f4ef] border border-[#ded9ce] p-4 space-y-1.5">
+          <h3 class="font-bold text-[#1a1917] text-[13px] mb-1">فرمول‌های محاسبه</h3>
+          <p>• <strong class="text-[#1a1917]">ارزش واقعی (تومان ثابت سال پایه):</strong> <span class="mono-num text-[#0f5c5c]">V_real(t) = Loan(t) × (CPI_base / CPI(t))</span></p>
+          <p>• <strong class="text-[#1a1917]">وام متناسب با تورم:</strong> <span class="mono-num text-[#b83227]">Loan_required(t) = Loan_base × (CPI(t) / CPI_base)</span></p>
+          <p>• <strong class="text-[#1a1917]">شکاف قدرت خرید:</strong> <span class="mono-num text-[#1a1917]">Gap%(t) = ((Loan(t) − Loan_required(t)) / Loan_required(t)) × 100</span></p>
+          <p>• <strong class="text-[#1a1917]">ارزش دلاری معکوس:</strong> <span class="mono-num text-[#5a564e]">High = Loan / USD_Low , Low = Loan / USD_High</span></p>
+        </div>
+
+        <div class="border-s-2 border-[#0f5c5c] ps-3.5 py-0.5">
+          <h3 class="font-bold text-[#1a1917] text-[13px]">به‌روزرسانی سند رسمی ۱۴۰۵–۱۴۰۶</h3>
+          <p class="mt-1">
+            بر اساس جدول رسمی ابلاغی صندوق رفاه دانشجویان وزارت علوم برای نیمسال اول ۱۴۰۵–۱۴۰۶ (آرشیوشده در
+            <a href="https://github.com/MoeinEMB/iran-student-loan-index/blob/main/docs/sources/swf-1405-1406-sem1.jpg" target="_blank" rel="noopener noreferrer" class="text-[#0f5c5c] hover:underline mono-num">docs/sources/swf-1405-1406-sem1.jpg</a>)،
+            مبلغ وام تحصیلی روزانه غیرشاغل <strong class="text-[#1a1917]">۱۰ / ۱۵ / ۲۰ میلیون تومان</strong> (مجرد؛ متاهل ۲ برابر) ثبت شده و دوگانه قبلی (<span class="tnum">۷/۱۰/۱۵</span> میلیون) حذف شد. سایر اقلام همان جدول برای شفافیت: ودیعه مسکن متاهلی (<span class="tnum">۱۵۰/۲۲۵/۳۰۰</span> میلیون)، ضروری (<span class="tnum">۲۰</span> میلیون) و شهریه (<span class="tnum">۵/۷/۱۰</span> میلیون تومان).
+          </p>
         </div>
 
         <div>
-          <h3 class="font-bold text-white text-sm mb-2">شفافیت وضعیت داده‌ها</h3>
-          <div class="flex flex-wrap gap-2">
-            <span class="px-2 py-1 rounded text-[11px] status-badge-official">رسمی: منتشرشده در روزنامه رسمی / بانک مرکزی / TGJU / بخشنامه صندوق رفاه</span>
-            <span class="px-2 py-1 rounded text-[11px] status-badge-provisional">مقدماتی: بر اساس گزارش‌های سرانه یا تداوم بخشنامه سال قبل</span>
-            <span class="px-2 py-1 rounded text-[11px] status-badge-estimated">برآوردی: سناریوی شبیه‌سازی‌شده کاربر</span>
+          <h3 class="font-bold text-[#1a1917] text-[13px] mb-2">راهنمای وضعیت داده‌ها</h3>
+          <div class="flex flex-wrap gap-x-5 gap-y-1.5 text-[11.5px]">
+            <span class="status-badge-official">رسمی (بانک مرکزی / روزنامه رسمی / TGJU / بخشنامه صندوق)</span>
+            <span class="status-badge-provisional">مقدماتی (گزارش سرانه یا تداوم مصوبه سال قبل)</span>
+            <span class="status-badge-estimated">برآوردی (سناریوی شبیه‌سازی‌شده کاربر)</span>
           </div>
         </div>
 
         <div>
-          <h3 class="font-bold text-white text-sm mb-2">فهرست منابع (data/sources.json)</h3>
-          <ul class="space-y-2">${sourcesHtml}</ul>
+          <h3 class="font-bold text-[#1a1917] text-[13px] mb-1">فهرست منابع (<span class="mono-num">data/sources.json</span>)</h3>
+          <ul class="border-t border-[#ded9ce]">${sourcesHtml}</ul>
         </div>
 
         <div>
-          <div class="flex items-center justify-between mb-1.5">
-            <h3 class="font-bold text-white text-sm">استناد آکادمیک (BibTeX)</h3>
-            <button id="copy-bibtex-btn" class="tv-btn text-[11px] px-2.5 py-1 rounded">کپی BibTeX</button>
+          <div class="flex items-center justify-between mb-2">
+            <h3 class="font-bold text-[#1a1917] text-[13px]">استناد آکادمیک (BibTeX)</h3>
+            <button id="copy-bibtex-btn" class="ed-btn-ghost text-[11px] py-1 px-2.5">کپی BibTeX</button>
           </div>
-          <pre id="bibtex-block" dir="ltr" class="bg-[#0d1017] border border-[#2a2e39] rounded p-2.5 text-[11px] mono-num text-[#d1d4dc] overflow-x-auto select-all"></pre>
+          <pre id="bibtex-block" dir="ltr" class="bg-[#f2efe8] border border-[#ded9ce] p-3 text-[11px] mono-num text-[#1a1917] overflow-x-auto select-all block"></pre>
         </div>
       </div>
     </div>
@@ -73,18 +86,25 @@ export function mountMethodologyModal(modalEl: HTMLElement, openBtn: HTMLElement
 
   modalEl.querySelector('#bibtex-block')!.textContent = BIBTEX;
 
+  const open = () => modalEl.classList.remove('hidden');
   const close = () => modalEl.classList.add('hidden');
-  openBtn.addEventListener('click', () => modalEl.classList.remove('hidden'));
+
+  document.querySelectorAll<HTMLElement>('[data-open-methodology]').forEach((btn) => {
+    btn.addEventListener('click', open);
+  });
   modalEl.querySelector('#close-methodology-btn')?.addEventListener('click', close);
   modalEl.addEventListener('click', (e) => {
     if (e.target === modalEl) close();
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && !modalEl.classList.contains('hidden')) close();
   });
 
   const copyBibBtn = modalEl.querySelector<HTMLButtonElement>('#copy-bibtex-btn')!;
   copyBibBtn.addEventListener('click', async () => {
     try {
       await navigator.clipboard.writeText(BIBTEX);
-      copyBibBtn.textContent = 'کپی شد!';
+      copyBibBtn.textContent = 'کپی شد';
       setTimeout(() => {
         copyBibBtn.textContent = 'کپی BibTeX';
       }, 2000);

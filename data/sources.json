@@ -113,19 +113,11 @@
       "type": "official-policy"
     },
     {
-      "id": "swf-circular-1405-exec",
-      "title": "جدول اجرایی وام تحصیلی سال تحصیلی ۱۴۰۵-۱۴۰۶ (۷، ۱۰ و ۱۵ میلیون تومان) — زومیت (مهر ۱۴۰۵)",
-      "titleEn": "SWF Executive Student Loan Schedule for 1405–1406 SH (7M / 10M / 15M Toman) — Zoomit (Oct 2026)",
-      "organization": "صندوق رفاه دانشجویان / زومیت",
-      "url": "https://www.zoomit.ir/iran-news/469118-iran-student-loans-updated-amounts/",
-      "type": "official-policy"
-    },
-    {
-      "id": "swf-circular-1405-cap",
-      "title": "جدول سقف اعتباری وام تحصیلی نیمسال اول ۱۴۰۵-۱۴۰۶ (۱۰، ۱۵ و ۲۰ میلیون تومان) — خبرآنلاین / مهر",
-      "titleEn": "SWF Upper-Cap Circular Schedule for 1405–1406 SH (10M / 15M / 20M Toman) — KhabarOnline/Mehr",
-      "organization": "صندوق رفاه دانشجویان / خبرآنلاین",
-      "url": "https://www.khabaronline.ir",
+      "id": "swf-circular-1405-sem1",
+      "title": "جدول رسمی مبالغ و زمان‌بندی اعطای وام‌های دانشجویی نیمسال اول ۱۴۰۵-۱۴۰۶ (۱۰، ۱۵ و ۲۰ میلیون تومان)",
+      "titleEn": "Official SWF Student Loan Schedule for Semester 1, 1405–1406 SH (10M / 15M / 20M Toman; filing 1405/08/13–1405/09/16)",
+      "organization": "صندوق رفاه دانشجویان وزارت علوم (سند رسمی پیوست مخزن)",
+      "url": "https://github.com/MoeinEMB/iran-student-loan-index/blob/main/docs/sources/swf-1405-1406-sem1.jpg",
       "type": "official-policy"
     },
     {

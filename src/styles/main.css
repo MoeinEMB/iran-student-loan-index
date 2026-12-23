@@ -1,89 +1,238 @@
 @import "tailwindcss";
 
 :root {
-  --tv-bg: #131722;
-  --tv-panel: #1e222d;
-  --tv-panel-hover: #2a2e39;
-  --tv-border: #2a2e39;
-  --tv-text: #d1d4dc;
-  --tv-muted: #787b86;
-  --tv-blue: #2962ff;
-  --tv-green: #26a69a;
-  --tv-red: #ef5350;
-  --tv-amber: #f59e0b;
+  --paper-bg: #f6f4ef;
+  --paper-surface: #ffffff;
+  --paper-tint: #efece4;
+  --rule: #ded9ce;
+  --rule-strong: #c7c0b1;
+  --grid: #ece8df;
+
+  --ink-primary: #1a1917;
+  --ink-secondary: #5a564e;
+  --ink-tertiary: #8a8479;
+
+  --accent-teal: #0f5c5c;
+  --accent-teal-soft: rgba(15, 92, 92, 0.08);
+  --accent-crimson: #b83227;
+  --accent-crimson-soft: rgba(184, 50, 39, 0.08);
+  --accent-ochre: #a66f14;
+  --accent-ochre-soft: rgba(166, 111, 20, 0.1);
 }
 
 * {
   box-sizing: border-box;
+}
+
+html {
+  background-color: var(--paper-bg);
+  color: var(--ink-primary);
   font-family: 'Vazirmatn', system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
 }
 
 body {
-  background-color: var(--tv-bg);
-  color: var(--tv-text);
+  background-color: var(--paper-bg);
+  color: var(--ink-primary);
   margin: 0;
   padding: 0;
   overflow-x: hidden;
 }
 
 .mono-num {
-  font-family: 'JetBrains Mono', 'Vazirmatn', monospace;
+  font-family: 'IBM Plex Mono', 'Vazirmatn', ui-monospace, monospace;
+  font-variant-numeric: tabular-nums;
   direction: ltr;
+  unicode-bidi: isolate;
   display: inline-block;
 }
 
-.tv-btn {
-  background-color: var(--tv-panel);
-  border: 1px solid var(--tv-border);
-  color: var(--tv-text);
-  transition: all 0.15s ease;
+.tnum {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Masthead / quiet editorial links */
+.nav-link {
+  color: var(--ink-secondary);
+  font-size: 0.78rem;
+  font-weight: 500;
+  transition: color 0.15s ease;
   cursor: pointer;
+  background: transparent;
+  border: 0;
+  padding: 0;
 }
 
-.tv-btn:hover {
-  background-color: var(--tv-panel-hover);
-  border-color: #363a45;
+.nav-link:hover {
+  color: var(--ink-primary);
 }
 
-.tv-btn-active {
-  background-color: rgba(41, 98, 255, 0.18);
-  border-color: var(--tv-blue);
-  color: #5b8def;
+/* Underline tabs (chart view & bottom section) */
+.ed-tab {
+  position: relative;
+  color: var(--ink-tertiary);
+  font-weight: 500;
+  background: transparent;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  padding: 0.5rem 0.1rem;
+  margin-bottom: -1px;
+  cursor: pointer;
+  transition: color 0.15s ease, border-color 0.15s ease;
+  white-space: nowrap;
+}
+
+.ed-tab:hover {
+  color: var(--ink-primary);
+}
+
+.ed-tab-active {
+  color: var(--ink-primary);
+  font-weight: 700;
+  border-bottom-color: var(--accent-teal);
+}
+
+/* Quiet inline segmented switches (degree, marital, base) */
+.ed-seg {
+  color: var(--ink-tertiary);
+  font-size: 0.76rem;
+  font-weight: 500;
+  padding: 0.25rem 0.55rem;
+  border-radius: 3px;
+  border: 1px solid transparent;
+  background: transparent;
+  cursor: pointer;
+  transition: color 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
+  white-space: nowrap;
+}
+
+.ed-seg:hover {
+  color: var(--ink-primary);
+}
+
+.ed-seg-active {
+  color: var(--ink-primary);
   font-weight: 600;
+  background-color: var(--paper-surface);
+  border-color: var(--rule-strong);
+  box-shadow: 0 1px 1px rgba(26, 25, 23, 0.04);
 }
 
+/* Minimal action link button inside chart footer */
+.ed-action {
+  color: var(--ink-secondary);
+  font-size: 0.74rem;
+  font-weight: 500;
+  background: transparent;
+  border: 0;
+  padding: 0.2rem 0.45rem;
+  border-radius: 3px;
+  cursor: pointer;
+  transition: color 0.15s ease, background-color 0.15s ease;
+  white-space: nowrap;
+}
+
+.ed-action:hover {
+  color: var(--ink-primary);
+  background-color: var(--paper-tint);
+}
+
+/* Primary restrained button */
+.ed-btn-primary {
+  background-color: var(--accent-teal);
+  color: #ffffff;
+  font-size: 0.76rem;
+  font-weight: 600;
+  border: 1px solid var(--accent-teal);
+  border-radius: 3px;
+  padding: 0.45rem 0.9rem;
+  cursor: pointer;
+  transition: opacity 0.15s ease;
+}
+
+.ed-btn-primary:hover {
+  opacity: 0.9;
+}
+
+.ed-btn-ghost {
+  background-color: transparent;
+  color: var(--ink-secondary);
+  font-size: 0.76rem;
+  font-weight: 500;
+  border: 1px solid var(--rule-strong);
+  border-radius: 3px;
+  padding: 0.45rem 0.85rem;
+  cursor: pointer;
+  transition: color 0.15s ease, background-color 0.15s ease;
+}
+
+.ed-btn-ghost:hover {
+  color: var(--ink-primary);
+  background-color: var(--paper-tint);
+}
+
+/* Typographic data status indicators (no heavy pill soup) */
 .status-badge-official {
-  background-color: rgba(38, 166, 154, 0.15);
-  color: #26a69a;
-  border: 1px solid rgba(38, 166, 154, 0.35);
+  color: var(--accent-teal);
+  font-weight: 500;
+}
+
+.status-badge-official::before {
+  content: '● ';
+  font-size: 0.65em;
+  vertical-align: middle;
 }
 
 .status-badge-provisional {
-  background-color: rgba(245, 158, 11, 0.15);
-  color: #f59e0b;
-  border: 1px solid rgba(245, 158, 11, 0.35);
+  color: var(--accent-ochre);
+  font-weight: 500;
+}
+
+.status-badge-provisional::before {
+  content: '○ ';
+  font-size: 0.7em;
+  vertical-align: middle;
 }
 
 .status-badge-estimated {
-  background-color: rgba(239, 83, 80, 0.15);
-  color: #ef5350;
-  border: 1px solid rgba(239, 83, 80, 0.35);
+  color: var(--accent-crimson);
+  font-weight: 500;
 }
 
+.status-badge-estimated::before {
+  content: '◌ ';
+  font-size: 0.75em;
+  vertical-align: middle;
+}
+
+/* Quiet scrollbar */
 ::-webkit-scrollbar {
-  width: 6px;
-  height: 6px;
+  width: 7px;
+  height: 7px;
 }
 
 ::-webkit-scrollbar-track {
-  background: var(--tv-bg);
+  background: var(--paper-bg);
 }
 
 ::-webkit-scrollbar-thumb {
-  background: var(--tv-border);
-  border-radius: 3px;
+  background: var(--rule-strong);
+  border-radius: 4px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #363a45;
+  background: var(--ink-tertiary);
+}
+
+/* Print optimization for academic reports */
+@media print {
+  body {
+    background: #ffffff;
+  }
+  header nav,
+  .no-print {
+    display: none !important;
+  }
 }

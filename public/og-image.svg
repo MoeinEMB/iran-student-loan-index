@@ -1,10 +1,15 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
-  <rect width="1200" height="630" fill="#131722"/>
-  <rect x="40" y="40" width="1120" height="550" rx="20" fill="#1e222d" stroke="#2a2e39" stroke-width="2"/>
-  <text x="90" y="135" fill="#26a69a" font-family="monospace" font-size="28" font-weight="700">LOAN_IR / CPI &amp; USD  •  OPEN-SOURCE ACADEMIC INDEX</text>
-  <text x="90" y="215" fill="#ffffff" font-family="sans-serif" font-size="52" font-weight="800">Iran Student Loan Real Purchasing Power</text>
-  <text x="90" y="275" fill="#9aa0a6" font-family="sans-serif" font-size="28">Inflation-Adjusted (CBI CPI) &amp; Free-Market USD Analysis — 278 Months (1382–1405 SH / 2003–2026)</text>
-  <path d="M90 470 L280 430 L470 390 L660 350 L850 310 L1080 260" fill="none" stroke="#ef5350" stroke-width="5" stroke-dasharray="12 8"/>
-  <path d="M90 360 L280 395 L470 420 L660 445 L850 475 L1080 495" fill="none" stroke="#26a69a" stroke-width="6"/>
-  <text x="90" y="545" fill="#5b8def" font-family="monospace" font-size="24">github.com/MoeinEMB/iran-student-loan-index  |  MIT &amp; CC BY 4.0</text>
+  <rect width="1200" height="630" fill="#F6F4EF"/>
+  <rect x="52" y="48" width="1096" height="4" fill="#0F5C5C"/>
+  <text x="80" y="128" fill="#0F5C5C" font-family="monospace" font-size="24" font-weight="600" letter-spacing="1.5">LOAN_IR / CPI &amp; USD  ·  1382–1405 SH  ·  v2.0</text>
+  <text x="80" y="210" fill="#1A1917" font-family="Georgia, serif" font-size="54" font-weight="700">Iran Student Loan</text>
+  <text x="80" y="274" fill="#1A1917" font-family="Georgia, serif" font-size="54" font-weight="700">Real Purchasing Power Index</text>
+  <text x="80" y="330" fill="#5A564E" font-family="sans-serif" font-size="24">278 consecutive months of official CBI CPI, TGJU USD &amp; SWF loan circulars (2003–2026)</text>
+  <rect x="80" y="372" width="1040" height="170" fill="#FFFFFF" stroke="#DED9CE" stroke-width="2"/>
+  <line x1="80" y1="428" x2="1120" y2="428" stroke="#ECE8DF" stroke-width="1"/>
+  <line x1="80" y1="484" x2="1120" y2="484" stroke="#ECE8DF" stroke-width="1"/>
+  <path d="M120 515 L310 492 L500 462 L690 434 L880 404 L1080 390" fill="none" stroke="#B83227" stroke-width="4" stroke-dasharray="10 7"/>
+  <path d="M120 445 L310 410 L500 455 L690 486 L880 498 L1080 470" fill="none" stroke="#0F5C5C" stroke-width="5"/>
+  <circle cx="1080" cy="470" r="6" fill="#0F5C5C"/>
+  <text x="80" y="588" fill="#8A8479" font-family="monospace" font-size="20">github.com/MoeinEMB/iran-student-loan-index  ·  MIT &amp; CC BY 4.0</text>
 </svg>

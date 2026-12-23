@@ -13,7 +13,6 @@
         "required": ["acad", "label", "bachelor", "master", "phd", "marriedMult", "status", "sourceId"],
         "properties": {
           "acad": { "type": "string", "pattern": "^\\d{4}-\\d{4}$" },
-          "mode": { "type": "string", "enum": ["exec", "cap"] },
           "label": { "type": "string" },
           "bachelor": { "type": "number", "exclusiveMinimum": 0 },
           "master": { "type": "number", "exclusiveMinimum": 0 },

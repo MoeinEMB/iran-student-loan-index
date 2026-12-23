@@ -3,12 +3,11 @@ indicator("Iran Student Loan in USD (LOAN_IR/USD) 1382-1405 SH", shorttitle="LOA
 
 // Attach to a USD/IRT (Toman) or USD/IRR (Rial) chart in TradingView.
 // If your symbol is quoted in Rials (10x Toman), set chartUnit = "Rial (10x)".
-degree     = input.string("Bachelor", "Degree / مقطع", options=["Bachelor", "Master", "PhD"])
-isMarried  = input.bool(false, "Married / متاهل")
-useCap1405 = input.bool(false, "Use 1405 Upper Cap (10-15-20M)")
-chartUnit  = input.string("Toman (1x)", "Chart Currency Unit", options=["Toman (1x)", "Rial (10x)"])
+degree    = input.string("Bachelor", "Degree / مقطع", options=["Bachelor", "Master", "PhD"])
+isMarried = input.bool(false, "Married / متاهل")
+chartUnit = input.string("Toman (1x)", "Chart Currency Unit", options=["Toman (1x)", "Rial (10x)"])
 
-getLoanToman(deg, married, cap1405) =>
+getLoanToman(deg, married) =>
     y = year(time)
     m = month(time)
     acadYear = m >= 9 ? y : y - 1
@@ -37,7 +36,7 @@ getLoanToman(deg, married, cap1405) =>
         2023 => deg == "Bachelor" ? 3000000.0 : deg == "Master" ? 5000000.0 : 7000000.0 // 1402-1403 SH
         2024 => deg == "Bachelor" ? 5000000.0 : deg == "Master" ? 7500000.0 : 10000000.0 // 1403-1404 SH
         2025 => deg == "Bachelor" ? 5000000.0 : deg == "Master" ? 7500000.0 : 10000000.0 // 1404-1405 SH
-        => cap1405 ? (deg == "Bachelor" ? 10000000.0 : deg == "Master" ? 15000000.0 : 20000000.0) : (deg == "Bachelor" ? 7000000.0 : deg == "Master" ? 10000000.0 : 15000000.0)
+        => deg == "Bachelor" ? 10000000.0 : deg == "Master" ? 15000000.0 : 20000000.0    // 1405-1406 SH (official circular)
 
     marriedLoan = switch acadYear
         2003 => 75000.0
@@ -63,32 +62,30 @@ getLoanToman(deg, married, cap1405) =>
     married ? marriedLoan : singleLoan
 
 unitFactor = chartUnit == "Rial (10x)" ? 10.0 : 1.0
-loanValue  = getLoanToman(degree, isMarried, useCap1405) * unitFactor
+loanValue  = getLoanToman(degree, isMarried) * unitFactor
 
 pairOpen  = loanValue / open
 pairClose = loanValue / close
 pairHigh  = loanValue / low
 pairLow   = loanValue / high
 
-candleColor = pairClose >= pairOpen ? #26a69a : #ef5350
+candleColor = pairClose >= pairOpen ? #0f5c5c : #b83227
 plotcandle(pairOpen, pairHigh, pairLow, pairClose, title="LOAN_IR/USD", color=candleColor, wickcolor=candleColor, bordercolor=candleColor)
-plot(ta.sma(pairClose, 12), title="MA(12)", color=#f59e0b, linewidth=1)`;
+plot(ta.sma(pairClose, 12), title="MA(12)", color=#a66f14, linewidth=1)`;
 
 export function mountPineScriptTab(container: HTMLElement): void {
   container.innerHTML = `
-    <div class="bg-[#131722] border border-[#2a2e39] rounded-lg p-4">
-      <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+    <div class="bg-[#ffffff] border border-[#ded9ce] p-5">
+      <div class="flex flex-wrap items-start justify-between gap-3 mb-4">
         <div>
-          <h3 class="text-sm font-bold text-white">اسکریپت اختصاصی Pine Script v6 برای TradingView.com (پوشش ۱۳۸۲–۱۴۰۵)</h3>
-          <p class="text-xs text-[#787b86] mt-0.5">
-            این کد را در Pine Editor سایت تریدینگ‌ویو قرار دهید و روی چارت دلار به تومان یا ریال اجرا کنید (پارامتر <span class="mono-num text-[#d1d4dc]">Chart Currency Unit</span> ضریب ۱۰ برابری ریال را خودکار تنظیم می‌کند).
+          <h3 class="text-sm font-bold text-[#1a1917]">اسکریپت Pine Script v6 برای TradingView (۱۳۸۲–۱۴۰۵)</h3>
+          <p class="text-xs text-[#5a564e] mt-1 leading-6">
+            کد زیر را در Pine Editor سایت تریدینگ‌ویو قرار دهید و روی نمودار دلار به تومان یا ریال اجرا کنید؛ مطابق بخشنامه رسمی نیمسال اول ۱۴۰۵–۱۴۰۶ (<span class="tnum">۱۰ / ۱۵ / ۲۰</span> میلیون تومان).
           </p>
         </div>
-        <button id="copy-pine-btn" class="bg-[#2962ff] hover:bg-[#1e53e5] text-white text-xs font-semibold px-4 py-2 rounded transition cursor-pointer">
-          کپی کد Pine Script
-        </button>
+        <button id="copy-pine-btn" class="ed-btn-primary">کپی کد</button>
       </div>
-      <pre id="pine-code-block" dir="ltr" class="bg-[#0d1017] border border-[#2a2e39] rounded p-3 text-xs mono-num text-[#d1d4dc] overflow-x-auto max-h-64 leading-relaxed select-all"></pre>
+      <pre id="pine-code-block" dir="ltr" class="bg-[#f2efe8] border border-[#ded9ce] p-4 text-[11.5px] mono-num text-[#1a1917] overflow-x-auto max-h-72 leading-relaxed select-all block"></pre>
     </div>
   `;
 
@@ -107,9 +104,9 @@ export function mountPineScriptTab(container: HTMLElement): void {
       document.execCommand('copy');
       document.body.removeChild(ta);
     }
-    copyBtn.textContent = 'کپی شد!';
+    copyBtn.textContent = 'کپی شد';
     setTimeout(() => {
-      copyBtn.textContent = 'کپی کد Pine Script';
+      copyBtn.textContent = 'کپی کد';
     }, 2000);
   });
 }

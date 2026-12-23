@@ -1,6 +1,5 @@
 export type Degree = 'bachelor' | 'master' | 'phd';
 export type MaritalStatus = 'single' | 'married';
-export type Mode1405 = 'exec' | 'cap';
 export type BasePeriod = '1382-07' | '1390-07' | '1398-07';
 export type ChartView = 'real-cpi' | 'nominal-vs-indexed' | 'usd-candle';
 export type DataStatus = 'official' | 'provisional' | 'estimated';
@@ -16,7 +15,6 @@ export interface SourceEntry {
 
 export interface LoanScheduleEntry {
   acad: string;
-  mode?: Mode1405;
   label: string;
   bachelor: number;
   master: number;
@@ -66,7 +64,6 @@ export interface AppState {
   view: ChartView;
   degree: Degree;
   marital: MaritalStatus;
-  mode1405: Mode1405;
   basePeriod: BasePeriod;
   simulation: SimulatedScenario | null;
 }

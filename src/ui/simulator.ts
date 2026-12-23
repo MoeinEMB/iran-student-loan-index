@@ -11,44 +11,40 @@ export function mountSimulator(
   onRemove: () => void
 ): void {
   container.innerHTML = `
-    <div class="bg-[#131722] border border-[#2a2e39] rounded-lg p-4 grid grid-cols-1 md:grid-cols-4 gap-4 items-center">
+    <div class="bg-[#ffffff] border border-[#ded9ce] p-5 grid grid-cols-1 md:grid-cols-4 gap-5 items-stretch">
       <div>
-        <label for="sim-loan-input" class="block text-xs text-[#787b86] mb-1.5">مبلغ وام تحصیلی فرضی (تومان)</label>
-        <input id="sim-loan-input" type="number" step="500000" value="10000000"
-          class="w-full bg-[#1e222d] border border-[#2a2e39] rounded px-3 py-2 text-sm text-white mono-num focus:outline-none focus:border-[#2962ff]" />
-        <p class="text-[11px] text-[#787b86] mt-1">مثلاً ۱۰ یا ۱۵ میلیون تومان</p>
+        <label for="sim-loan-input" class="block text-xs font-medium text-[#5a564e] mb-1.5">مبلغ وام تحصیلی فرضی (تومان)</label>
+        <input id="sim-loan-input" type="number" step="500000" value="12000000"
+          class="w-full bg-[#f6f4ef] border border-[#c7c0b1] rounded-[3px] px-3 py-2 text-sm text-[#1a1917] mono-num focus:outline-none focus:border-[#0f5c5c]" />
+        <p class="text-[11px] text-[#8a8479] mt-1.5">مصوبه رسمی ۱۴۰۵: ۱۰ / ۱۵ / ۲۰ میلیون</p>
       </div>
 
       <div>
-        <label for="sim-inf-input" class="block text-xs text-[#787b86] mb-1.5">تورم ماهانه فرضی آذر ۱۴۰۵ (درصد)</label>
+        <label for="sim-inf-input" class="block text-xs font-medium text-[#5a564e] mb-1.5">تورم ماهانه فرضی آذر ۱۴۰۵ (٪)</label>
         <input id="sim-inf-input" type="number" step="0.5" value="4.6"
-          class="w-full bg-[#1e222d] border border-[#2a2e39] rounded px-3 py-2 text-sm text-white mono-num focus:outline-none focus:border-[#2962ff]" />
-        <p class="text-[11px] text-[#787b86] mt-1">تورم ماهانه مهر و آبان ۱۴۰۵: ۴.۶٪</p>
+          class="w-full bg-[#f6f4ef] border border-[#c7c0b1] rounded-[3px] px-3 py-2 text-sm text-[#1a1917] mono-num focus:outline-none focus:border-[#0f5c5c]" />
+        <p class="text-[11px] text-[#8a8479] mt-1.5">تورم ماهانه مهر و آبان ۱۴۰۵: ۴.۶٪</p>
       </div>
 
       <div>
-        <label for="sim-usd-input" class="block text-xs text-[#787b86] mb-1.5">نرخ دلار فرضی آذر ۱۴۰۵ (تومان)</label>
+        <label for="sim-usd-input" class="block text-xs font-medium text-[#5a564e] mb-1.5">نرخ دلار فرضی آذر ۱۴۰۵ (تومان)</label>
         <input id="sim-usd-input" type="number" step="1000" value="290090"
-          class="w-full bg-[#1e222d] border border-[#2a2e39] rounded px-3 py-2 text-sm text-white mono-num focus:outline-none focus:border-[#2962ff]" />
-        <p class="text-[11px] text-[#787b86] mt-1">پایانی واقعی آذر ۱۴۰۵ (TGJU): ۲۹۰٬۰۹۰ تومان</p>
+          class="w-full bg-[#f6f4ef] border border-[#c7c0b1] rounded-[3px] px-3 py-2 text-sm text-[#1a1917] mono-num focus:outline-none focus:border-[#0f5c5c]" />
+        <p class="text-[11px] text-[#8a8479] mt-1.5">پایانی واقعی آذر ۱۴۰۵ (TGJU): ۲۹۰٬۰۹۰</p>
       </div>
 
-      <div class="flex flex-col justify-between bg-[#1e222d] border border-[#2a2e39] rounded p-3 gap-2">
+      <div class="flex flex-col justify-between bg-[#f6f4ef] border border-[#ded9ce] p-3.5 gap-2">
         <div class="flex items-center justify-between text-xs">
-          <span id="sim-real-label" class="text-[#787b86]">ارزش واقعی (تومان پایه):</span>
-          <strong id="sim-preview-real" class="text-[#26a69a]">—</strong>
+          <span id="sim-real-label" class="text-[#5a564e]">ارزش واقعی:</span>
+          <strong id="sim-preview-real" class="text-[#0f5c5c] tnum">—</strong>
         </div>
         <div class="flex items-center justify-between text-xs">
-          <span class="text-[#787b86]">معادل دلاری:</span>
-          <strong id="sim-preview-usd" class="mono-num text-[#5b8def]">—</strong>
+          <span class="text-[#5a564e]">معادل دلاری:</span>
+          <strong id="sim-preview-usd" class="mono-num text-[#1a1917]">—</strong>
         </div>
-        <div class="flex items-center gap-2 mt-1">
-          <button id="sim-apply-btn" class="flex-1 bg-[#2962ff] hover:bg-[#1e53e5] text-white text-xs font-semibold py-2 px-2.5 rounded transition cursor-pointer">
-            اعمال روی چارت
-          </button>
-          <button id="sim-remove-btn" class="tv-btn text-xs py-2 px-2.5 rounded">
-            حذف
-          </button>
+        <div class="flex items-center gap-2 pt-1.5">
+          <button id="sim-apply-btn" class="ed-btn-primary flex-1">اعمال روی نمودار</button>
+          <button id="sim-remove-btn" class="ed-btn-ghost">حذف</button>
         </div>
       </div>
     </div>

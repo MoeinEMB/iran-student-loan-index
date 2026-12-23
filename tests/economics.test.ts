@@ -19,33 +19,37 @@ describe('Economic Calculation Engine', () => {
   });
 
   it('computes purchasing power gap percentage accurately', () => {
-    expect(computePurchasingPowerGapPct(7_000_000, 14_000_000)).toBe(-50);
+    expect(computePurchasingPowerGapPct(10_000_000, 20_000_000)).toBe(-50);
     expect(computePurchasingPowerGapPct(5_000_000, 5_000_000)).toBe(0);
   });
 
   it('handles exact historical married loan overrides and 2x policy era accurately', () => {
     // 1382-1383 & 1385-1386 & 1389-1390
-    expect(getLoanAmount('1382-1383', 'bachelor', 'single', 'exec')).toBe(50_000);
-    expect(getLoanAmount('1382-1383', 'bachelor', 'married', 'exec')).toBe(75_000);
-    expect(getLoanAmount('1385-1386', 'bachelor', 'single', 'exec')).toBe(75_000);
-    expect(getLoanAmount('1389-1390', 'bachelor', 'single', 'exec')).toBe(100_000);
-    expect(getLoanAmount('1389-1390', 'bachelor', 'married', 'exec')).toBe(175_000);
+    expect(getLoanAmount('1382-1383', 'bachelor', 'single')).toBe(50_000);
+    expect(getLoanAmount('1382-1383', 'bachelor', 'married')).toBe(75_000);
+    expect(getLoanAmount('1385-1386', 'bachelor', 'single')).toBe(75_000);
+    expect(getLoanAmount('1389-1390', 'bachelor', 'single')).toBe(100_000);
+    expect(getLoanAmount('1389-1390', 'bachelor', 'married')).toBe(175_000);
     // 1390-1391: 250K single / 350K married
-    expect(getLoanAmount('1390-1391', 'bachelor', 'single', 'exec')).toBe(250_000);
-    expect(getLoanAmount('1390-1391', 'bachelor', 'married', 'exec')).toBe(350_000);
+    expect(getLoanAmount('1390-1391', 'bachelor', 'single')).toBe(250_000);
+    expect(getLoanAmount('1390-1391', 'bachelor', 'married')).toBe(350_000);
     // 1398-1399: degree-tiered married overrides (not uniform multiplier)
-    expect(getLoanAmount('1398-1399', 'bachelor', 'single', 'exec')).toBe(500_000);
-    expect(getLoanAmount('1398-1399', 'bachelor', 'married', 'exec')).toBe(625_000);
-    expect(getLoanAmount('1398-1399', 'master', 'married', 'exec')).toBe(750_000);
-    expect(getLoanAmount('1398-1399', 'phd', 'married', 'exec')).toBe(875_000);
+    expect(getLoanAmount('1398-1399', 'bachelor', 'single')).toBe(500_000);
+    expect(getLoanAmount('1398-1399', 'bachelor', 'married')).toBe(625_000);
+    expect(getLoanAmount('1398-1399', 'master', 'married')).toBe(750_000);
+    expect(getLoanAmount('1398-1399', 'phd', 'married')).toBe(875_000);
     // 1400-1401 & 1401-1402 official PhD and 2x married rule
-    expect(getLoanAmount('1400-1401', 'phd', 'single', 'exec')).toBe(6_000_000);
-    expect(getLoanAmount('1401-1402', 'phd', 'married', 'exec')).toBe(13_000_000);
+    expect(getLoanAmount('1400-1401', 'phd', 'single')).toBe(6_000_000);
+    expect(getLoanAmount('1401-1402', 'phd', 'married')).toBe(13_000_000);
     // 1404-1405 corrected Master living loan (7.5M, not 7.0M tuition loan)
-    expect(getLoanAmount('1404-1405', 'master', 'single', 'exec')).toBe(7_500_000);
-    // 1405-1406 exec vs cap modes
-    expect(getLoanAmount('1405-1406', 'phd', 'single', 'exec')).toBe(15_000_000);
-    expect(getLoanAmount('1405-1406', 'phd', 'single', 'cap')).toBe(20_000_000);
+    expect(getLoanAmount('1404-1405', 'master', 'single')).toBe(7_500_000);
+    // 1405-1406 authoritative Semester 1 official SWF circular (10/15/20M single, 2x married)
+    expect(getLoanAmount('1405-1406', 'bachelor', 'single')).toBe(10_000_000);
+    expect(getLoanAmount('1405-1406', 'master', 'single')).toBe(15_000_000);
+    expect(getLoanAmount('1405-1406', 'phd', 'single')).toBe(20_000_000);
+    expect(getLoanAmount('1405-1406', 'bachelor', 'married')).toBe(20_000_000);
+    expect(getLoanAmount('1405-1406', 'master', 'married')).toBe(30_000_000);
+    expect(getLoanAmount('1405-1406', 'phd', 'married')).toBe(40_000_000);
   });
 
   it('computes inverse USD OHLC properly (USD low -> pair high)', () => {
@@ -65,7 +69,6 @@ describe('Economic Calculation Engine', () => {
       view: 'real-cpi',
       degree: 'bachelor',
       marital: 'single',
-      mode1405: 'exec',
       basePeriod: '1382-07',
       simulation: null,
     });
@@ -73,6 +76,7 @@ describe('Economic Calculation Engine', () => {
     expect(fullData[0].jalali).toBe('1382-07');
     expect(fullData[0].realValueToman).toBe(50_000);
     expect(fullData[0].purchasingPowerGapPct).toBe(0);
+    expect(fullData[fullData.length - 1].loanToman).toBe(10_000_000);
     expect(fullData[11].realValueMa12).not.toBeNull();
     // YoY inflation in Mehr 1383 = (14.52 - 12.468) / 12.468 = 16.5%
     expect(fullData[12].yoyInflationPct).toBeCloseTo(16.5, 1);
@@ -81,7 +85,6 @@ describe('Economic Calculation Engine', () => {
       view: 'real-cpi',
       degree: 'bachelor',
       marital: 'single',
-      mode1405: 'exec',
       basePeriod: '1390-07',
       simulation: null,
     });
@@ -95,7 +98,6 @@ describe('Economic Calculation Engine', () => {
       view: 'real-cpi',
       degree: 'bachelor',
       marital: 'single',
-      mode1405: 'exec',
       basePeriod: '1398-07',
       simulation: null,
     });
@@ -109,7 +111,6 @@ describe('Economic Calculation Engine', () => {
       view: 'real-cpi',
       degree: 'bachelor',
       marital: 'single',
-      mode1405: 'exec',
       basePeriod: '1382-07',
       simulation: {
         loanToman: 12_000_000,

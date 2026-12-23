@@ -1,6 +1,6 @@
 # Methodology & Data Transparency / روش‌شناسی علمی و شفافیت داده‌ها
 
-This document specifies the mathematical definitions, calendar alignment, data provenance, historical corrections, and known limitations of the **Iran Student Loan Real Purchasing Power Index** (`iran-student-loan-index`, v1.2.0).
+This document specifies the mathematical definitions, calendar alignment, data provenance, historical corrections, and known limitations of the **Iran Student Loan Real Purchasing Power Index** (`iran-student-loan-index`, v2.0.0).
 
 ---
 
@@ -69,4 +69,4 @@ Cross-checking every academic year against primary news archives & university Re
 - **CPI Basket vs. Student Basket:** General urban CPI reflects average households; students face disproportionately higher exposure to rents, food away from home, books, and imported electronics.
 - **Special PhD Supplemental Loans (`وام ویژه دکتری`):** Separate supplemental PhD stipends introduced in `1393–1394` are excluded from the general `وام تحصیلی` line to preserve apples-to-apples continuity.
 - **Semester Length Conventions:** Historically SWF calculated monthly loans × 4.5 months (Sem 1) or × 5 months (Sem 2) before switching to flat semester figures in `1399–1400`. Notes per academic year are recorded in `data/loans.json`.
-- **1405–1406 Executive vs. Cap:** Both the executive table (`7M / 10M / 15M`) and the circular's upper credit cap (`10M / 15M / 20M`) are toggleable in the UI.
+- **1405–1406 Official Circular (`v2.0.0`):** Replaced the earlier `exec`/`cap` dual toggle (`7M / 10M / 15M` vs. `10M / 15M / 20M`) with the single authoritative **Semester 1, 1405–1406 SH SWF circular** archived at [`docs/sources/swf-1405-1406-sem1.jpg`](./docs/sources/swf-1405-1406-sem1.jpg) (**10M / 15M / 20M Toman** single, 2× married; student filing window `1405/08/13`–`1405/09/16`, university approval deadline `1405/09/30`). For reference, the same circular lists married housing deposit loans (`150M / 225M / 300M`), emergency loans (`20M`), and tuition loans (`5M / 7M / 10M`).

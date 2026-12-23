@@ -276,25 +276,14 @@
     },
     {
       "acad": "1405-1406",
-      "mode": "exec",
       "label": "۱۴۰۵ - ۱۴۰۶ (مهر و آبان)",
-      "bachelor": 7000000,
-      "master": 10000000,
-      "phd": 15000000,
-      "marriedMult": 2.0,
-      "status": "official",
-      "sourceId": "swf-circular-1405-exec"
-    },
-    {
-      "acad": "1405-1406",
-      "mode": "cap",
-      "label": "۱۴۰۵ - ۱۴۰۶ (سقف بخشنامه)",
       "bachelor": 10000000,
       "master": 15000000,
       "phd": 20000000,
       "marriedMult": 2.0,
       "status": "official",
-      "sourceId": "swf-circular-1405-cap"
+      "sourceId": "swf-circular-1405-sem1",
+      "note": "Official SWF Semester 1 circular (1405/08/13–1405/09/30): 10M / 15M / 20M Toman single (2× married). Archived at docs/sources/swf-1405-1406-sem1.jpg. Also lists housing deposit (150/225/300M), emergency (20M), and tuition (5/7/10M)."
     }
   ]
 }

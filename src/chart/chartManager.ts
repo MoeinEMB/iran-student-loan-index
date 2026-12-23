@@ -11,6 +11,21 @@ import type { AppState, ComputedMonthlyPoint } from '../types';
 import { formatJalaliAxisTick, formatShortTomanAxis } from '../engine/jalali';
 import { getBaseYearLabel } from '../engine/inflation';
 
+const COLORS = {
+  paper: '#ffffff',
+  grid: '#ece8df',
+  rule: '#ded9ce',
+  ink: '#1a1917',
+  inkMuted: '#6b665d',
+  teal: '#0f5c5c',
+  tealTop: 'rgba(15, 92, 92, 0.16)',
+  tealBottom: 'rgba(15, 92, 92, 0.01)',
+  crimson: '#b83227',
+  crimsonTop: 'rgba(184, 50, 39, 0.10)',
+  crimsonBottom: 'rgba(184, 50, 39, 0.01)',
+  ochre: '#a66f14',
+};
+
 export class ChartManager {
   private container: HTMLElement;
   private chart: IChartApi;
@@ -27,35 +42,36 @@ export class ChartManager {
 
     this.chart = createChart(container, {
       layout: {
-        background: { color: '#131722' },
-        textColor: '#d1d4dc',
-        fontFamily: "'JetBrains Mono', 'Vazirmatn', sans-serif",
+        background: { color: COLORS.paper },
+        textColor: COLORS.inkMuted,
+        fontFamily: "'IBM Plex Mono', 'Vazirmatn', sans-serif",
+        fontSize: 11,
       },
       grid: {
-        vertLines: { color: '#1e222d' },
-        horzLines: { color: '#1e222d' },
+        vertLines: { color: 'transparent' },
+        horzLines: { color: COLORS.grid },
       },
       crosshair: {
         mode: CrosshairMode.Normal,
         vertLine: {
-          color: '#787b86',
+          color: '#b8b1a3',
           width: 1,
           style: LineStyle.Dashed,
-          labelBackgroundColor: '#2962ff',
+          labelBackgroundColor: COLORS.ink,
         },
         horzLine: {
-          color: '#787b86',
+          color: '#b8b1a3',
           width: 1,
           style: LineStyle.Dashed,
-          labelBackgroundColor: '#2962ff',
+          labelBackgroundColor: COLORS.ink,
         },
       },
       rightPriceScale: {
-        borderColor: '#2a2e39',
-        scaleMargins: { top: 0.14, bottom: 0.12 },
+        borderColor: COLORS.rule,
+        scaleMargins: { top: 0.16, bottom: 0.12 },
       },
       timeScale: {
-        borderColor: '#2a2e39',
+        borderColor: COLORS.rule,
         timeVisible: false,
         tickMarkFormatter: (time: Time) => formatJalaliAxisTick(String(time), this.jalaliByTime),
       },
@@ -145,13 +161,19 @@ export class ChartManager {
     const markers: SeriesMarker<Time>[] = [];
     for (let i = 1; i < data.length; i++) {
       if (data[i].loanToman !== data[i - 1].loanToman) {
-        const mil = (data[i].loanToman / 1_000_000).toLocaleString('fa-IR', { maximumFractionDigits: 2 });
+        const mil = data[i].loanToman >= 1_000_000
+          ? `${Number((data[i].loanToman / 1_000_000).toFixed(2))}M`
+          : `${Math.round(data[i].loanToman / 1_000)}K`;
+        const isLast = i === data.length - 1 || data[i].acad === '1405-1406';
+        // Keep marker text selective on 23-year view so labels don't clutter like terminal noise
+        const showLabel = data.length <= 120 || isLast || ['1390-1391', '1395-1396', '1399-1400', '1403-1404', '1405-1406'].includes(data[i].acad);
         markers.push({
           time: data[i].time as Time,
           position: 'aboveBar',
-          color: data[i].isSimulated ? '#f59e0b' : '#2962ff',
-          shape: 'arrowUp',
-          text: data[i].isSimulated ? `شبیه‌سازی ${mil}M` : `وام ${mil}M`,
+          color: data[i].isSimulated ? COLORS.ochre : COLORS.teal,
+          shape: 'circle',
+          size: 0.6,
+          text: showLabel ? (data[i].isSimulated ? `سناریو ${mil}` : mil) : '',
         });
       }
     }
@@ -161,11 +183,13 @@ export class ChartManager {
   private renderRealCpi(data: ComputedMonthlyPoint[], state: AppState): void {
     const baseLabel = getBaseYearLabel(state.basePeriod);
     const areaSeries = this.chart.addAreaSeries({
-      lineColor: '#26a69a',
-      topColor: 'rgba(38, 166, 154, 0.32)',
-      bottomColor: 'rgba(38, 166, 154, 0.02)',
+      lineColor: COLORS.teal,
+      topColor: COLORS.tealTop,
+      bottomColor: COLORS.tealBottom,
       lineWidth: 2,
-      title: `ارزش واقعی (تومان ${baseLabel.shortFa})`,
+      priceLineColor: COLORS.teal,
+      priceLineStyle: LineStyle.Dotted,
+      title: `ارزش واقعی (${baseLabel.shortFa})`,
     });
     areaSeries.setData(data.map((d) => ({ time: d.time as Time, value: d.realValueToman })));
     areaSeries.setMarkers(this.buildLoanChangeMarkers(data));
@@ -173,16 +197,16 @@ export class ChartManager {
     if (data.length > 0) {
       areaSeries.createPriceLine({
         price: data[0].realValueToman,
-        color: '#787b86',
+        color: '#a39c8e',
         lineWidth: 1,
         lineStyle: LineStyle.Dashed,
         axisLabelVisible: true,
-        title: `سطح پایه ${baseLabel.fullFa}`,
+        title: `پایه ${baseLabel.shortFa}`,
       });
     }
 
     const maSeries = this.chart.addLineSeries({
-      color: '#f59e0b',
+      color: COLORS.ochre,
       lineWidth: 1,
       crosshairMarkerVisible: false,
       lastValueVisible: false,
@@ -199,21 +223,23 @@ export class ChartManager {
 
   private renderNominalVsIndexed(data: ComputedMonthlyPoint[]): void {
     const indexedSeries = this.chart.addAreaSeries({
-      lineColor: '#ef5350',
-      topColor: 'rgba(239, 83, 80, 0.22)',
-      bottomColor: 'rgba(239, 83, 80, 0.02)',
+      lineColor: COLORS.crimson,
+      topColor: COLORS.crimsonTop,
+      bottomColor: COLORS.crimsonBottom,
       lineWidth: 2,
       lineStyle: LineStyle.Dashed,
-      title: 'وام متناسب با تورم',
+      priceLineVisible: false,
+      title: 'متناسب با تورم',
     });
     indexedSeries.setData(data.map((d) => ({ time: d.time as Time, value: d.indexedLoanToman })));
 
     const nominalSeries = this.chart.addAreaSeries({
-      lineColor: '#2962ff',
-      topColor: 'rgba(41, 98, 255, 0.30)',
-      bottomColor: 'rgba(41, 98, 255, 0.04)',
+      lineColor: COLORS.teal,
+      topColor: COLORS.tealTop,
+      bottomColor: COLORS.tealBottom,
       lineWidth: 2,
-      title: 'وام مصوب پرداختی',
+      priceLineVisible: false,
+      title: 'وام مصوب',
     });
     nominalSeries.setData(data.map((d) => ({ time: d.time as Time, value: d.loanToman })));
     nominalSeries.setMarkers(this.buildLoanChangeMarkers(data));
@@ -223,11 +249,12 @@ export class ChartManager {
 
   private renderUsdCandle(data: ComputedMonthlyPoint[]): void {
     const candleSeries = this.chart.addCandlestickSeries({
-      upColor: '#26a69a',
-      downColor: '#ef5350',
+      upColor: COLORS.teal,
+      downColor: COLORS.crimson,
       borderVisible: false,
-      wickUpColor: '#26a69a',
-      wickDownColor: '#ef5350',
+      wickUpColor: COLORS.teal,
+      wickDownColor: COLORS.crimson,
+      priceLineColor: COLORS.inkMuted,
     });
     candleSeries.setData(
       data.map((d) => ({
@@ -241,7 +268,7 @@ export class ChartManager {
     candleSeries.setMarkers(this.buildLoanChangeMarkers(data));
 
     const maSeries = this.chart.addLineSeries({
-      color: '#f59e0b',
+      color: COLORS.ochre,
       lineWidth: 1,
       crosshairMarkerVisible: false,
       lastValueVisible: false,
@@ -262,38 +289,46 @@ export class ChartManager {
 
   public exportPng(title: string, subtitle: string): void {
     const chartCanvas = this.chart.takeScreenshot();
-    const paddingTop = 64;
-    const paddingBottom = 34;
+    const paddingTop = 82;
+    const paddingBottom = 42;
+    const sidePad = 24;
     const out = document.createElement('canvas');
-    out.width = chartCanvas.width;
+    out.width = chartCanvas.width + sidePad * 2;
     out.height = chartCanvas.height + paddingTop + paddingBottom;
 
     const ctx = out.getContext('2d');
     if (!ctx) return;
 
-    ctx.fillStyle = '#131722';
+    ctx.fillStyle = '#f6f4ef';
     ctx.fillRect(0, 0, out.width, out.height);
 
-    ctx.fillStyle = '#1e222d';
-    ctx.fillRect(0, 0, out.width, paddingTop);
+    // Top archival hairline
+    ctx.fillStyle = '#0f5c5c';
+    ctx.fillRect(sidePad, 16, out.width - sidePad * 2, 3);
 
     ctx.direction = 'rtl';
     ctx.textAlign = 'right';
-    ctx.fillStyle = '#ffffff';
-    ctx.font = 'bold 18px Vazirmatn, sans-serif';
-    ctx.fillText(title, out.width - 20, 28);
+    ctx.fillStyle = '#1a1917';
+    ctx.font = 'bold 19px Vazirmatn, sans-serif';
+    ctx.fillText(title, out.width - sidePad, 44);
 
-    ctx.fillStyle = '#9aa0a6';
+    ctx.fillStyle = '#5a564e';
     ctx.font = '13px Vazirmatn, sans-serif';
-    ctx.fillText(subtitle, out.width - 20, 50);
+    ctx.fillText(subtitle, out.width - sidePad, 68);
 
-    ctx.drawImage(chartCanvas, 0, paddingTop);
+    // Inner white sheet border
+    ctx.fillStyle = '#ffffff';
+    ctx.fillRect(sidePad - 1, paddingTop - 1, chartCanvas.width + 2, chartCanvas.height + 2);
+    ctx.strokeStyle = '#ded9ce';
+    ctx.lineWidth = 1;
+    ctx.strokeRect(sidePad - 0.5, paddingTop - 0.5, chartCanvas.width + 1, chartCanvas.height + 1);
+    ctx.drawImage(chartCanvas, sidePad, paddingTop);
 
     ctx.direction = 'ltr';
     ctx.textAlign = 'left';
-    ctx.fillStyle = '#787b86';
-    ctx.font = '12px JetBrains Mono, monospace';
-    ctx.fillText('github.com/MoeinEMB/iran-student-loan-index  |  Data: CC BY 4.0', 16, out.height - 12);
+    ctx.fillStyle = '#8a8479';
+    ctx.font = '11px "IBM Plex Mono", monospace';
+    ctx.fillText('github.com/MoeinEMB/iran-student-loan-index  ·  CBI CPI & TGJU  ·  CC BY 4.0', sidePad, out.height - 16);
 
     const link = document.createElement('a');
     link.download = `iran-student-loan-index-${Date.now()}.png`;

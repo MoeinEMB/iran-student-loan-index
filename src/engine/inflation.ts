@@ -8,7 +8,6 @@ import type {
   Degree,
   LoanScheduleEntry,
   MaritalStatus,
-  Mode1405,
   MonthlyCpiRow,
   MonthlyUsdRow,
 } from '../types';
@@ -18,11 +17,7 @@ const scheduleList = loansData.schedule as LoanScheduleEntry[];
 const cpiSeries = cpiData.series as MonthlyCpiRow[];
 const usdSeries = usdData.series as MonthlyUsdRow[];
 
-export function getLoanScheduleRow(acad: string, mode1405: Mode1405): LoanScheduleEntry {
-  if (acad === '1405-1406') {
-    const found = scheduleList.find((r) => r.acad === acad && r.mode === mode1405);
-    if (found) return found;
-  }
+export function getLoanScheduleRow(acad: string): LoanScheduleEntry {
   const found = scheduleList.find((r) => r.acad === acad);
   if (!found) {
     throw new Error(`Loan schedule not found for academic year: ${acad}`);
@@ -33,10 +28,9 @@ export function getLoanScheduleRow(acad: string, mode1405: Mode1405): LoanSchedu
 export function getLoanAmount(
   acad: string,
   degree: Degree,
-  marital: MaritalStatus,
-  mode1405: Mode1405
+  marital: MaritalStatus
 ): number {
-  const row = getLoanScheduleRow(acad, mode1405);
+  const row = getLoanScheduleRow(acad);
   if (marital === 'married') {
     if (row.married) {
       return Math.round(row.married[degree]);
@@ -46,26 +40,14 @@ export function getLoanAmount(
   return Math.round(row[degree]);
 }
 
-/**
- * Real purchasing power in base-period constant Tomans:
- * V_real(t) = Loan(t) * (CPI_base / CPI(t))
- */
 export function computeRealValue(loanToman: number, cpi: number, baseCpi: number): number {
   return Math.round(loanToman * (baseCpi / cpi));
 }
 
-/**
- * Inflation-indexed loan required to preserve base-period purchasing power:
- * Loan_required(t) = Loan_base * (CPI(t) / CPI_base)
- */
 export function computeIndexedLoan(baseLoanToman: number, cpi: number, baseCpi: number): number {
   return Math.round(baseLoanToman * (cpi / baseCpi));
 }
 
-/**
- * Real purchasing power gap percentage:
- * Gap%(t) = ((Loan(t) - Loan_required(t)) / Loan_required(t)) * 100
- */
 export function computePurchasingPowerGapPct(loanToman: number, indexedLoanToman: number): number {
   return Number((((loanToman - indexedLoanToman) / indexedLoanToman) * 100).toFixed(2));
 }
@@ -85,12 +67,11 @@ export function buildComputedDataset(state: AppState): ComputedMonthlyPoint[] {
   const filteredCpi = cpiSeries.filter((r) => r.jalali >= state.basePeriod);
   const baseRow = filteredCpi[0];
   const baseCpi1395 = baseRow.cpi1395;
-  const baseLoanToman = getLoanAmount(baseRow.acad, state.degree, state.marital, state.mode1405);
+  const baseLoanToman = getLoanAmount(baseRow.acad, state.degree, state.marital);
 
   const combinedCpi: Array<MonthlyCpiRow & { isSimulated?: boolean; customLoan?: number; customUsd?: MonthlyUsdRow }> =
     filteredCpi.map((r) => ({ ...r }));
 
-  // Build lookup of full cpiSeries so YoY inflation is still exact during first 12 months of 1398-07 base
   const fullCpiByJalali = new Map<string, number>();
   for (const row of cpiSeries) {
     fullCpiByJalali.set(row.jalali, row.cpi1395);
@@ -105,7 +86,7 @@ export function buildComputedDataset(state: AppState): ComputedMonthlyPoint[] {
     const simUsdRow: MonthlyUsdRow = {
       time: '2026-11-22',
       jalali: '1405-09',
-      jLabel: 'آذر ۱۴۰۵ (شبیه‌سازی)',
+      jLabel: 'آذر ۱۴۰۵ (سناریو)',
       acad: '1405-1406',
       o: lastUsd.c,
       h: Math.round(Math.max(lastUsd.c, simUsdClose * 1.02)),
@@ -117,7 +98,7 @@ export function buildComputedDataset(state: AppState): ComputedMonthlyPoint[] {
     combinedCpi.push({
       time: '2026-11-22',
       jalali: '1405-09',
-      jLabel: 'آذر ۱۴۰۵ (شبیه‌سازی)',
+      jLabel: 'آذر ۱۴۰۵ (سناریو)',
       acad: '1405-1406',
       cpi: nextCpi,
       cpi1395: nextCpi1395,
@@ -138,8 +119,8 @@ export function buildComputedDataset(state: AppState): ComputedMonthlyPoint[] {
       throw new Error(`Missing USD entry for time: ${cpiRow.time}`);
     }
 
-    const loanScheduleRow = getLoanScheduleRow(cpiRow.acad, state.mode1405);
-    const loanToman = cpiRow.customLoan ?? getLoanAmount(cpiRow.acad, state.degree, state.marital, state.mode1405);
+    const loanScheduleRow = getLoanScheduleRow(cpiRow.acad);
+    const loanToman = cpiRow.customLoan ?? getLoanAmount(cpiRow.acad, state.degree, state.marital);
     const rebasedCpi = Number(((cpiRow.cpi1395 / baseCpi1395) * 100).toFixed(2));
     const realValueToman = computeRealValue(loanToman, cpiRow.cpi1395, baseCpi1395);
     const indexedLoanToman = computeIndexedLoan(baseLoanToman, cpiRow.cpi1395, baseCpi1395);

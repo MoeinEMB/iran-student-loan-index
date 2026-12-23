@@ -20,7 +20,7 @@ export function renderAcademicTable(
   const theadCpi = document.getElementById('th-cpi');
   const theadReal = document.getElementById('th-real');
   if (theadCpi) theadCpi.textContent = `شاخص CPI (پایه ${baseLabel.shortFa}=۱۰۰)`;
-  if (theadReal) theadReal.textContent = `ارزش واقعی (تومان ثابت ${baseLabel.shortFa})`;
+  if (theadReal) theadReal.textContent = `ارزش واقعی (تومان ${baseLabel.shortFa})`;
 
   const acadKeys = [...new Set(data.filter((d) => !d.isSimulated).map((d) => d.acad))].sort();
 
@@ -34,29 +34,29 @@ export function renderAcademicTable(
     const avgReal = months.reduce((s, m) => s + m.realValueToman, 0) / months.length;
     const avgIndexed = months.reduce((s, m) => s + m.indexedLoanToman, 0) / months.length;
     const avgGap = ((start.loanToman - avgIndexed) / avgIndexed) * 100;
-    const gapColor = avgGap >= 0 ? 'text-[#26a69a]' : 'text-[#ef5350]';
+    const gapColor = avgGap >= 0 ? 'text-[#0f5c5c]' : 'text-[#b83227]';
     const statusMeta = getStatusMeta(end.loanStatus === 'official' ? end.cpiStatus : end.loanStatus);
     const label =
       key === '1405-1406'
-        ? `${toFaDigits(key.replace('-', ' - '))} (تا آبان)${state.mode1405 === 'cap' ? ' • سقف' : ''}`
-        : toFaDigits(key.replace('-', ' - '));
+        ? `${toFaDigits(key.replace('-', ' – '))} <span class="text-[#8a8479] font-normal">(تا آبان)</span>`
+        : toFaDigits(key.replace('-', ' – '));
 
     const tr = document.createElement('tr');
-    tr.className = 'hover:bg-[#2a2e39]/50 transition';
+    tr.className = key === '1405-1406' ? 'bg-[#f6f4ef]/70 hover:bg-[#efece4]/70 transition' : 'hover:bg-[#f6f4ef] transition';
     tr.innerHTML = `
-      <td class="p-2.5 font-semibold text-white whitespace-nowrap">${label}</td>
-      <td class="p-2.5 whitespace-nowrap">${formatPersianInt(start.loanToman)}</td>
-      <td class="p-2.5 whitespace-nowrap">${formatPersianDecimal(avgCpi, 1)}</td>
-      <td class="p-2.5 font-medium text-[#26a69a] whitespace-nowrap">${formatPersianInt(avgReal)}</td>
-      <td class="p-2.5 font-medium text-[#f59e0b] whitespace-nowrap">${formatMillionsToman(avgIndexed)}</td>
-      <td class="p-2.5 mono-num font-semibold ${gapColor} whitespace-nowrap">${avgGap > 0 ? '+' : ''}${avgGap.toFixed(1)}%</td>
-      <td class="p-2.5 mono-num whitespace-nowrap">
-        <span class="text-[#26a69a]">$${start.pairOpen.toFixed(2)}</span>
-        <span class="text-[#787b86] mx-1">→</span>
-        <span class="text-[#ef5350]">$${end.pairClose.toFixed(2)}</span>
+      <td class="px-3.5 py-2.5 font-semibold text-[#1a1917] whitespace-nowrap">${label}</td>
+      <td class="px-3.5 py-2.5 text-[#1a1917] whitespace-nowrap">${formatPersianInt(start.loanToman)}</td>
+      <td class="px-3.5 py-2.5 text-[#5a564e] whitespace-nowrap">${formatPersianDecimal(avgCpi, 1)}</td>
+      <td class="px-3.5 py-2.5 font-medium text-[#0f5c5c] whitespace-nowrap">${formatPersianInt(avgReal)}</td>
+      <td class="px-3.5 py-2.5 text-[#5a564e] whitespace-nowrap">${formatMillionsToman(avgIndexed)}</td>
+      <td class="px-3.5 py-2.5 mono-num font-semibold ${gapColor} whitespace-nowrap">${avgGap > 0 ? '+' : ''}${avgGap.toFixed(1)}%</td>
+      <td class="px-3.5 py-2.5 mono-num text-[#5a564e] whitespace-nowrap">
+        <span>$${start.pairOpen.toFixed(2)}</span>
+        <span class="text-[#c7c0b1] mx-1">→</span>
+        <span class="text-[#1a1917] font-medium">$${end.pairClose.toFixed(2)}</span>
       </td>
-      <td class="p-2.5 whitespace-nowrap">
-        <span class="text-[10px] px-1.5 py-0.5 rounded ${statusMeta.className}">${statusMeta.label}</span>
+      <td class="px-3.5 py-2.5 whitespace-nowrap">
+        <span class="text-[11px] ${statusMeta.className}">${statusMeta.label}</span>
       </td>
     `;
     tbody.appendChild(tr);
@@ -120,12 +120,12 @@ export function downloadDatasetJson(data: ComputedMonthlyPoint[], state: AppStat
   const payload = {
     meta: {
       project: 'iran-student-loan-index',
+      version: '2.0.0',
       repository: 'https://github.com/MoeinEMB/iran-student-loan-index',
       license: 'CC BY 4.0',
       basePeriod: state.basePeriod,
       degree: state.degree,
       marital: state.marital,
-      mode1405: state.mode1405,
       exportedAt: new Date().toISOString(),
     },
     series: data,
